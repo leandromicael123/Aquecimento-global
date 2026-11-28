@@ -1,0 +1,116 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{graphicx}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{url}
+\graphicspath{{../resultados/graficos/}{resultados/graficos/}}
+\renewcommand{\figurename}{Figura}
+\renewcommand{\tablename}{Tabela}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\raggedbottom
+\begin{document}
+{\Large\bfseries Temperatura e inflação alimentar em 15 países}\par
+{\large Modelos de painel e previsão mensal para o Níger}\par
+\textit{Autores e números de aluno: a preencher pelo grupo.}
+
+\section{Introdução}
+Em junho, a inflação alimentar do Níger foi, em média, 4,03 pontos logarítmicos entre 2000 e 2024. Em junho de 2025 foi de $-2,51$. Para quem tentasse antecipar o preço dos alimentos em dezembro de 2024, conhecer o calendário ajudava a prever a subida habitual. Como explicar, então, o tamanho do erro em 2025?
+
+Estudamos primeiro a evolução mensal dos preços alimentares em 15 países. Perguntamos quanto da variação ocorre dentro de cada país e se, descontados os choques comuns e a sazonalidade nacional, os meses mais quentes ou secos apresentam maior inflação. Testamos ainda se a associação com a temperatura varia com o peso da agricultura no PIB. Por fim, usamos o Níger para avaliar quanto se consegue prever apenas com o histórico dos preços.
+
+Há duas razões para distinguir o mês da exposição do mês da variação dos preços. O calor pode afetar a colheita antes de a quebra de oferta chegar ao mercado. Além disso, a disponibilidade de alimentos armazenados varia ao longo do ano. Kotz et al.~(2024) encontraram, num painel internacional de índices mensais, aumentos da inflação alimentar associados a temperaturas mais elevadas que persistiam durante vários meses. Gilbert et al.~(2017) documentaram diferenças sazonais de preços em 193 mercados africanos. O primeiro estudo motiva a comparação entre temperatura corrente e desfasada. O segundo justifica testar se conhecer o mês melhora a previsão. Um resultado sobre preços de produtos em mercados locais, por si só, não estabelece o padrão do cabaz nacional do Níger.
+
+No nosso painel, a estimativa para a temperatura do próprio mês tem um intervalo que inclui zero depois de considerar o calendário de cada país. No Níger, o modelo sazonal reduziu o erro face ao ARIMA na validação de 2015--2024. A ordem inverteu-se no teste de 2025.
+
+\section{Fundamentos}
+Uma comparação entre países mistura diferenças persistentes, como a composição do cabaz alimentar, com a evolução mensal dos preços. Os efeitos fixos permitem comparar cada país consigo próprio. Os efeitos de data absorvem choques partilhados no mesmo mês e ano. O calendário específico de cada país permite que um junho típico no Níger seja diferente de um junho típico em Portugal.
+
+Na previsão, o problema é outro. Para prever o próximo junho, podemos repetir o último junho ou dar peso a vários junhos anteriores. Um modelo sazonal só acrescenta valor preditivo se essa memória reduzir os erros em meses que ficaram fora da estimação.
+\newpage
+\section{Modelos e métodos}
+Seja $y_{it}=100[\ln(IPC_{it})-\ln(IPC_{i,t-1})]$ a inflação alimentar mensal. Uma unidade corresponde a um ponto logarítmico, aproximadamente um ponto percentual para pequenas variações. A especificação mais completa é
+\[
+y_{it}=\beta_0+\beta_1 T_{it}+\beta_2 D_{it}+\beta_3 A^c_{it}
++\beta_4 T_{it}A^c_{it}+\alpha_i+\lambda_t+\gamma_{i,m(t)}+\varepsilon_{it}.
+\]
+$T$ mede a anomalia térmica, $D$ o défice hídrico e $A^c$ o peso agrícola do ano anterior, centrado na média de 15,44\% do PIB. Assim, $\beta_1$ mede a associação térmica ao peso agrícola médio e $\beta_4$ mede quanto ela muda por ponto percentual adicional de agricultura.
+
+O pooled OLS estima um intercepto comum. O FE de país admite um intercepto por país correlacionado com as explicativas. O RE combina variação dentro e entre países, sob a hipótese de que o efeito do país é independente das explicativas em média. Comparamos os três na mesma amostra e com os mesmos quatro termos. Acrescentamos depois ao FE os efeitos de data e os contrastes país~$\times$~mês do ano. Para os intervalos de 95\%, agrupamos os erros padrão por país e usamos 14 graus de liberdade.
+
+Para o Níger, a ACF do treino apresenta correlações de 0,41, 0,39 e 0,38 aos 12, 24 e 36 meses. O ADF rejeita a raiz unitária ordinária ($p=0,003$) e o KPSS é compatível com estacionariedade em nível. Após subtrair o valor de há 12 meses, a ACF apresenta um pico de $-0,47$ no atraso 12. Esta combinação motivou um MA sazonal de ordem 1:
+\[
+ y_t-y_{t-12}=\varepsilon_t+\Theta_1\varepsilon_{t-12}.
+\]
+Considerámos também termos AR ou MA de curto prazo, um AR sazonal adicional e uma alternativa sazonal sem diferenciação. Comparámos AIC e BIC entre candidatos com a mesma diferenciação. Para comparar previsões, usámos o ARIMA(1,0,0), a média histórica, a previsão ingénua sazonal e a média histórica por mês (referência suplementar).
+
+\section{Experiências}
+O painel reúne Benim, Burkina Faso, Burundi, Mali, Níger, Nigéria, Senegal, África do Sul, Brasil, Honduras, México, Tailândia, Japão, Espanha e Portugal. A partir do IPC alimentar mensal da FAOSTAT, janeiro de 2000 serve de base para calcular a primeira variação em fevereiro. Até dezembro de 2025 há 311 meses por país, totalizando 4\,665 observações, sem omissos nas variáveis utilizadas. Mantivemos os extremos. A amostra intencional inclui oito países africanos.
+
+A temperatura é medida relativamente à média de 1991--2020 do mesmo país e mês. O défice hídrico combina três meses de precipitação e evapotranspiração potencial do CRU-CY v4.10. Valores positivos indicam condições mais secas. O peso da agricultura, silvicultura e pesca provém dos World Development Indicators e repete-se nos doze meses do ano seguinte.
+
+O Níger apresentou a maior amplitude sazonal entre os 15 países no treino. Reservámos 2025 para teste. Com os 299 meses até dezembro de 2024, avaliámos dez origens anuais de previsão: em cada dezembro de 2014 a 2023, reestimámos os modelos e previmos os doze meses seguintes. O MAE mede o erro absoluto médio. O RMSE dá maior peso aos meses em que a previsão falha por uma margem maior.
+\newpage
+\section{Resultados e análise}
+\textbf{Onde variaram os preços?} A inflação mensal média subiu de 0,297 pontos logarítmicos em 2010--2019 para 0,582 em 2020--2025. A subida ocorreu em 14 dos 15 países. Ao decompor a soma dos quadrados em torno da média global, 97,5\% corresponde a flutuações dentro dos países. Na agricultura acontece o inverso: 97,2\% da variação do peso agrícola é entre países. Há, portanto, pouca variação temporal para estimar o seu efeito próprio por FE.
+
+\begin{center}\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrrr}
+\hline
+Termo & Pooled & FE país & RE & FE data & FE sazonal\\ \hline
+Temperatura & $-0,060$ (0,026) & $-0,049$ (0,028) & $-0,051$ (0,027) & $-0,058$ (0,024) & $-0,044$ (0,025)\\
+Défice hídrico & $-0,028$ (0,037) & $-0,025$ (0,037) & $-0,026$ (0,037) & $-0,022$ (0,033) & $-0,022$ (0,028)\\
+Agricultura & $0,005$ (0,006) & $-0,032$ (0,019) & $-0,002$ (0,006) & $-0,031$ (0,016) & $-0,031$ (0,016)\\
+Temp. × agric. & $-0,0014$ (0,0011) & $-0,0009$ (0,0012) & $-0,0011$ (0,0011) & $0,0021$ (0,0021) & $0,0017$ (0,0028)\\
+$R^2$ & 0,002 & 0,027 & 0,001 & 0,146 & 0,381\\ \hline
+\end{tabular}\par
+Tabela 1. Coeficientes (EP agrupados por país), em pontos logarítmicos mensais. $n=4\,665$ em todos os modelos. $R^2$ total para OLS/FE; transformado para RE, sem comparação direta.
+\end{center}
+
+\textbf{Que diferença faz o calendário?} No modelo com efeitos de país e data, a estimativa é negativa e o intervalo exclui zero. Ao permitir uma sazonalidade própria de cada país, o intervalo passa a abranger tanto uma pequena descida como uma pequena subida (Tabela 1). O teste de Hausman no trio de base ($p=0,033$) e o teste de Mundlak ($p=0,006$) favorecem a utilização de FE. Os controlos de calendário são motivados pelas diferenças observadas nos perfis mensais.
+
+No FE final, mais 1~°C ao peso agrícola médio associa-se a $-0,044$ pontos (IC 95\% $[-0,097;\,0,008]$). Os intervalos do défice, da agricultura e da interação incluem zero. Na variante com ambas as temperaturas e as duas interações ($n=4\,650$), a estimativa corrente é $-0,064$ e a anterior $0,122$. A soma é $0,058$ (IC $[-0,033;\,0,148]$), ao peso agrícola médio; com Driscoll--Kraay (12 meses), $[-0,065;\,0,180]$. A associação desfasada mantém-se positiva. O intervalo da soma inclui zero; a dependência residual e os 15 grupos limitam a inferência.
+
+\textbf{Qual foi o modelo escolhido para o Níger?} O SARIMA$(0,0,0)(0,1,1)_{12}$ tem o menor AIC (1234,96) e BIC (1242,28) entre os candidatos com diferença sazonal. O único coeficiente de dinâmica, $\widehat{\Theta}_1=-0,782$, atribui cerca de 22\% de peso à última observação do mesmo mês e 78\% à previsão anterior para esse mês. Os testes de Ljung--Box aos 12, 24 e 36 meses dão $p=0,773$, $0,684$ e $0,225$. A alternativa sazonal sem diferenciação teve RMSE de validação ligeiramente inferior (2,013 contra 2,036). Escolhemos o modelo com um termo pela simplicidade e pelo desempenho próximo, antes de avaliar 2025.
+\newpage
+\textbf{Em que meses falhou a previsão?} Na validação, o SARIMA reduziu o RMSE em 21\% face ao ingénuo sazonal e em apenas 3,2\% face à média por mês (Tabela 2). Em 2025, ARIMA e média histórica erraram menos. A nova referência não reabre a escolha original.
+
+\begin{center}\small
+\begin{tabular}{lrrr}
+\hline
+Método & RMSE 2015--2024 & MAE 2025 & RMSE 2025\\ \hline
+SARIMA escolhido & 2,036 & 2,751 & 3,632\\
+SARIMA sem diferença sazonal & 2,013 & 2,709 & 3,533\\
+ARIMA(1,0,0) & 2,233 & 2,686 & 3,229\\
+Média histórica & 2,247 & 2,742 & 3,273\\
+Ingénuo sazonal & 2,588 & 3,526 & 4,609\\
+Média por mês & 2,104 & 2,957 & 3,765\\ \hline
+\end{tabular}\par
+Tabela 2. Erros em pontos logarítmicos mensais. Validação com 120 previsões e teste com 12, sempre a horizontes de um a doze meses.
+\end{center}
+\begin{center}
+\includegraphics[width=.83\linewidth,height=4.5cm,keepaspectratio]{06_sarima/03_previsao_2025.png}\par
+{\small Figura 1. Inflação alimentar mensal no Níger. Previsão emitida em dezembro de 2024 e intervalo de previsão de 95\%. Fonte: cálculos sobre o IPC alimentar da FAOSTAT.}
+\end{center}
+
+Maio e junho tiveram as menores variações desses meses em toda a série: $-6,17$ e $-2,51$ pontos. O modelo previa subidas. Só estes dois erros representam 58,9\% da soma dos erros quadráticos do ano. Sete dos doze meses ficaram dentro do intervalo de previsão. Entre dezembro de 2024 e dezembro de 2025, o IPC alimentar caiu 14,3\%. O SARIMA previa uma subida de 5,0\%.
+
+\section{Conclusão}
+No painel, a associação térmica depende do momento da exposição e do tratamento da sazonalidade. As séries nacionais agregam regiões e produtos diferentes e permitem caracterizar associações, mas deixam por identificar o mecanismo de transmissão aos preços. No Níger, junho teve a maior média nos três subperíodos do treino, embora tenha sido o máximo anual em apenas 11 dos 25 anos. A sazonalidade melhorou a previsão na validação. O teste de 2025 mostra o custo de antecipar a subida habitual quando os preços caem. O ARCH-LM (12 atrasos, p=0,982) não sustenta a introdução de GARCH. Uma extensão seria testar indicadores climáticos efetivamente disponíveis em dezembro.
+
+\section{Declaração de IA}
+O grupo utilizou Codex (OpenAI) e Claude (Anthropic) na preparação e revisão do código, estimação dos modelos, figuras e redação. O ChatGPT (GPT-6.2 Sol) apoiou a revisão dos desfasamentos conjuntos, da média por mês e do ARCH-LM. Conferimos os resultados por execução dos notebooks e confronto com as tabelas. O registo das intervenções e das versões conhecidas acompanha o projeto.
+\newpage
+\section*{Referências}
+Kotz, M., Kuik, F., Lis, E. e Nickel, C. (2024). Global warming and heat extremes to enhance inflationary pressures. \textit{Communications Earth \& Environment}, 5, 116. \url{https://doi.org/10.1038/s43247-023-01173-x}
+
+Gilbert, C. L., Christiaensen, L. e Kaminski, J. (2017). Food price seasonality in Africa: Measurement and extent. \textit{Food Policy}, 67, 119--132. \url{https://doi.org/10.1016/j.foodpol.2016.09.016}
+
+FAO. FAOSTAT, Consumer Price Indices (CP), IPC alimentar mensal. Dados recolhidos em outubro de 2026. \url{https://www.fao.org/faostat/en/#data/CP}
+
+Climatic Research Unit, University of East Anglia. CRU-CY v4.10, temperatura, precipitação e evapotranspiração potencial, séries mensais por país. \url{https://crudata.uea.ac.uk/cru/data/hrg/}
+
+Banco Mundial. World Development Indicators. Agriculture, forestry, and fishing, value added (\% of GDP), NV.AGR.TOTL.ZS. \url{https://data.worldbank.org/indicator/NV.AGR.TOTL.ZS}
+\end{document}

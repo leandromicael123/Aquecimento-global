@@ -2,15 +2,13 @@
 
 A inflação alimentar varia sobretudo ao longo do tempo dentro de cada país. A associação estimada com a temperatura depende do calendário usado na regressão: no modelo contemporâneo com efeitos de país, data e sazonalidade nacional, +1 °C associa-se a -0,044 [-0,097; 0,008] pontos percentuais aproximados de inflação mensal, ao peso agrícola médio. O intervalo de 95% inclui zero. Com a temperatura do mês anterior, a estimativa é positiva, 0,109 [0,030; 0,189], numa amostra comparável. Os resultados descrevem associações condicionais e não identificam um efeito causal do aquecimento global.
 
-Esta síntese cobre as secções 3.1–3.3 do guião. Os quatro notebooks incluem os cálculos, as tabelas completas e os diagnósticos. A Parte 2 e o relatório final conjunto são trabalhos distintos desta entrega técnica.
-
 ## 1. Problema e dados
 
 **Q1.** Como evoluiu a inflação alimentar mensal entre 2000 e 2025 e em que diferem os países?
 
 **Q2.** Como se associa a inflação alimentar às anomalias térmicas e ao défice hídrico, depois de controlar diferenças persistentes entre países e choques comuns? Essa associação varia com o peso da agricultura?
 
-O painel reúne Benim, Burkina Faso, Burundi, Mali, Níger, Nigéria, Senegal, África do Sul, Brasil, Honduras, México, Tailândia, Japão, Espanha e Portugal. São 15 países, 311 meses e 4 665 observações, de fevereiro de 2000 a dezembro de 2025. A seleção combina disponibilidade de séries completas com diversidade climática e de estruturas produtivas. É uma amostra intencional, não uma amostra representativa do mundo: oito países são africanos. Não é possível atribuir o mecanismo histórico exato da seleção sem documentação do grupo.
+O painel reúne Benim, Burkina Faso, Burundi, Mali, Níger, Nigéria, Senegal, África do Sul, Brasil, Honduras, México, Tailândia, Japão, Espanha e Portugal. São 15 países, 311 meses e 4 665 observações, de fevereiro de 2000 a dezembro de 2025. Oito dos 15 países são africanos. A seleção intencional limita a generalização dos resultados a outros países.
 
 Cada linha corresponde a um par país–mês. O painel é equilibrado e regular, não tem duplicados nem omissos nas variáveis utilizadas. Os extremos são mantidos na análise principal. A união das regras IQR global e nacional sinaliza 600 observações (12,9%); a classificação como extremo não basta para concluir que existe erro.
 
@@ -22,7 +20,7 @@ O peso agrícola é centrado na média de 15,436% do PIB. A centragem preserva o
 
 ### Fontes e reprodução
 
-A [FAOSTAT](https://www.fao.org/faostat/en/#data/CP) reúne os índices alimentares usados para medir preços; os códigos, as flags, as datas de extração e os ficheiros estão no manifesto. As fontes anuais são os [World Development Indicators](https://data.worldbank.org/indicator/NV.AGR.TOTL.ZS). O clima provém do [CRU-CY v4.10](https://crudata.uea.ac.uk/cru/data/hrg/), uma base científica institucional da UEA/NCAS com séries mensais agregadas por país, adequada à frequência e à unidade de análise. CRU não é um instituto nacional de estatística; essa distinção deve ser mantida ao justificar a fonte perante a UC.
+A [FAOSTAT](https://www.fao.org/faostat/en/#data/CP) reúne os índices alimentares usados para medir preços; os códigos, as flags, as datas de extração e os ficheiros estão no manifesto. As fontes anuais são os [World Development Indicators](https://data.worldbank.org/indicator/NV.AGR.TOTL.ZS). O clima provém do [CRU-CY v4.10](https://crudata.uea.ac.uk/cru/data/hrg/), da UEA/NCAS. Usámos as séries mensais agregadas por país.
 
 A anomalia é a temperatura observada menos a média de 1991–2020 do mesmo país e mês. O balanço hídrico é precipitação menos PET diária multiplicada pelos dias do mês. Soma-se esse balanço em três meses e calcula-se (média histórica − balanço observado) / desvio padrão histórico, por país e mês, com ddof=1. Valores positivos representam condições mais secas. Este índice não é SPEI.
 
@@ -68,8 +66,8 @@ Todos os modelos usam erros padrão agrupados por país, com correção finita. 
 
 **Tabela 1.** Coeficientes e IC 95% agrupados por país. Mesmas 4 665 observações e quatro termos explicativos. As unidades da resposta são pontos logarítmicos mensais, aproximadamente pontos percentuais.
 
-| Termo | Pooled | FE pais | RE |
-|---|---|---|---|
+| Termo | Pooled | FE país | RE |
+| --- | --- | --- | --- |
 | Anomalia térmica | -0,060 [-0,117; -0,003] | -0,049 [-0,109; 0,011] | -0,051 [-0,110; 0,007] |
 | Défice hídrico | -0,028 [-0,107; 0,050] | -0,025 [-0,104; 0,055] | -0,026 [-0,105; 0,052] |
 | Peso agrícola centrado | 0,005 [-0,007; 0,017] | -0,032 [-0,073; 0,009] | -0,002 [-0,014; 0,010] |
@@ -83,8 +81,8 @@ O coeficiente da temperatura passa de -0,060 [-0,117; -0,003] no pooled para -0,
 
 **Tabela 2.** Extensões FE na mesma amostra; intervalos calculados da mesma forma.
 
-| Termo | FE pais e data | FE pais data sazonal |
-|---|---|---|
+| Termo | FE país e data | FE país, data e sazonalidade |
+| --- | --- | --- |
 | Anomalia térmica | -0,058 [-0,109; -0,007] | -0,044 [-0,097; 0,008] |
 | Défice hídrico | -0,022 [-0,092; 0,049] | -0,022 [-0,081; 0,037] |
 | Peso agrícola centrado | -0,031 [-0,065; 0,003] | -0,031 [-0,066; 0,004] |
@@ -126,7 +124,7 @@ O Ljung–Box a 12 meses sinaliza 14 países no FE com data e 9 no FE final; a 2
 
 A mediana das correlações residuais entre países é -0,095 no FE final; a mediana dos valores absolutos é 0,212. A presença de efeitos de data força restrições às somas transversais dos resíduos e pode induzir correlações negativas. Não se interpreta uma mediana próxima de zero como prova de independência. O agrupamento por país acomoda dependência dentro do país, mas não toda a dependência entre países. Por isso, intervalos e valores-p devem ser tratados como evidência aproximada, sobretudo quando próximos de 5%.
 
-Uma auditoria adicional confrontou a inferência agrupada com [Driscoll–Kraay](https://www.statsmodels.org/stable/generated/statsmodels.stats.sandwich_covariance.cov_nw_groupsum.html), que admite dependência temporal e transversal numa aproximação de dimensão temporal longa. Usou-se kernel de Bartlett, larguras fixadas de 12 e 24 meses e correção N/(N−K). Com 12 meses, o erro padrão da temperatura contemporânea é 0,047, com IC [-0,137; 0,048] e p aproximado 0,3439. Para o lag de um mês, o IC é [0,019; 0,200], p aproximado 0,0183. A referência t(T−1) é aproximada. Os dois calendários e as duas larguras são apresentados, sem escolher a que dá menor valor-p. É uma sensibilidade adicional, não uma garantia de validade nem uma alteração dos coeficientes.
+Uma auditoria adicional confrontou a inferência agrupada com [Driscoll–Kraay](https://www.statsmodels.org/stable/generated/statsmodels.stats.sandwich_covariance.cov_nw_groupsum.html), que admite dependência temporal e transversal numa aproximação de dimensão temporal longa. Usou-se kernel de Bartlett, larguras fixadas de 12 e 24 meses e correção N/(N−K). Com 12 meses, o erro padrão da temperatura contemporânea é 0,047, com IC [-0,137; 0,048] e p aproximado 0,3439. Para o lag de um mês, o IC é [0,019; 0,200], p aproximado 0,0183. A referência t(T−1) é aproximada. Os intervalos de Driscoll–Kraay mantêm a conclusão dos intervalos agrupados por país para os dois calendários.
 
 Ao retirar um país de cada vez, o coeficiente contemporâneo da temperatura varia de -0,056 a -0,016. Mantém o sinal negativo, mas a magnitude é sensível à composição da amostra. O centro da agricultura é mantido fixo na amostra original para que se compare o mesmo efeito marginal. Os 15 resultados de cada calendário ficam guardados, sem selecionar exclusões para a análise principal.
 
@@ -142,7 +140,7 @@ São reportadas três verificações adicionais, sem escolher a conclusão pelo 
 
 **Figura 5.** Coeficiente térmico e IC 95% ao peso agrícola médio. Fonte: regressões de sensibilidade. Os limites nos quantis alteram somente uma cópia da resposta; não constituem limpeza dos dados originais.
 
-O coeficiente contemporâneo mantém-se negativo com tendências nacionais e com os limites nos quantis; ambos os intervalos incluem zero. A versão desfasada dá 0,109 [0,030; 0,189] p.p. por +1 °C. A interação desfasada é positiva (0,007 [0,002; 0,013]). Esta sensibilidade é substantiva: o momento da exposição muda a interpretação. Substituir a temperatura corrente pelo lag não estima simultaneamente os dois efeitos nem um efeito acumulado; persistência climática e termos dinâmicos omitidos podem afetar o resultado. A especificação desfasada não é promovida a principal por ser significativa.
+O coeficiente contemporâneo mantém-se negativo com tendências nacionais e com os limites nos quantis; ambos os intervalos incluem zero. A versão desfasada dá 0,109 [0,030; 0,189] p.p. por +1 °C. A interação desfasada é positiva (0,007 [0,002; 0,013]). Os dois coeficientes provêm de regressões separadas. Estimámos ainda uma variante com ambas as temperaturas e as respetivas interações, nos mesmos 4 650 pares país–mês. Ao peso agrícola médio, as associações são -0,064 [-0,111; -0,017] no próprio mês e 0,122 [0,042; 0,202] no anterior. A soma, 0,058 [-0,033; 0,148], estima a associação com mais 1 °C em ambos os meses na inflação do mês da resposta. O IC utiliza a covariância entre os coeficientes. Com Driscoll–Kraay a 12 meses, os resultados são -0,064 [-0,158; 0,029], 0,122 [0,031; 0,213] e 0,058 [-0,065; 0,180], respetivamente. A associação desfasada é positiva; a soma tem intervalo que inclui zero. Esta extensão não altera a comparação principal.
 
 [Kotz et al. (2024)](https://doi.org/10.1038/s43247-023-01173-x) estudam a relação entre temperaturas e inflação com dinâmica mais extensa. O seu trabalho motiva examinar o calendário dos efeitos, mas não valida os coeficientes deste painel: diferem a amostra, as variáveis e a especificação. Não se interpreta uma correlação contemporânea pequena como demonstração de ausência de efeitos climáticos.
 
@@ -154,10 +152,6 @@ O coeficiente contemporâneo mantém-se negativo com tendências nacionais e com
 
 O FE com data e sazonalidade é a especificação contemporânea preferida pelas suas hipóteses e pelos padrões observados. Os resultados não devem ser usados para afirmar que o calor reduz causalmente os preços ou que a agricultura protege ou agrava causalmente a inflação. Comércio, câmbios, energia, conflitos, políticas agrícolas e choques de oferta não estão explicitamente modelados. Acrescem erros de medição, médias climáticas nacionais que não coincidem necessariamente com áreas agrícolas, diferenças de cabazes do IPC, apenas 15 países, seleção não aleatória e dependência residual. A variável anual tem resolução limitada e o seu desfasamento não garante disponibilidade em tempo real.
 
-O próximo passo científico seria avaliar dinâmica climática adicional e inferência sensível à dependência transversal, com hipóteses e comparações definidas antecipadamente. Isso é uma extensão; não altera retroativamente a especificação apresentada.
-
 ## Reprodução e verificação
 
-Na raiz do projeto, executar `python scripts/verificar_reproducao.py` e `python scripts/reexecutar.py` no ambiente com `requirements.txt`. O primeiro comando verifica as fontes e reconstrói os indicadores; o segundo executa os quatro notebooks pela ordem de leitura. A estimação também confirma o posto completo das matrizes, a equivalência do FE com a transformação within e a invariância dos valores ajustados à centragem da agricultura.
-
-O registo no Excel da UC e a identificação dos membros não foram verificados. A declaração de IA está documentada separadamente, limitada ao apoio conhecido nesta revisão; cabe ao grupo completar usos anteriores e assumir a versão que entregar. O relatório final de quatro páginas deve integrar também a Parte 2, que não está incluída nesta síntese.
+Na raiz do projeto, executar `python scripts/verificar_reproducao.py` e `python scripts/reexecutar.py` no ambiente com `requirements.txt`. O primeiro comando verifica as fontes e reconstrói os indicadores; o segundo executa os seis notebooks pela ordem de leitura. A estimação também confirma o posto completo das matrizes, a equivalência do FE com a transformação within e a invariância dos valores ajustados à centragem da agricultura.

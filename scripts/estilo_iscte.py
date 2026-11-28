@@ -1,14 +1,15 @@
 """Estilo comum e utilitários de apresentação para os notebooks do trabalho."""
 
-from pathlib import Path
 import hashlib
 import textwrap
+from pathlib import Path
+
+import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
-import matplotlib.pyplot as plt
+from IPython.display import display, Markdown
 from matplotlib import font_manager
 from matplotlib.colors import LinearSegmentedColormap
-from IPython.display import display, Markdown
 
 AZUL = "#0D28C2"
 PRETO = "#171B26"
@@ -57,7 +58,11 @@ VARS = list(VAR_LABELS)
 
 
 def pt(value, digits=2):
-    return f"{value:,.{digits}f}".replace(",", "_").replace(".", ",").replace("_", " ")
+    return (
+        f"{value:,.{digits}f}".replace(",", "_")
+        .replace(".", ",")
+        .replace("_", " ")
+    )
 
 
 def configurar():
@@ -195,7 +200,8 @@ def salvar(fig, path, nota_texto):
         0.07,
         0.016,
         footer
-        + "\nFonte: conjunto fornecido · FAOSTAT, CRU-CY e WDI. Cálculos próprios.",
+        + "\nFonte: conjunto fornecido · FAOSTAT, CRU-CY e WDI. Cálculos"
+        " próprios.",
         fontsize=8,
         color=CINZA,
         va="bottom",
@@ -220,8 +226,12 @@ def mapa(
 ):
     cmap = LinearSegmentedColormap.from_list("iscte", [GELO, "#8592E2", AZUL])
     if divergente:
-        cmap = LinearSegmentedColormap.from_list("iscte_div", [VERMELHO, "white", AZUL])
-    options = {} if limites is None else {"vmin": limites[0], "vmax": limites[1]}
+        cmap = LinearSegmentedColormap.from_list(
+            "iscte_div", [VERMELHO, "white", AZUL]
+        )
+    options = (
+        {} if limites is None else {"vmin": limites[0], "vmax": limites[1]}
+    )
     im = ax.imshow(data.to_numpy(float), aspect="auto", cmap=cmap, **options)
     ax.set_xticks(range(data.shape[1]), labels=data.columns)
     ax.set_yticks(range(data.shape[0]), labels=data.index)
@@ -240,7 +250,11 @@ def mapa(
                         ha="center",
                         va="center",
                         fontsize=8,
-                        color="white" if abs(im.norm(value) - 0.5) > 0.31 else PRETO,
+                        color=(
+                            "white"
+                            if abs(im.norm(value) - 0.5) > 0.31
+                            else PRETO
+                        ),
                     )
     return im
 
@@ -250,7 +264,7 @@ def hash_file(path):
 
 
 def apresentar_plano(alteracoes):
-    """Mostra um índice compacto e apresenta cada proposta num bloco legível."""
+    """Apresenta o índice e as propostas de alteração."""
     tabela(
         alteracoes[["ID", "Prioridade", "Tema", "Estado"]],
         "Tabela 3.7 · Alterações propostas para a modelação",

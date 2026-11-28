@@ -15,7 +15,9 @@ Os cálculos estão em seis notebooks, que podem ser executados individualmente:
 5. [Seleção e diagnóstico da série](notebooks/05_sarima_diagnostico.ipynb): escolha do Níger, divisão treino/teste, sazonalidade, ACF/PACF, ADF e KPSS (secção 4.1 do guião).
 6. [Estimação, comparação e previsão](notebooks/06_sarima_estimacao_previsao.ipynb): candidatos SARIMA, validação com origem móvel, resíduos e previsões de 2025 (secções 4.2 e 4.3).
 
-O resultado principal é sensível ao calendário: a associação contemporânea da temperatura, ao peso agrícola médio, tem IC 95% que inclui zero após controlar a sazonalidade nacional. A versão com temperatura do mês anterior apresenta uma associação positiva. O notebook 04 discute ambos os resultados, incluindo os limites da inferência com 15 países e da interpretação causal.
+O resultado principal é sensível ao calendário: a associação contemporânea da temperatura, ao peso agrícola médio, tem IC 95% que inclui zero após controlar a sazonalidade nacional. A versão com temperatura do mês anterior apresenta uma associação positiva. No modelo conjunto, a associação desfasada mantém-se positiva, mas o IC da soma dos dois coeficientes inclui zero. O notebook 04 discute os limites da inferência com 15 países e da interpretação causal.
+
+A média histórica por mês é uma referência adicional no notebook 06. O SARIMA escolhido reduz o RMSE de validação em 3,2% face a essa referência. O ARCH-LM com 12 atrasos não dá evidência a favor de GARCH. As razões das extensões e das alternativas dispensadas constam de [alternativas avaliadas](docs/alternativas_avaliadas.md).
 
 Na Parte 2, o modelo final é o SARIMA(0,0,0)(0,1,1)₁₂, escolhido só com o treino. Na validação de 2015–2024 erra menos do que o ARIMA sem componente sazonal e do que as referências simples. Em 2025, um ano que fugiu ao padrão sazonal, só supera a referência ingénua sazonal: RMSE de 3,632, contra 4,609 do ingénuo sazonal e 3,229 do ARIMA.
 
@@ -35,7 +37,7 @@ Em Linux/macOS, usar `.venv/bin/python` em vez do caminho Windows. O executor ut
 
 O primeiro script verifica os 51 hashes das fontes, reconstrói os indicadores offline e compara-os com as entradas originais. O segundo executa todos os notebooks da pasta `notebooks/`, atualiza tabelas/figuras/síntese e grava [o registo de execução](resultados/verificacao_execucao.json). Não é necessária ligação à Internet depois de instalar as dependências: os notebooks 05 e 06 também leem o painel guardado em `dados/processados/`.
 
-O registo de execução atual é de 12/11/2026 e cobre os notebooks 01 a 04. Os notebooks 05 e 06 foram executados de raiz a 20 e 21/11/2026, com as versões de bibliotecas do `requirements.txt` (em Python 3.13). Antes da entrega, correr de novo o executor para o registo incluir os seis notebooks.
+O registo de execução inclui os seis notebooks, executados em 28/11/2026 com Python 3.12.8.
 
 A [auditoria do código](docs/auditoria_codigo.md) documenta a lista de erros comuns, as correções e os testes. O notebook 04 inclui a sensibilidade de Driscoll–Kraay e a retirada de um país de cada vez. O registo distingue execução em curso, concluída ou falhada e identifica as versões dos scripts por hash.
 

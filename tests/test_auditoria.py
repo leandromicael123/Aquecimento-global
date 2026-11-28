@@ -1,20 +1,25 @@
 """Casos adversos encontrados na auditoria, sem alterar os dados de origem."""
-from pathlib import Path
+
 import json
 import sys
 import tempfile
 import unittest
+from pathlib import Path
 from unittest.mock import patch
 
 import numpy as np
 import pandas as pd
 
 RAIZ = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(RAIZ / "scripts"))
-from preparacao import ler_painel, resumir_cobertura, conferir_transformacoes
-from modelos_painel import preparar, hausman, TERMOS
-from reexecutar import executar_todos
-from sintese_parte1 import numero, gerar
+with patch.object(sys, "path", [str(RAIZ / "scripts"), *sys.path]):
+    from preparacao import (
+        ler_painel,
+        resumir_cobertura,
+        conferir_transformacoes,
+    )
+    from modelos_painel import preparar, hausman, TERMOS
+    from reexecutar import executar_todos
+    from sintese_parte1 import numero, gerar
 
 
 class ValidacaoDados(unittest.TestCase):
@@ -25,7 +30,9 @@ class ValidacaoDados(unittest.TestCase):
     def test_data_fora_grelha(self):
         extra = self.dados.iloc[[0]].copy()
         extra["data"] += pd.Timedelta(days=1)
-        resumo, _ = resumir_cobertura(pd.concat([self.dados, extra], ignore_index=True))
+        resumo, _ = resumir_cobertura(
+            pd.concat([self.dados, extra], ignore_index=True)
+        )
         self.assertFalse(resumo["equilibrado"])
         self.assertEqual(resumo["pares_fora_grelha"], 1)
 
@@ -58,7 +65,7 @@ class ValidacaoDados(unittest.TestCase):
         anual = pd.read_csv(RAIZ / "dados/originais/dados_brutos_anuais.csv")
         anual.loc[0, "peso_agricola_pct_pib"] = np.nan
         with tempfile.TemporaryDirectory() as pasta:
-            anual.to_csv(Path(pasta)/"dados_brutos_anuais.csv", index=False)
+            anual.to_csv(Path(pasta) / "dados_brutos_anuais.csv", index=False)
             with self.assertRaisesRegex(ValueError, "Fonte anual"):
                 conferir_transformacoes(self.dados, pasta)
 
@@ -72,12 +79,26 @@ class ValidacaoDados(unittest.TestCase):
 class InferenciaERelato(unittest.TestCase):
     def test_hausman_recusa_amostras_diferentes(self):
         with self.assertRaisesRegex(ValueError, "mesmos pares"):
-            hausman({"amostra": pd.Index([1, 2])}, {"amostra": pd.Index([1, 3])})
+            hausman(
+                {"amostra": pd.Index([1, 2])}, {"amostra": pd.Index([1, 3])}
+            )
 
     def test_hausman_nao_forca_matriz_indefinida(self):
-        base = {"amostra": pd.Index([1, 2]), "beta": pd.Series(0., index=TERMOS), "sigma2": 1.}
-        fe = dict(base, cov_classica=pd.DataFrame(np.eye(4), index=TERMOS, columns=TERMOS))
-        re = dict(base, cov_classica=pd.DataFrame(2*np.eye(4), index=TERMOS, columns=TERMOS))
+        base = {
+            "amostra": pd.Index([1, 2]),
+            "beta": pd.Series(0.0, index=TERMOS),
+            "sigma2": 1.0,
+        }
+        fe = dict(
+            base,
+            cov_classica=pd.DataFrame(np.eye(4), index=TERMOS, columns=TERMOS),
+        )
+        re = dict(
+            base,
+            cov_classica=pd.DataFrame(
+                2 * np.eye(4), index=TERMOS, columns=TERMOS
+            ),
+        )
         h = hausman(fe, re)
         self.assertFalse(h["matriz_positiva"])
         self.assertIsNone(h["p_valor"])
@@ -90,7 +111,9 @@ class InferenciaERelato(unittest.TestCase):
             raiz = Path(pasta)
             p = raiz / "dados/originais"
             p.mkdir(parents=True)
-            (p / "painel_indicadores.csv").write_text("dados alterados", encoding="utf-8")
+            (p / "painel_indicadores.csv").write_text(
+                "dados alterados", encoding="utf-8"
+            )
             with self.assertRaisesRegex(ValueError, "entrada mudou"):
                 gerar(raiz)
 
@@ -103,7 +126,13 @@ class InferenciaERelato(unittest.TestCase):
             (raiz / "resultados").mkdir()
             destino = raiz / "resultados/verificacao_execucao.json"
             destino.write_text('{"estado":"concluido"}', encoding="utf-8")
-            with patch("reexecutar.executar_notebook", side_effect=[{"notebook": "01.ipynb"}, RuntimeError("falha simulada")]):
+            with patch(
+                "reexecutar.executar_notebook",
+                side_effect=[
+                    {"notebook": "01.ipynb"},
+                    RuntimeError("falha simulada"),
+                ],
+            ):
                 with self.assertRaisesRegex(RuntimeError, "falha simulada"):
                     executar_todos(raiz)
             r = json.loads(destino.read_text(encoding="utf-8"))

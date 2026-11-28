@@ -22,4 +22,6 @@ Verificações desta etapa: os notebooks 05 e 06 foram executados de raiz num ke
 
 ## Formulação para adaptar na entrega
 
+Em 28/11/2026, o ChatGPT (GPT-6.2 Sol) apoiou a avaliação das alternativas do guia de defesa, a implementação da regressão com desfasamentos conjuntos, a comparação com a média por mês, o ARCH-LM e a revisão das interpretações. A análise foi definida após conhecer os resultados originais de 2025 e mantém a escolha inicial do SARIMA.
+
 Utilizámos o Codex, da OpenAI, e o Claude, da Anthropic, para apoiar a revisão do código, a estimação e verificação dos modelos de painel e dos modelos SARIMA, a apresentação gráfica e a redação das sínteses das duas partes. O apoio incidiu também na organização dos dados e das instruções de reprodução. Conferimos os resultados através da execução do código, comparação com as fontes e verificações independentes de transformações, estimadores e métricas de previsão. A identificação de outras ferramentas utilizadas e a confirmação da revisão pelos membros do grupo devem ser completadas antes de assumir coletivamente a responsabilidade pelo trabalho entregue.

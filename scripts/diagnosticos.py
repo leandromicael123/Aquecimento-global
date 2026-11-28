@@ -31,7 +31,8 @@ ESPECIFICACOES = {
 def perfil_sazonal(dados):
     trabalho = dados.assign(
         mes_calendario=dados.data.dt.month,
-        inflacao_centrada=dados[Y] - dados.groupby("pais_iso3")[Y].transform("mean"),
+        inflacao_centrada=dados[Y]
+        - dados.groupby("pais_iso3")[Y].transform("mean"),
     )
     return trabalho.pivot_table(
         index="pais",
@@ -42,7 +43,7 @@ def perfil_sazonal(dados):
 
 
 def ajustar_calendario(grupo, desfasamentos=12):
-    """Regressão auxiliar: constante, tendência linear e 11 indicadores mensais."""
+    """Ajusta uma tendência linear e 11 indicadores mensais com constante."""
     grupo = grupo.sort_values("data").reset_index(drop=True)
     indicadores = pd.get_dummies(
         grupo.data.dt.month, prefix="mes", drop_first=True, dtype=float
@@ -50,7 +51,8 @@ def ajustar_calendario(grupo, desfasamentos=12):
     indicadores.insert(0, "tendencia", np.arange(len(grupo)) / 12)
     desenho = sm.add_constant(indicadores)
     modelo = sm.OLS(grupo[Y], desenho).fit(
-        cov_type="HAC", cov_kwds={"maxlags": desfasamentos, "use_correction": True}
+        cov_type="HAC",
+        cov_kwds={"maxlags": desfasamentos, "use_correction": True},
     )
     return modelo
 
@@ -59,7 +61,9 @@ def testar_sazonalidade(dados):
     """Compara Kruskal com Wald/HAC; BH é aplicado por família de 15 testes."""
     linhas = []
     for iso, grupo in dados.groupby("pais_iso3"):
-        amostras = [grupo.loc[grupo.data.dt.month.eq(mes), Y] for mes in range(1, 13)]
+        amostras = [
+            grupo.loc[grupo.data.dt.month.eq(mes), Y] for mes in range(1, 13)
+        ]
         _, p_kruskal = kruskal(*amostras)
         resultado = {
             "pais_iso3": iso,
@@ -79,12 +83,14 @@ def testar_sazonalidade(dados):
         linhas.append(resultado)
     testes = pd.DataFrame(linhas)
     for metodo in ("kruskal", "hac_12", "hac_24"):
-        testes[f"q_{metodo}"] = multipletests(testes[f"p_{metodo}"], method="fdr_bh")[1]
+        testes[f"q_{metodo}"] = multipletests(
+            testes[f"p_{metodo}"], method="fdr_bh"
+        )[1]
     return testes
 
 
 def diagnosticar_dependencia(dados):
-    """Mede dependência na série original e após retirar calendário/tendência."""
+    """Mede a dependência antes e depois de ajustar calendário e tendência."""
     linhas = []
     acfs = []
     for iso, grupo in dados.groupby("pais_iso3"):
@@ -92,7 +98,10 @@ def diagnosticar_dependencia(dados):
         datas = pd.DatetimeIndex(grupo.data)
         assert datas.equals(pd.date_range(datas.min(), datas.max(), freq="MS"))
         modelo = ajustar_calendario(grupo)
-        series = {"original": grupo[Y], "sem_calendario_tendencia": modelo.resid}
+        series = {
+            "original": grupo[Y],
+            "sem_calendario_tendencia": modelo.resid,
+        }
         for nome, serie in series.items():
             lb = acorr_ljungbox(serie, lags=[12], return_df=True).iloc[0]
             linhas.append(
@@ -149,7 +158,9 @@ def conferir_inflacao(dados, pasta_dados):
         Path(pasta_dados) / "dados_brutos_mensais.csv", parse_dates=["data"]
     )
     brutos = brutos.sort_values(["pais_iso3", "data"])
-    brutos["ipc_anterior"] = brutos.groupby("pais_iso3").ipc_alimentar_2015_100.shift(1)
+    brutos["ipc_anterior"] = brutos.groupby(
+        "pais_iso3"
+    ).ipc_alimentar_2015_100.shift(1)
     brutos["data_anterior"] = brutos.groupby("pais_iso3").data.shift(1)
     brutos["y_recalculada"] = 100 * np.log(
         brutos.ipc_alimentar_2015_100 / brutos.ipc_anterior
@@ -169,7 +180,9 @@ def conferir_inflacao(dados, pasta_dados):
     anterior = conferencia.data_anterior.dt.to_period("M").astype("int64")
     assert atual.sub(anterior).eq(1).all()
     assert len(conferencia) == len(dados)
-    conferencia["erro_absoluto"] = abs(conferencia[Y] - conferencia.y_recalculada)
+    conferencia["erro_absoluto"] = abs(
+        conferencia[Y] - conferencia.y_recalculada
+    )
     assert conferencia.erro_absoluto.max() < 1e-9
     return conferencia
 
@@ -177,7 +190,9 @@ def conferir_inflacao(dados, pasta_dados):
 def analisar_extremos(conferencia):
     resultado = conferencia.copy()
     resultado["iqr_global"] = sinalizar_iqr(resultado[Y])
-    resultado["iqr_pais"] = resultado.groupby("pais_iso3")[Y].transform(sinalizar_iqr)
+    resultado["iqr_pais"] = resultado.groupby("pais_iso3")[Y].transform(
+        sinalizar_iqr
+    )
     selecionados = resultado.iqr_global | resultado.iqr_pais
     resumo = (
         resultado.groupby("pais")
@@ -196,7 +211,7 @@ def analisar_extremos(conferencia):
 
 
 def sensibilidade_extremos(dados):
-    """Aparagem de 1% em cada cauda por país, apenas como cenário descritivo."""
+    """Compara a distribuição com uma aparagem de 1% por cauda e país."""
     trabalho = dados.copy()
     quantis = trabalho.groupby("pais_iso3")[Y]
     inferior = quantis.transform(lambda serie: serie.quantile(0.01))
@@ -217,7 +232,7 @@ def sensibilidade_extremos(dados):
 
 
 def preparar_amostras(dados):
-    """Devolve a amostra completa de cada especificação e a interseção das duas."""
+    """Devolve as duas amostras por especificação e a interseção."""
     amostras = {}
     linhas = []
     for nome, covariaveis in ESPECIFICACOES.items():
@@ -235,15 +250,21 @@ def preparar_amostras(dados):
             }
         )
     todas = list(dict.fromkeys(sum(ESPECIFICACOES.values(), [])))
-    amostras["comum"] = dados[["pais_iso3", "pais", "data", Y] + todas].dropna().copy()
+    amostras["comum"] = (
+        dados[["pais_iso3", "pais", "data", Y] + todas].dropna().copy()
+    )
     return amostras, pd.DataFrame(linhas)
 
 
-def plano_alteracoes(sazonalidade, dependencia, extremos, correlacao, n_amostra):
+def plano_alteracoes(
+    sazonalidade, dependencia, extremos, correlacao, n_amostra
+):
     """Liga os resultados calculados a propostas concretas para os modelos."""
     n_sazonais = int(sazonalidade.q_hac_12.lt(0.05).sum())
     n_serial = int(
-        dependencia.loc[dependencia.serie.eq("original"), "q_lb"].lt(0.05).sum()
+        dependencia.loc[dependencia.serie.eq("original"), "q_lb"]
+        .lt(0.05)
+        .sum()
     )
     pares = correlacao.to_numpy()[np.triu_indices(len(correlacao), 1)]
     propostas = [
@@ -252,7 +273,10 @@ def plano_alteracoes(sazonalidade, dependencia, extremos, correlacao, n_amostra)
             "Alta",
             "Sazonalidade",
             f"{n_sazonais}/15 países com q < 0,05 no Wald/HAC(12).",
-            "Comparar uma especificação com indicadores do mês do calendário; avaliar diferenças sazonais entre países.",
+            (
+                "Comparar uma especificação com indicadores do mês do"
+                " calendário; avaliar diferenças sazonais entre países."
+            ),
             "Comparar os resíduos e repetir os diagnósticos após estimação.",
         ),
         (
@@ -260,48 +284,87 @@ def plano_alteracoes(sazonalidade, dependencia, extremos, correlacao, n_amostra)
             "Alta",
             "Dependência temporal",
             f"{n_serial}/15 países sinalizados na resposta original.",
-            "Usar inferência que considere dependência dentro do país e verificar dinâmica residual.",
-            "Reexaminar ACF e resíduos; explicitar limites de apenas 15 grupos.",
+            (
+                "Usar inferência que considere dependência dentro do país e"
+                " verificar dinâmica residual."
+            ),
+            (
+                "Reexaminar ACF e resíduos; explicitar limites de apenas 15"
+                " grupos."
+            ),
         ),
         (
             "A03",
             "Alta",
             "Choques comuns",
             f"Correlação mediana entre pares: {np.median(pares):.3f}.",
-            "Comparar modelos com e sem efeitos fixos de data completa, mantendo a mesma amostra.",
-            "Comparar estabilidade dos coeficientes e dependência transversal dos resíduos.",
+            (
+                "Comparar modelos com e sem efeitos fixos de data completa,"
+                " mantendo a mesma amostra."
+            ),
+            (
+                "Comparar estabilidade dos coeficientes e dependência"
+                " transversal dos resíduos."
+            ),
         ),
         (
             "A04",
             "Alta",
             "Extremos",
-            f"{len(extremos)} observações sinalizadas; transformação do IPC conferida.",
-            "Manter a amostra principal; confirmar registos junto da fonte e usar sensibilidade separada.",
-            "Apresentar resultados integrais e de sensibilidade; justificar qualquer exclusão.",
+            (
+                f"{len(extremos)} observações sinalizadas; transformação do"
+                " IPC conferida."
+            ),
+            (
+                "Manter a amostra principal; confirmar registos junto da fonte"
+                " e usar sensibilidade separada."
+            ),
+            (
+                "Apresentar resultados integrais e de sensibilidade;"
+                " justificar qualquer exclusão."
+            ),
         ),
         (
             "A05",
             "Alta",
             "Comparabilidade",
             f"{n_amostra} observações na amostra comum.",
-            "Reutilizar exatamente os mesmos pares país–data e covariáveis para pooled, FE e RE dentro de cada especificação.",
-            "Confirmar índices, número de linhas e controlos de calendário antes de comparar.",
+            (
+                "Reutilizar exatamente os mesmos pares país–data e covariáveis"
+                " para pooled, FE e RE dentro de cada especificação."
+            ),
+            (
+                "Confirmar índices, número de linhas e controlos de calendário"
+                " antes de comparar."
+            ),
         ),
         (
             "A06",
             "Média",
             "Interações e unidades",
             "Interações com variáveis económicas anuais não centradas.",
-            "Centrar as covariáveis económicas como reparametrização e reconstruir interações; guardar as médias usadas.",
-            "Confirmar previsões equivalentes e explicitar a interpretação dos efeitos principais.",
+            (
+                "Centrar as covariáveis económicas como reparametrização e"
+                " reconstruir interações; guardar as médias usadas."
+            ),
+            (
+                "Confirmar previsões equivalentes e explicitar a interpretação"
+                " dos efeitos principais."
+            ),
         ),
         (
             "A07",
             "Média",
             "Disponibilidade em tempo real",
             "O desfasamento anual não comprova a data de publicação.",
-            "Documentar que a análise é retrospetiva; recolher versões históricas se o objetivo for previsão em tempo real.",
-            "Registar datas de publicação antes de afirmar disponibilidade histórica.",
+            (
+                "Documentar que a análise é retrospetiva; recolher versões"
+                " históricas se o objetivo for previsão em tempo real."
+            ),
+            (
+                "Registar datas de publicação antes de afirmar disponibilidade"
+                " histórica."
+            ),
         ),
     ]
     return pd.DataFrame(

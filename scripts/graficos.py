@@ -1,31 +1,33 @@
 """Figuras do trabalho. Cada função cria uma figura e guarda PNG e SVG."""
 
-import numpy as np
-import matplotlib.pyplot as plt
 import matplotlib.dates as mdates
+import matplotlib.pyplot as plt
+import numpy as np
 from matplotlib.lines import Line2D
 
 from estilo_iscte import (
     AZUL,
-    CINZA,
-    LARANJA,
-    PRETO,
-    VERMELHO,
-    MESES,
-    Y,
-    Y_LABEL,
-    UNITS,
-    VAR_LABELS,
-    eixo,
     cabecalho_fig,
+    CINZA,
+    eixo,
+    LARANJA,
     mapa,
+    MESES,
+    PRETO,
     pt,
     salvar,
+    UNITS,
+    VAR_LABELS,
+    VERMELHO,
+    Y,
+    Y_LABEL,
 )
 
 
 def trajetorias_por_pais(dados, pasta):
-    figura, eixos = plt.subplots(5, 3, figsize=(17, 17), sharex=True, sharey=True)
+    figura, eixos = plt.subplots(
+        5, 3, figsize=(17, 17), sharex=True, sharey=True
+    )
     for ax, (pais, grupo) in zip(eixos.flat, dados.groupby("pais", sort=True)):
         media_movel = grupo[Y].rolling(12, min_periods=12).mean()
         ax.plot(grupo.data, grupo[Y], color=AZUL, alpha=0.35, linewidth=0.7)
@@ -38,22 +40,38 @@ def trajetorias_por_pais(dados, pasta):
         figura,
         "Figura 2.1",
         "Trajetórias da inflação alimentar",
-        "Mesma escala nos 15 países · frequência mensal · fevereiro de 2000 a dezembro de 2025",
+        "Mesma escala nos 15 países · frequência mensal · fevereiro de 2000 a"
+        " dezembro de 2025",
     )
     legenda = [
         Line2D([0], [0], color=AZUL, label="Taxa mensal"),
-        Line2D([0], [0], color=LARANJA, linewidth=2, label="Média móvel de 12 meses"),
+        Line2D(
+            [0],
+            [0],
+            color=LARANJA,
+            linewidth=2,
+            label="Média móvel de 12 meses",
+        ),
     ]
     figura.legend(
-        handles=legenda, loc="upper right", bbox_to_anchor=(0.96, 0.945), ncol=2
+        handles=legenda,
+        loc="upper right",
+        bbox_to_anchor=(0.96, 0.945),
+        ncol=2,
     )
     figura.subplots_adjust(
-        left=0.07, right=0.97, top=0.885, bottom=0.075, hspace=0.52, wspace=0.25
+        left=0.07,
+        right=0.97,
+        top=0.885,
+        bottom=0.075,
+        hspace=0.52,
+        wspace=0.25,
     )
     salvar(
         figura,
         pasta / "01_trajetorias_por_pais",
-        "Taxa logarítmica mensal, aproximadamente percentual. A média móvel é retrospetiva e não constitui ajuste sazonal.",
+        "Taxa logarítmica mensal, aproximadamente percentual. A média móvel é"
+        " retrospetiva e não constitui ajuste sazonal.",
     )
 
 
@@ -75,7 +93,12 @@ def distribuicoes_nacionais(dados, pasta):
     )
     posicoes = np.arange(1, len(medias) + 1)
     ax.scatter(
-        medias.values, posicoes, color=AZUL, s=34, zorder=4, label="Média mensal"
+        medias.values,
+        posicoes,
+        color=AZUL,
+        s=34,
+        zorder=4,
+        label="Média mensal",
     )
     for posicao, valor in zip(posicoes, medias.values):
         ax.annotate(
@@ -100,7 +123,8 @@ def distribuicoes_nacionais(dados, pasta):
     salvar(
         figura,
         pasta / "02_distribuicoes_nacionais",
-        "Linha preta: mediana. Caixa: Q1–Q3. Bigodes: 1,5 × IQR. Pontos exteriores omitidos apenas da figura. Rótulos: médias.",
+        "Linha preta: mediana. Caixa: Q1–Q3. Bigodes: 1,5 × IQR. Pontos"
+        " exteriores omitidos apenas da figura. Rótulos: médias.",
     )
 
 
@@ -143,12 +167,17 @@ def evolucao_da_media(mensal, pasta):
     salvar(
         figura,
         pasta / "03_evolucao_agregada",
-        "Agregação não ponderada pela população ou despesa. Não representa uma taxa oficial de inflação mundial.",
+        "Agregação não ponderada pela população ou despesa. Não representa uma"
+        " taxa oficial de inflação mundial.",
     )
 
 
 def dispersao_entre_dentro(variacao, pasta):
-    colunas = [Y, "ln_pib_pc_ppc_ano_anterior", "peso_agricola_pct_ano_anterior"]
+    colunas = [
+        Y,
+        "ln_pib_pc_ppc_ano_anterior",
+        "peso_agricola_pct_ano_anterior",
+    ]
     unidades_curtas = ["aprox. %/mês", "log natural", "p.p. do PIB"]
     figura, eixos = plt.subplots(1, 3, figsize=(15, 5.5))
     for ax, variavel, unidade in zip(eixos, colunas, unidades_curtas):
@@ -160,7 +189,9 @@ def dispersao_entre_dentro(variacao, pasta):
             color=[AZUL, "#8E9BE7"],
             width=0.58,
         )
-        ax.bar_label(barras, labels=[pt(valor) for valor in valores], padding=5)
+        ax.bar_label(
+            barras, labels=[pt(valor) for valor in valores], padding=5
+        )
         eixo(
             ax,
             VAR_LABELS[variavel],
@@ -172,13 +203,17 @@ def dispersao_entre_dentro(variacao, pasta):
         figura,
         "Figura 2.4",
         "Onde se concentra a variabilidade?",
-        "As escalas são próprias de cada variável · valores indicados sobre as barras",
+        "As escalas são próprias de cada variável · valores indicados sobre as"
+        " barras",
     )
-    figura.subplots_adjust(left=0.07, right=0.97, top=0.77, bottom=0.23, wspace=0.48)
+    figura.subplots_adjust(
+        left=0.07, right=0.97, top=0.77, bottom=0.23, wspace=0.48
+    )
     salvar(
         figura,
         pasta / "04_variabilidade_entre_dentro",
-        "As medidas usam denominadores diferentes: não são parcelas aditivas da variância. As covariáveis económicas são anuais.",
+        "As medidas usam denominadores diferentes: não são parcelas aditivas"
+        " da variância. As covariáveis económicas são anuais.",
     )
 
 
@@ -195,18 +230,22 @@ def mapa_anomalias(anual, pasta):
         limites=(-limite, limite),
         divergente=True,
     )
-    ax.set_xticks(np.arange(len(anual.columns))[::2], labels=anual.columns[::2])
+    ax.set_xticks(
+        np.arange(len(anual.columns))[::2], labels=anual.columns[::2]
+    )
     cabecalho_fig(
         figura,
         "Figura 2.5",
         "Anomalia térmica média por país e ano",
-        "Azul: acima da referência local · vermelho: abaixo da referência local",
+        "Azul: acima da referência local · vermelho: abaixo da referência"
+        " local",
     )
     figura.subplots_adjust(left=0.14, right=0.95, top=0.84, bottom=0.16)
     salvar(
         figura,
         pasta / "05_anomalias_termicas",
-        "Média anual das anomalias mensais face a 1991–2020. O ano 2000 inclui fevereiro a dezembro; os restantes incluem 12 meses.",
+        "Média anual das anomalias mensais face a 1991–2020. O ano 2000 inclui"
+        " fevereiro a dezembro; os restantes incluem 12 meses.",
     )
 
 
@@ -236,7 +275,8 @@ def mapa_sazonal(perfil, pasta):
     salvar(
         figura,
         pasta / "01_perfil_sazonal",
-        "Cada célula identifica país e mês; o valor é a média centrada. Esta figura é descritiva e não realiza um teste estatístico.",
+        "Cada célula identifica país e mês; o valor é a média centrada. Esta"
+        " figura é descritiva e não realiza um teste estatístico.",
     )
 
 
@@ -265,13 +305,17 @@ def mapa_autocorrelacao(acfs, pasta):
         figura,
         "Figura 3.2",
         "Dependência temporal até 24 meses",
-        "A retirada de componentes determinísticas não garante independência dos resíduos",
+        "A retirada de componentes determinísticas não garante independência"
+        " dos resíduos",
     )
-    figura.subplots_adjust(left=0.09, right=0.96, top=0.83, bottom=0.15, wspace=0.42)
+    figura.subplots_adjust(
+        left=0.09, right=0.96, top=0.83, bottom=0.15, wspace=0.42
+    )
     salvar(
         figura,
         pasta / "02_autocorrelacao",
-        "Correlação de cada série consigo própria a diferentes desfasamentos. As cores não representam significância estatística.",
+        "Correlação de cada série consigo própria a diferentes desfasamentos."
+        " As cores não representam significância estatística.",
     )
 
 
@@ -311,13 +355,15 @@ def serie_choques(choques, pasta):
         figura,
         "Figura 3.3",
         "Movimentos simultâneos da inflação alimentar",
-        "Desvios face ao perfil mensal de cada país · todos os países com igual peso",
+        "Desvios face ao perfil mensal de cada país · todos os países com"
+        " igual peso",
     )
     figura.subplots_adjust(left=0.09, right=0.97, top=0.83, bottom=0.17)
     salvar(
         figura,
         pasta / "03_choques_comuns",
-        "Rótulos: três meses de maior desvio médio absoluto. A simultaneidade não identifica uma causa global ou um acontecimento específico.",
+        "Rótulos: três meses de maior desvio médio absoluto. A simultaneidade"
+        " não identifica uma causa global ou um acontecimento específico.",
     )
 
 
@@ -345,7 +391,9 @@ def mapa_correlacoes(correlacao, pasta):
     salvar(
         figura,
         pasta / "04_correlacoes_paises",
-        "Diagonal igual a 1 por construção. As células são correlações descritivas, sem correção adicional de tendência e sem teste de causalidade.",
+        "Diagonal igual a 1 por construção. As células são correlações"
+        " descritivas, sem correção adicional de tendência e sem teste de"
+        " causalidade.",
     )
 
 
@@ -354,7 +402,7 @@ def extremos_por_pais(resumo, pasta):
     figura, ax = plt.subplots(figsize=(12, 8))
     barras = ax.barh(resumo.pais, resumo.percentagem, color=AZUL, height=0.62)
     rotulos = [
-        f"{pt(linha.percentagem,1)}% · n={int(linha.uniao)}"
+        f"{pt(linha.percentagem, 1)}% · n={int(linha.uniao)}"
         for linha in resumo.itertuples()
     ]
     ax.bar_label(barras, labels=rotulos, padding=6, fontsize=9)
@@ -371,7 +419,8 @@ def extremos_por_pais(resumo, pasta):
     salvar(
         figura,
         pasta / "05_extremos_por_pais",
-        "Sinalização não implica erro. Cada país tem 311 observações; rótulos apresentam a percentagem e a contagem, sem dupla contagem.",
+        "Sinalização não implica erro. Cada país tem 311 observações; rótulos"
+        " apresentam a percentagem e a contagem, sem dupla contagem.",
     )
 
 
@@ -387,7 +436,11 @@ def sensibilidade_da_media(sensibilidade, pasta):
         linewidth=2,
     )
     ax.scatter(
-        tabela.media_original, posicoes, color=AZUL, s=38, label="Amostra integral"
+        tabela.media_original,
+        posicoes,
+        color=AZUL,
+        s=38,
+        label="Amostra integral",
     )
     ax.scatter(
         tabela.media_cenario,
@@ -410,5 +463,7 @@ def sensibilidade_da_media(sensibilidade, pasta):
     salvar(
         figura,
         pasta / "06_sensibilidade_extremos",
-        "O cenário não altera o painel original nem é uma decisão de tratamento. Mudanças nos coeficientes terão de ser avaliadas após estimação.",
+        "O cenário não altera o painel original nem é uma decisão de"
+        " tratamento. Mudanças nos coeficientes terão de ser avaliadas após"
+        " estimação.",
     )

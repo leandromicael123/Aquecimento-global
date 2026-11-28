@@ -2,7 +2,7 @@
 
 import pandas as pd
 
-from estilo_iscte import VAR_LABELS, UNITS, Y
+from estilo_iscte import UNITS, VAR_LABELS, Y
 
 
 def estatisticas_globais(dados, variaveis):
@@ -18,7 +18,9 @@ def estatisticas_globais(dados, variaveis):
     }
     resumo = dados[variaveis].describe().T.rename(columns=nomes)
     resumo.insert(0, "Unidade", [UNITS[coluna] for coluna in resumo.index])
-    resumo.insert(0, "Variável", [VAR_LABELS[coluna] for coluna in resumo.index])
+    resumo.insert(
+        0, "Variável", [VAR_LABELS[coluna] for coluna in resumo.index]
+    )
     return resumo.reset_index(names="coluna")
 
 
@@ -39,9 +41,9 @@ def decompor_dispersao(dados, variaveis):
     linhas = []
     for variavel in variaveis:
         medias = dados.groupby("pais_iso3")[variavel].mean()
-        desvios = dados[variavel] - dados.groupby("pais_iso3")[variavel].transform(
-            "mean"
-        )
+        desvios = dados[variavel] - dados.groupby("pais_iso3")[
+            variavel
+        ].transform("mean")
         linhas.append(
             {
                 "coluna": variavel,
@@ -57,5 +59,8 @@ def decompor_dispersao(dados, variaveis):
 
 def anomalias_anuais(dados):
     return dados.pivot_table(
-        index="pais", columns="ano", values="anomalia_temperatura_c", aggfunc="mean"
+        index="pais",
+        columns="ano",
+        values="anomalia_temperatura_c",
+        aggfunc="mean",
     )
