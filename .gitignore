@@ -10,3 +10,6 @@ relatorio/*.aux
 relatorio/*.log
 relatorio/*.out
 relatorio/*.synctex.gz
+
+# Identificação de estudantes (versão de submissão)
+relatorio/autores.tex
