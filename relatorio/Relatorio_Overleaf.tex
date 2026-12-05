@@ -10,7 +10,7 @@
 \setlength{\columnsep}{0.65cm}
 \setlength{\parindent}{1em}
 \setlength{\parskip}{0pt}
-\linespread{0.96}
+\linespread{0.94}
 \titlespacing*{\section}{0pt}{8pt}{4pt}
 \titlespacing*{\subsection}{0pt}{6pt}{3pt}
 \titleformat{\section}{\bfseries\large}{}{0pt}{}
@@ -45,7 +45,7 @@ Faccia, Parker e Stracca (2021) observaram que os verões quentes tendem a aumen
 
 A época do ano também pode explicar parte das variações dos preços, independentemente de episódios de calor ou seca. Gilbert, Christiaensen e Kaminski (2017) documentaram diferenças sazonais nos preços de 13 produtos em 193 mercados de sete países africanos. O estudo motiva os controlos sazonais por país e a previsão sazonal do Níger.
 
-O objetivo é estudar a inflação alimentar mensal em 15 países entre 2000 e 2025 e, a partir do mesmo painel, avaliar a previsibilidade da série do Níger. Formulam-se três questões: (Q1) como evoluiu a inflação e quanto varia dentro e entre países? (Q2) como se associa às anomalias térmicas e ao défice hídrico, e varia a associação térmica com o peso agrícola? (Q3) um modelo SARIMA prevê melhor a inflação do Níger do que alternativas não sazonais e referências simples?
+Na Parte 1, estudamos a inflação alimentar mensal em 15 países entre 2000 e 2025: (Q1) como evoluiu e quanto varia dentro e entre países? (Q2) como se associa às anomalias térmicas e ao défice hídrico, e varia a associação térmica com o peso agrícola? Na Parte 2, avaliamos se o SARIMA prevê melhor a inflação do Níger do que alternativas não sazonais e referências simples.
 
 A inflação média aumentou em 14 países entre 2010–2019 e 2020–2025. Após controlar as diferenças nacionais, os choques comuns e a sazonalidade, a associação térmica corrente é imprecisa. Os coeficientes da temperatura do mês anterior e da sua interação com o peso agrícola são positivos, com IC de 95\% de Driscoll--Kraay que excluem zero; a soma dos coeficientes térmicos até três meses é imprecisa. No Níger, o SARIMA superou o ARIMA na validação de 2015–2024, mas não no teste de 2025.
 
@@ -71,28 +71,34 @@ Pooled OLS & --- & --- & --- \\
 FE país & Fixo & --- & --- \\
 RE & Aleatório & --- & --- \\
 FE + data & Fixo & Sim & --- \\
-FE + saz. & Fixo & Sim & Sim \\\bottomrule
+FE + saz. & Absorvido & Sim & Sim \\\bottomrule
 \end{tabular}\end{center}
-OLS e FE usam mínimos quadrados; RE, mínimos quadrados generalizados. Os declives são comuns aos países. Utilizam-se erros-padrão agrupados por país (14 graus de liberdade) e Driscoll--Kraay (DK; 1998), com janelas de 12 e 24 meses, para acomodar dependência temporal e transversal. A sensibilidade inclui a temperatura corrente e até três desfasamentos mensais, com as respetivas interações com $A$.
+No último modelo, os efeitos país--mês absorvem $\alpha_i$. OLS e FE usam mínimos quadrados; RE, mínimos quadrados generalizados. Os declives são comuns aos países. Utilizam-se erros-padrão agrupados por país (14 graus de liberdade) e Driscoll--Kraay (DK; 1998), com janelas de 12 e 24 meses, para acomodar dependência temporal e transversal. A sensibilidade inclui a temperatura corrente e até três desfasamentos mensais, com as respetivas interações com $A$.
 
 Os seis candidatos à previsão são estimados por máxima verosimilhança, sem regressores externos (Tabela 1).
-\begin{center}\small\setlength{\tabcolsep}{5pt}
-\begin{tabular}{@{}lll@{}}\toprule
-Modelo & Especificação & Constante \\\midrule
-M1 & SARIMA$(0,0,0)(0,1,1)_{12}$ & Não \\
-M2 & SARIMA$(1,0,0)(0,1,1)_{12}$ & Não \\
-M3 & SARIMA$(0,0,1)(0,1,1)_{12}$ & Não \\
-M4 & SARIMA$(0,0,0)(1,1,1)_{12}$ & Não \\
-M5 & SARIMA$(0,0,0)(1,0,1)_{12}$ & Sim \\
-M6 & ARIMA$(1,0,0)$ & Sim \\\bottomrule
-\end{tabular}\par\smallskip
-{\footnotesize Tabela 1: Ordens dos modelos candidatos. Todos estimam a variância das inovações.}\end{center}
-M1 ajusta o valor do mesmo mês do ano anterior com base no erro de previsão desse mês. As referências são a média do treino, o ingénuo sazonal e a média histórica do mês previsto (suplementar).
+\begin{center}\small\setlength{\tabcolsep}{3pt}
+\resizebox{\columnwidth}{!}{\begin{tabular}{@{}llrrr@{}}\toprule
+Modelo & Especificação & AIC & BIC & LB(12) \\\midrule
+M1 & $(0,0,0)(0,1,1)_{12}$ & 1234,96 & 1242,28 & 0,773 \\
+M2 & $(1,0,0)(0,1,1)_{12}$ & 1236,34 & 1247,32 & 0,769 \\
+M3 & $(0,0,1)(0,1,1)_{12}$ & 1236,35 & 1247,33 & 0,770 \\
+M4 & $(0,0,0)(1,1,1)_{12}$ & 1236,95 & 1247,93 & 0,692 \\
+\midrule
+M5 & $(0,0,0)(1,0,1)_{12}+c$ & 1283,20 & 1298,00 & 0,480 \\
+M6 & $(1,0,0)+c$ & 1372,62 & 1383,72 & $<0{,}001$ \\
+\bottomrule
+\end{tabular}}\par\smallskip
+{\footnotesize Tabela 1: Candidatos no treino; $c$: constante; LB(12): valor-p de Ljung--Box. AIC/BIC comparáveis apenas dentro de cada bloco (287 e 299 observações na verosimilhança).}\end{center}
+O M1, com $L$ como operador de atraso, satisfaz
+\[
+(1-L^{12})y_t=(1+\Theta_1 L^{12})\varepsilon_t.
+\]
+As referências são a média do treino, o ingénuo sazonal e a média histórica do mês previsto.
 
 \section*{4 Experiências}
-O painel equilibrado contém 4\,665 observações: 311 meses por país, de fevereiro de 2000 a dezembro de 2025. Inclui Benim, Burkina Faso, Burundi, Mali, Níger, Nigéria, Senegal, África do Sul, Brasil, Honduras, México, Tailândia, Japão, Espanha e Portugal. Os países foram escolhidos por cobertura e diversidade, sem pretensão de representatividade mundial. Não há omissos nem duplicações nas variáveis usadas; os valores extremos foram mantidos.
+O painel equilibrado contém 4\,665 observações: 311 meses por país, de fevereiro de 2000 a dezembro de 2025. Inclui Benim, Burkina Faso, Burundi, Mali, Níger, Nigéria, Senegal, África do Sul, Brasil, Honduras, México, Tailândia, Japão, Espanha e Portugal. Os países foram escolhidos por cobertura e diversidade, sem pretensão de representatividade mundial. Não há omissos nem duplicações. A regra global dos quartis sinalizou 519 observações (11,1\%), 507 em sete países africanos; mantivemo-las por corresponderem a variações do IPC publicado.
 
-A inflação provém do IPC alimentar da FAOSTAT. A temperatura e o balanço precipitação menos evapotranspiração potencial vêm de CRU-CY v4.10. A anomalia térmica é relativa à média nacional do mesmo mês em 1991–2020; o défice hídrico padroniza o balanço acumulado em três meses (positivo significa maior secura). O peso agrícola é o da agricultura, silvicultura e pesca no PIB (World Development Indicators), desfasado um ano e centrado em 15,436\%. A diferença logarítmica reduz o risco de regressões espúrias associadas à tendência dos níveis do IPC. O peso agrícola anual é repetido nos meses do ano seguinte, sem interpolação.
+As três fontes foram recolhidas em 17/10/2026. A inflação provém do IPC alimentar da FAOSTAT (2015 = 100). A temperatura e o balanço precipitação menos evapotranspiração potencial vêm de CRU-CY v4.10 (Harris et al., 2020). A anomalia térmica é relativa à média nacional do mesmo mês em 1991–2020; o défice hídrico padroniza o balanço acumulado em três meses (positivo significa maior secura). O peso agrícola é o da agricultura, silvicultura e pesca no PIB (World Development Indicators), desfasado um ano e centrado em 15,436\%. A diferença logarítmica reduz o risco de regressões espúrias associadas à tendência dos níveis do IPC. O peso agrícola anual é repetido nos meses do ano seguinte, sem interpolação.
 
 A escolha do país utiliza apenas dados de fevereiro de 2000 a dezembro de 2024. Para cada país, calculam-se as 12 médias de inflação por mês do ano e subtrai-se a menor à maior. O Níger tem a maior amplitude (5,67 pontos logarítmicos), critério adequado para avaliar a utilidade da componente sazonal. Os 299 meses até dezembro de 2024 constituem o treino; os 12 meses de 2025 ficam reservados para teste. A seleção dos modelos utiliza apenas o treino, com apoio da ACF/PACF, dos testes de estacionaridade, do AIC/BIC entre especificações comparáveis e dos diagnósticos residuais. Na validação com origem móvel, reestimam-se M1, M5 e M6 em cada dezembro de 2014 a 2023, usando apenas os dados disponíveis até essa data. As referências usam o mesmo histórico. Cada janela prevê os 12 meses seguintes (2015–2024).
 
@@ -134,7 +140,7 @@ $R^2$ parcial (FE) & --- & 0,0023 & --- & 0,0025 & 0,0030 \\\bottomrule
 \end{table*}
 Com país e data, o coeficiente térmico é $-0{,}058$ (IC 95\%: $-0{,}109$ a $-0{,}007$). Com sazonalidade nacional, é $-0{,}044$ ($-0{,}097$ a $0{,}008$) por °C, ao peso agrícola médio. Os quatro regressores explicam 0,30\% da variância residual aos FE. Os IC do défice e da interação incluem zero.
 
-Preferimos este modelo pelos controlos. No FE final, os desvios-padrão residuais variam de 0,635 a 2,528 e o Ljung--Box a 12 meses sinaliza 9 de 15 países. Hausman com variância comum do RE ($p=0{,}0333$) e Mundlak ($p=0{,}0060$) contrariam a restrição do RE. O primeiro é clássico; o segundo é aproximado com 15 grupos. Com DK a 12 meses, o IC de 95\% da temperatura corrente é $[-0{,}137;0{,}048]$; a conclusão é igual com 24 meses.
+Preferimos este modelo pelos controlos. Os desvios-padrão residuais variam de 0,635 a 2,528; o Ljung--Box a 12 meses sinaliza 9 países e a mediana das correlações absolutas entre resíduos de países distintos é 0,21, motivando DK. ADF rejeita raiz unitária a 5\% nos 15 países, embora KPSS rejeite estacionaridade no Japão e na Nigéria. No Hausman (1978), a diferença de covariâncias sem variância comum não é definida positiva; a variante com variância comum do RE ($p=0{,}0333$) e Mundlak (1978; $p=0{,}0060$) contrariam a restrição do RE. O primeiro pressupõe RE eficiente; o segundo é aproximado com 15 grupos. Com DK a 12 meses, o IC térmico corrente é $[-0{,}137;0{,}048]$; a conclusão mantém-se a 24.
 
 Na regressão com temperatura do mês anterior ($n=4\,650$), a associação térmica é 0,109 (IC DK: 0,019 a 0,200) e a interação com a agricultura é 0,0074 (IC: 0,0011 a 0,0137), por °C e p.p. do PIB. Num modelo com as temperaturas corrente e anterior, a interação desfasada mantém-se positiva (0,0071; IC DK: 0,0005 a 0,0138), mas a soma térmica é 0,058 (IC: $-0{,}065$ a $0{,}180$).
 
@@ -154,7 +160,7 @@ A inflação oscila em torno de 0,304, sem tendência clara. A média do mês de
 \subsection*{Da série ao modelo}
 Os testes ADF (p = 0,003) e KPSS (p ≥ 0,10) são compatíveis com estacionaridade sem diferença regular (d = 0). A ACF mostra correlação nos atrasos de 12, 24 e 36 meses (0,41; 0,39; 0,38); depois da diferença sazonal, o pico de −0,47 no atraso 12 aponta para uma componente MA sazonal de ordem 1. Daí resulta M1, $\mathrm{SARIMA}(0,0,0)(0,1,1)_{12}$, que combina uma diferença anual e um termo de médias móveis sazonal.
 
-Entre M1–M4, estimados com a mesma diferenciação e verosimilhanças comparáveis, M1 tem o menor AIC (1234,96) e BIC (1242,28). Os testes individuais dos termos adicionais não rejeitam coeficientes nulos a 5\% (M2–M4: valores-p de 0,385; 0,402; 0,907). M5 e M6 são comparados com M1 pelo desempenho preditivo. O parâmetro sazonal de M1 é $\hat{\Theta}_1=-0{,}782$ (EP 0,047), com $\hat{\sigma}^2=4{,}103$. Em M5, estimam-se $\hat{c}=0{,}014$, $\hat{\Phi}_1=0{,}961$ e $\hat{\Theta}_1=-0{,}755$; em M6, $\hat{c}=0{,}230$ e $\hat{\phi}_1=0{,}248$. O Ljung–Box de M1 não rejeita ausência de autocorrelação residual nos atrasos 12, 24 e 36 ($p=0{,}773$; $0{,}684$; $0{,}225$; 11, 23 e 35 graus de liberdade). Jarque--Bera rejeita a normalidade ($p<0{,}001$). O teste ARCH-LM não identifica evidência de heteroscedasticidade condicional do tipo ARCH até 12 atrasos (p = 0,982).
+Entre M1–M4, M1 minimiza AIC e BIC (Tabela 1). Os testes individuais dos termos adicionais não rejeitam coeficientes nulos a 5\% (M2–M4: valores-p de 0,385; 0,402; 0,907). M5 e M6 são comparados com M1 pelo desempenho preditivo. O parâmetro sazonal de M1 é $\hat{\Theta}_1=-0{,}782$ (EP 0,047), com $\hat{\sigma}^2=4{,}103$. Em M5, estimam-se $\hat{c}=0{,}014$, $\hat{\Phi}_1=0{,}961$ e $\hat{\Theta}_1=-0{,}755$; em M6, $\hat{c}=0{,}230$ e $\hat{\phi}_1=0{,}248$. O Ljung–Box de M1 não rejeita ausência de autocorrelação residual nos atrasos 12, 24 e 36 ($p=0{,}773$; $0{,}684$; $0{,}225$; 11, 23 e 35 graus de liberdade). Jarque--Bera rejeita a normalidade ($p<0{,}001$). O teste ARCH-LM não identifica evidência de heteroscedasticidade condicional do tipo ARCH até 12 atrasos (p = 0,982).
 
 \subsection*{Validação e comparação}
 A Tabela 3 resume a validação (120 previsões) e o teste (12).
@@ -175,12 +181,12 @@ Na validação, M1 obtém RMSE de 2,036, melhor do que o ARIMA M6 (2,233) e o in
 
 
 \subsection*{5.4 O teste de 2025}
-Em 2025, o comportamento da inflação do Níger afastou-se do padrão histórico. O IPC alimentar caiu 14,3\% ao longo do ano; em maio e junho, as variações foram −6,17 e −2,51 pontos logarítmicos, os valores mais baixos desses meses em 26 anos. M1 antecipava subidas. Estes dois meses concentram 58,9\% da soma dos erros quadráticos. Junho de 2024 teve inflação de 7,27, a segunda mais elevada desse mês no treino, o que ajuda a explicar a subida prevista pelo M1. O balanço hídrico foi excecionalmente húmido em agosto--outubro de 2024. Em maio e junho de 2025, as anomalias térmicas foram 0,23 e 0,28 °C e os défices 2,34 e 1,45 desvios-padrão. O relatório SIMA e PAM (2026, pp. 3 e 5) regista uma colheita de cereais de 5,9 milhões de toneladas em 2024 (16\% acima da média quinquenal) e associa a estabilização de maio--julho de 2025 à libertação de stocks e à regulação das exportações. Estes fatores contextualizam a queda, mas o seu contributo para o IPC não foi estimado.
+Em 2025, o comportamento da inflação do Níger afastou-se do padrão histórico. O IPC alimentar caiu 14,3\% ao longo do ano; em maio e junho, as variações foram −6,17 e −2,51 pontos logarítmicos, os valores mais baixos desses meses em 26 anos. M1 antecipava subidas; M6 converge para cerca de 0,306. Estes dois meses concentram 58,9\% da soma dos erros quadráticos. Junho de 2024 teve inflação de 7,27, a segunda mais elevada desse mês no treino, o que ajuda a explicar a subida prevista pelo M1. O balanço hídrico foi excecionalmente húmido em agosto--outubro de 2024. Em maio e junho de 2025, as anomalias térmicas foram 0,23 e 0,28 °C e os défices 2,34 e 1,45 desvios-padrão. O relatório SIMA e PAM (2026, pp. 3 e 5) regista uma colheita de cereais de 5,9 milhões de toneladas em 2024 (16\% acima da média quinquenal) e associa a estabilização de maio--julho de 2025 à libertação de stocks e à regulação das exportações. Estes fatores contextualizam a queda, mas o seu contributo para o IPC não foi estimado.
 
 O RMSE de M1 aumentou para 3,632. M5 obteve MAE e RMSE ligeiramente inferiores (2,709 e 3,533). M1 superou o ingénuo sazonal (4,609) e a média por mês (3,765), mas perdeu para o ARIMA M6 (3,229) e a média do treino (3,273). Todos os métodos tenderam a sobrestimar a inflação; em M1, só 7 dos 12 valores observados ficaram no intervalo de previsão de 95\% (Figura 3).
 
 \begin{center}\begin{minipage}{\linewidth}\centering\includegraphics[width=\linewidth]{grafico_niger_2025.pdf}\par\smallskip\raggedright
-{\footnotesize Figura 3: Inflação alimentar mensal observada e prevista pelo SARIMA M1 para o Níger em 2025, em pontos logarítmicos, com intervalo de previsão de 95\%. Fonte: cálculos sobre a FAOSTAT.}\par\end{minipage}\end{center}
+{\footnotesize Figura 3: Inflação mensal observada, SARIMA M1 (IP de 95\%) e ARIMA M6 para o Níger em 2025 (pontos logarítmicos). Fonte: cálculos sobre a FAOSTAT.}\par\end{minipage}\end{center}
 
 
 \section*{6 Conclusão}
@@ -196,12 +202,15 @@ Utilizámos Codex (GPT-6.1 Sol), Claude (Fable 5.2 e Opus 5.5) e ChatGPT (GPT-6.
 \section*{Referências bibliográficas}
 \setlength{\parskip}{5pt}
 \setlength{\parindent}{0pt}
-{\small Climatic Research Unit, University of East Anglia. CRU-CY v4.10.\newline\url{https://crudata.uea.ac.uk/cru/data/hrg/}}\par
+{\small Climatic Research Unit, University of East Anglia. CRU-CY v4.10 (recolha: 17/10/2026).\newline\url{https://crudata.uea.ac.uk/cru/data/hrg/}}\par
 {\small Driscoll, J. C. e Kraay, A. C. (1998). Consistent covariance matrix estimation with spatially dependent panel data. The Review of Economics and Statistics, 80(4), 549--560.\newline\url{https://doi.org/10.1162/003465398557825}}\par
 {\small Faccia, D., Parker, M. e Stracca, L. (2021). Feeling the heat: Extreme temperatures and price stability. ECB Working Paper, n.º 2626.\newline\url{https://www.ecb.europa.eu/pub/pdf/scpwps/ecb.wp2626~e86e2be2b4.en.pdf}}\par
-{\small FAO. FAOSTAT: Consumer Price Indices.\newline\url{https://www.fao.org/faostat/en/\#data/CP}}\par
+{\small FAO. FAOSTAT: Consumer Price Indices (recolha: 17/10/2026).\newline\url{https://www.fao.org/faostat/en/\#data/CP}}\par
 {\small Gilbert, C. L., Christiaensen, L. e Kaminski, J. (2017). Food price seasonality in Africa: Measurement and extent. Food Policy, 67, 119–132.\newline\url{https://doi.org/10.1016/j.foodpol.2016.09.016}}\par
+{\small Harris, I., Osborn, T. J., Jones, P. e Lister, D. (2020). Version 4 of the CRU TS monthly high-resolution gridded multivariate climate dataset. Scientific Data, 7, 109.\newline\url{https://doi.org/10.1038/s41597-020-0453-3}}\par
+{\small Hausman, J. A. (1978). Specification tests in econometrics. Econometrica, 46(6), 1251--1271.\newline\url{https://doi.org/10.2307/1913827}}\par
 {\small Kotz, M., Kuik, F., Lis, E. e Nickel, C. (2024). Global warming and heat extremes to enhance inflationary pressures. Communications Earth \& Environment, 5, 116.\newline\url{https://doi.org/10.1038/s43247-023-01173-x}}\par
+{\small Mundlak, Y. (1978). On the pooling of time series and cross section data. Econometrica, 46(1), 69--85.\newline\url{https://doi.org/10.2307/1913646}}\par
 {\small SIMA e PAM (2026). Rapport annuel conjoint de suivi des marchés -- 2025. Niger, janeiro de 2026, pp. 3 e 5.\newline\url{https://reca-niger.org/spip.php?article2109}}\par
-{\small World Bank. World Development Indicators: Agriculture, forestry, and fishing, value added (\% of GDP).\newline\url{https://data.worldbank.org/indicator/NV.AGR.TOTL.ZS}}\par
+{\small World Bank. World Development Indicators: Agriculture, forestry, and fishing, value added (\% of GDP) (recolha: 17/10/2026).\newline\url{https://data.worldbank.org/indicator/NV.AGR.TOTL.ZS}}\par
 \end{document}
