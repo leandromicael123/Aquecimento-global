@@ -90,4 +90,4 @@ Para o mesmo horizonte de 1 a 12 meses, o RMSE do M1 passou de 2,036 na validaç
 
 ## Reprodução e verificação
 
-Os notebooks 05 e 06 leem `dados/processados/painel_longo.csv` e correm sem ligação à Internet, com as versões de `requirements.txt`. A execução de 28/11/2026 está documentada em `resultados/verificacao_execucao.json`. As tabelas, sem arredondamentos, estão em `resultados/tabelas/06_sarima/`; as figuras para o relatório estão em `resultados/graficos/06_sarima/`, em PNG a 300 ppp e PDF.
+As etapas 05 e 06 leem `dados/processados/painel_longo.csv` e correm sem ligação à Internet, com as versões de `requirements.txt`. O registo de execução está em `resultados/verificacao_execucao.json`. As tabelas, sem arredondamentos, estão em `resultados/tabelas/06_sarima/`; as figuras para o relatório estão em `resultados/graficos/06_sarima/`, em PNG a 300 ppp e PDF.

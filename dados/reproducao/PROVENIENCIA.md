@@ -9,7 +9,7 @@ O `painel_indicadores.csv` no arquivo coincide byte a byte com o painel de `dado
 Para reconstruir e verificar a partir da raiz do projeto:
 
 ```bash
-python scripts/verificar_reproducao.py
+python codigo/verificar_reproducao.py
 ```
 
 O comando confere os 51 SHA-256, executa `construir_dataset.py` nesta pasta e compara o resultado com as três tabelas preservadas em `dados/originais/`. O histórico de clima e as normais são recalculados, permitindo reproduzir a anomalia e o défice hídrico. Não são necessários novos descarregamentos.

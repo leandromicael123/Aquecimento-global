@@ -15,4 +15,4 @@ xelatex Relatorio_Overleaf.tex
 
 É necessário XeLaTeX e a fonte Liberation Serif. Os gráficos são gerados a partir dos CSV guardados no projeto, sem reestimar os modelos. O PDF público compilado ainda não está guardado neste ramo.
 
-Para recalcular o R² parcial: `python scripts/r2_parcial.py` na raiz do projeto. Para a execução integral, seguir o [README principal](../README.md).
+Para recalcular o R² parcial: `python codigo/r2_parcial.py` na raiz do projeto. Para a execução integral, seguir o [README principal](../README.md).

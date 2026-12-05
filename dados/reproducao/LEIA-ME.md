@@ -44,11 +44,11 @@ Em outubro de 2026, este pacote previa duas especificações de painel, cada uma
 - desenvolvimento: `anomalia_temperatura_c`, `defice_hidrico_3m_z`, `ln_pib_pc_ppc_ano_anterior`, `calor_x_ln_pib`;
 - agricultura: `anomalia_temperatura_c`, `defice_hidrico_3m_z`, `peso_agricola_pct_ano_anterior`, `calor_x_peso_agricola`.
 
-A Parte 1 manteve uma só especificação: temperatura, défice hídrico, peso agrícola centrado e a interação temperatura × peso agrícola; o log PIB ficou na exploração. Os modelos foram estimados no notebook 04 (pooled OLS, efeitos fixos e efeitos aleatórios, com a mesma amostra e as mesmas covariáveis); as convenções estão no README da raiz do repositório.
+A Parte 1 manteve uma só especificação: temperatura, défice hídrico, peso agrícola centrado e a interação temperatura × peso agrícola; o log PIB ficou na exploração. Os modelos foram estimados na etapa 04 (pooled OLS, efeitos fixos e efeitos aleatórios, com a mesma amostra e as mesmas covariáveis); as convenções estão no README da raiz do repositório.
 
 ## Série para a previsão (Parte 2)
 
-A Parte 2 usa o Níger (`pais_iso3` = `NER`). Os notebooks 05 e 06 extraem a série de `dados/processados/painel_longo.csv`, que tem os mesmos valores de `painel_indicadores.csv` para este país. Treino: fevereiro de 2000 a dezembro de 2024 (299 meses). Teste: janeiro a dezembro de 2025 (12 meses). Os modelos são escolhidos só com o treino e comparados com o ARIMA sem componente sazonal e com a previsão ingénua sazonal, a partir do fim do treino e com o mesmo horizonte. A coluna `amostra_temporal` define a separação em todos os países.
+A Parte 2 usa o Níger (`pais_iso3` = `NER`). As etapas 05 e 06 extraem a série de `dados/processados/painel_longo.csv`, que tem os mesmos valores de `painel_indicadores.csv` para este país. Treino: fevereiro de 2000 a dezembro de 2024 (299 meses). Teste: janeiro a dezembro de 2025 (12 meses). Os modelos são escolhidos só com o treino e comparados com o ARIMA sem componente sazonal e com a previsão ingénua sazonal, a partir do fim do treino e com o mesmo horizonte. A coluna `amostra_temporal` define a separação em todos os países.
 
 Quando este pacote foi construído, o país previsto era Portugal. Por isso, `construir_dataset.py` continua a gerar `portugal_sarima.csv` e a contar os meses de Portugal em `verificacao_dataset.json`, e a nota da coluna `amostra_temporal` em `dicionario_variaveis.csv` refere Portugal. Esses elementos não são usados na Parte 2.
 

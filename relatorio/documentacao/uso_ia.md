@@ -32,3 +32,5 @@ Em 28/11/2026, o ChatGPT (GPT-6.2 Sol) apoiou a avaliação das alternativas do 
 
 Utilizámos o Codex, da OpenAI, e o Claude, da Anthropic, para apoiar a revisão do código, a estimação e verificação dos modelos de painel e dos modelos SARIMA, a apresentação gráfica e a redação das sínteses das duas partes. O apoio incidiu também na organização dos dados e das instruções de reprodução. Conferimos os resultados através da execução do código, comparação com as fontes e verificações independentes de transformações, estimadores e métricas de previsão. A identificação de outras ferramentas utilizadas e a confirmação da revisão pelos membros do grupo devem ser completadas antes de assumir coletivamente a responsabilidade pelo trabalho entregue.
 
+
+Em 5/12/2026, o Codex reuniu as seis etapas num notebook e reorganizou os ficheiros auxiliares. A verificação incluiu a execução integral do notebook e os testes de auditoria.

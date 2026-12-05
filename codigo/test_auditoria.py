@@ -11,7 +11,7 @@ import numpy as np
 import pandas as pd
 
 RAIZ = Path(__file__).resolve().parents[1]
-with patch.object(sys, "path", [str(RAIZ / "scripts"), *sys.path]):
+with patch.object(sys, "path", [str(RAIZ / "codigo"), *sys.path]):
     from preparacao import (
         ler_painel,
         resumir_cobertura,
@@ -120,24 +120,19 @@ class InferenciaERelato(unittest.TestCase):
     def test_execucao_falhada_nao_deixa_sucesso_antigo(self):
         with tempfile.TemporaryDirectory() as pasta:
             raiz = Path(pasta)
-            (raiz / "notebooks").mkdir()
-            for nome in ["01.ipynb", "02.ipynb"]:
-                (raiz / "notebooks" / nome).touch()
+            (raiz / "trabalho_ML.ipynb").touch()
             (raiz / "resultados").mkdir()
             destino = raiz / "resultados/verificacao_execucao.json"
             destino.write_text('{"estado":"concluido"}', encoding="utf-8")
             with patch(
                 "reexecutar.executar_notebook",
-                side_effect=[
-                    {"notebook": "01.ipynb"},
-                    RuntimeError("falha simulada"),
-                ],
+                side_effect=RuntimeError("falha simulada"),
             ):
                 with self.assertRaisesRegex(RuntimeError, "falha simulada"):
                     executar_todos(raiz)
             r = json.loads(destino.read_text(encoding="utf-8"))
             self.assertEqual(r["estado"], "falhou")
-            self.assertEqual(len(r["notebooks"]), 1)
+            self.assertEqual(r["notebooks"], [])
 
 
 if __name__ == "__main__":

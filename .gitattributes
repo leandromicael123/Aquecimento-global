@@ -2,5 +2,5 @@
 # Preservar os bytes evita alterar os hashes ao clonar noutro sistema.
 dados/originais/** -text
 dados/reproducao/** -text
-scripts/*.py -text
-notebooks/*.ipynb -text
+codigo/*.py -text
+trabalho_ML.ipynb -text

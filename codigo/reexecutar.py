@@ -1,4 +1,4 @@
-"""Executa os notebooks do projeto pela ordem de leitura, no Python ativo."""
+"""Executa o notebook do projeto, no Python ativo."""
 
 import asyncio
 import hashlib
@@ -85,12 +85,9 @@ def executar_todos(raiz):
     destino.write_text(
         json.dumps(registo, ensure_ascii=False, indent=2), encoding="utf-8"
     )
-    ficheiros = sorted((raiz / "notebooks").glob("*.ipynb"))
+    ficheiro = raiz / "trabalho_ML.ipynb"
     try:
-        if not ficheiros:
-            raise ValueError("Não foram encontrados notebooks para executar.")
-        for ficheiro in ficheiros:
-            registo["notebooks"].append(executar_notebook(ficheiro))
+        registo["notebooks"].append(executar_notebook(ficheiro))
         registo["estado"] = "concluido"
     except Exception as erro:
         registo["estado"] = "falhou"
@@ -100,7 +97,7 @@ def executar_todos(raiz):
         registo["fim_utc"] = datetime.now(timezone.utc).isoformat()
         registo["scripts_sha256"] = {
             p.name: hashlib.sha256(p.read_bytes()).hexdigest()
-            for p in sorted((raiz / "scripts").glob("*.py"))
+            for p in sorted((raiz / "codigo").glob("*.py"))
         }
         destino.write_text(
             json.dumps(registo, ensure_ascii=False, indent=2), encoding="utf-8"
