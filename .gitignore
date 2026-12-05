@@ -4,3 +4,9 @@ __pycache__/
 .venv/
 .venv_validacao/
 tmp/
+
+# Ficheiros auxiliares da compilação LaTeX
+relatorio/*.aux
+relatorio/*.log
+relatorio/*.out
+relatorio/*.synctex.gz

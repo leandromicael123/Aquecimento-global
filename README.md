@@ -43,4 +43,4 @@ python -m venv .venv
 
 Em Linux/macOS, substituir o caminho do interpretador por `.venv/bin/python`. Os notebooks também podem ser abertos e executados individualmente pela ordem indicada. O registo de execução em `resultados/verificacao_execucao.json` identifica a versão dos notebooks e scripts efetivamente executados; deve ser atualizado após alterações.
 
-O relatório final em PDF e LaTeX foi preparado separadamente para a submissão. As versões anteriores estão em [relatorio/historico](relatorio/historico/).
+O [relatório final em LaTeX](relatorio/Relatorio_Overleaf.tex) está em `relatorio/`, com [instruções de compilação](relatorio/README.md) e geração de figuras a partir dos CSV. A versão pública omite os números de estudante; o PDF de submissão foi preparado separadamente. As versões anteriores estão em [relatorio/historico](relatorio/historico/).
