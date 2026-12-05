@@ -130,6 +130,10 @@ O coeficiente contemporâneo mantém-se negativo com tendências nacionais e com
 
 [Kotz et al. (2024)](https://doi.org/10.1038/s43247-023-01173-x) estudam a relação entre temperaturas e inflação com dinâmica mais extensa. O seu trabalho motiva examinar o calendário dos efeitos, mas não valida os coeficientes deste painel: diferem a amostra, as variáveis e a especificação. Não se interpreta uma correlação contemporânea pequena como demonstração de ausência de efeitos climáticos.
 
+Ao peso agrícola médio (15,44%), mais 1 °C no mês anterior associa-se a mais 0,113 p.p. de inflação alimentar mensal, mantendo constantes as anomalias do próprio mês e dos outros dois meses anteriores (IC 95% de Driscoll–Kraay a 12 meses [0,023; 0,202]). A soma dos quatro coeficientes é 0,121 p.p. O intervalo agrupado por país [0,003; 0,238] exclui zero por pouco. Com Driscoll–Kraay, o intervalo alarga-se para [−0,057; 0,299]. A amostra perde os primeiros três meses de cada país e fica com 4 620 observações.
+
+Na amostra completa, o declive acima da anomalia zero é 0,070 p.p./°C e abaixo de zero é −0,198 p.p./°C. A diferença entre os declives tem p = 0,125 por país, 0,116 com Driscoll–Kraay a 12 meses e 0,036 a 24 meses. A evidência de assimetria depende da janela escolhida. O peso agrícola anual repete-se em todos os meses a que se aplica. A interação permite comparar a associação térmica a diferentes pesos agrícolas, mas não mede mudanças mensais na estrutura agrícola.
+
 ## 7. Respostas às questões e limitações
 
 **Q1:** a inflação alimentar é heterogénea entre países e períodos, mas quase toda a sua variabilidade ocorre dentro dos países. A média aumenta no período mais recente e existem calendários sazonais nacionais distintos.
