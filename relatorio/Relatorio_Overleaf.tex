@@ -128,7 +128,7 @@ Observações & $4\,665$ & $4\,665$ & $4\,665$ & $4\,665$ & $4\,665$ \\
 $R^2$ & 0,0021 & 0,0272 & 0,0008 & 0,1464 & 0,3805 \\
 $R^2$ parcial (FE) & --- & 0,0023 & --- & 0,0025 & 0,0030 \\\bottomrule
 \end{tabular}\par\smallskip
-{\small Tabela 2: Coeficientes por unidade do regressor; EP agrupados por país entre parênteses e DK (12 meses) entre colchetes. $R^2$ total (RE: GLS transformado); $R^2$ parcial: proporção da variância residual aos FE explicada pelos quatro regressores.}
+{\small Tabela 2: Coeficientes por unidade do regressor; EP agrupados por país entre parênteses e DK (12 meses) entre parênteses retos. $R^2$ total (RE: GLS transformado); $R^2$ parcial: proporção da variância residual aos FE explicada pelos quatro regressores.}
 \end{table*}
 Com efeitos de país e data, a estimativa térmica é $-0{,}058$ (IC 95\%: $-0{,}109$ a $-0{,}007$). Ao controlar também a sazonalidade nacional, passa a $-0{,}044$ ($-0{,}097$ a $0{,}008$) por grau Celsius, ao peso agrícola médio. É o modelo preferido pelos controlos; os quatro regressores explicam apenas 0,30\% da variância restante após os FE. O défice e a interação têm IC que incluem zero.
 
@@ -175,7 +175,7 @@ Na validação, M1 obtém RMSE de 2,036, melhor do que o ARIMA M6 (2,233) e o in
 \subsection*{5.4 O teste de 2025}
 Em 2025, o comportamento da inflação do Níger afastou-se do padrão histórico. O IPC alimentar caiu 14,3\% ao longo do ano; em maio e junho, as variações foram −6,17 e −2,51 pontos logarítmicos, os valores mais baixos desses meses em 26 anos. M1 antecipava subidas. Estes dois meses concentram 58,9\% da soma dos erros quadráticos. Junho de 2024 teve inflação de 7,27, a segunda mais elevada desse mês no treino, o que ajuda a explicar a subida prevista pelo M1. O balanço hídrico foi excecionalmente húmido em agosto--outubro de 2024. Em maio e junho de 2025, as anomalias térmicas foram 0,23 e 0,28 °C e os défices 2,34 e 1,45 desvios-padrão. O relatório SIMA e PAM (2026, pp. 3 e 5) regista uma colheita de cereais de 5,9 milhões de toneladas em 2024 (16\% acima da média quinquenal) e associa a estabilização de maio--julho de 2025 à libertação de stocks e à regulação das exportações. Estes fatores contextualizam a queda, mas o seu contributo para o IPC não foi estimado.
 
-O RMSE de M1 aumentou para 3,632. M5 obteve MAE e RMSE ligeiramente inferiores (2,709 e 3,533). M1 superou o ingénuo sazonal (4,609) e a média por mês (3,765), mas perdeu para o ARIMA M6 (3,229) e a média do treino (3,273). Todos os métodos tenderam a sobrestimar a inflação; em M1, só 7 dos 12 valores observados ficaram no intervalo de previsão de 95\%.
+O RMSE de M1 aumentou para 3,632. M5 obteve MAE e RMSE ligeiramente inferiores (2,709 e 3,533). M1 superou o ingénuo sazonal (4,609) e a média por mês (3,765), mas perdeu para o ARIMA M6 (3,229) e a média do treino (3,273). Todos os métodos tenderam a sobrestimar a inflação; em M1, só 7 dos 12 valores observados ficaram no intervalo de previsão de 95\% (Figura 3).
 
 \begin{center}\begin{minipage}{\linewidth}\centering\includegraphics[width=\linewidth]{grafico_niger_2025.pdf}\par\smallskip\raggedright
 {\footnotesize Figura 3: Inflação alimentar mensal observada e prevista pelo SARIMA M1 para o Níger em 2025, em pontos logarítmicos, com intervalo de previsão de 95\%. Fonte: cálculos sobre a FAOSTAT.}\par\end{minipage}\end{center}
