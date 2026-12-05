@@ -1,11 +1,10 @@
-pandas==2.2.3
+# Versões com que o notebook foi executado de raiz, sem erros (Python 3.13)
 numpy==2.2.3
+pandas==2.2.3
 matplotlib==3.10.1
 scipy==1.15.2
 statsmodels==0.14.6
-nbformat==5.10.4
-nbclient==0.10.2
-ipykernel==6.29.5
 linearmodels==7.0
-threadpoolctl==3.5.0
-Jinja2==3.1.6
+scikit-learn==1.9.1
+pmdarima==2.1.1
+ipykernel==6.29.5
