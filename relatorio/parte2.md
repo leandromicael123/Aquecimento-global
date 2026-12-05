@@ -72,6 +72,8 @@ Todos os métodos sobrestimaram 2025: o erro médio do M1 é −1,698. Só 7 dos
 
 O M1 pondera os junhos anteriores, e junho de 2024 teve o segundo valor mais alto do treino (+7,27): o modelo previu nova subida em 2025. A média e o ARIMA preveem cerca de 0,3 em quase todos os meses e, por não preverem a subida de maio a julho, erraram menos. A média histórica por mês também antecipava inflação positiva em maio e junho e obteve RMSE 3,765; o M1 reduziu esse erro em 3,6%. Entre agosto e outubro de 2024, o défice hídrico de 3 meses no Níger foi o mais húmido dos 25 anos do treino. O painel não inclui a produção agrícola necessária para testar se essas condições anteciparam a queda dos preços.
 
+O [relatório anual conjunto SIMA/PAM (2026, pp. 3 e 5)](https://reca-niger.org/spip.php?article2109) regista uma colheita de cereais de 5,9 milhões de toneladas em 2024 (16% acima da média quinquenal) e associa a estabilização de maio–julho de 2025 à libertação de stocks e à regulação das exportações. Esta informação, publicada após o teste, contextualiza os erros; o seu contributo para o IPC não foi estimado e não é utilizado para selecionar o modelo.
+
 Para o mesmo horizonte de 1 a 12 meses, o RMSE do M1 passou de 2,036 na validação para 3,632 em 2025. O modelo previa subidas em maio e junho. As variações observadas foram de −6,17 e −2,51 pontos logarítmicos. Estes dois meses concentraram 58,9% da soma dos erros quadráticos do ano.
 
 ## 6. Respostas às questões e limitações

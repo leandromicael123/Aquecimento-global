@@ -21,9 +21,9 @@ Leandro Bernardo, Tiago Oeber da Fonseca, Paula Relvas, Pedro Gonçalves e Inês
 | [01](notebooks/01_preparacao_e_qualidade.ipynb) | Preparação, qualidade e estrutura do projeto |
 | [02](notebooks/02_exploracao_visual.ipynb) | Estatísticas descritivas e trajetórias |
 | [03](notebooks/03_diagnosticos_e_alteracoes.ipynb) | Sazonalidade, dependência temporal e extremos |
-| [04](notebooks/04_modelos_painel.ipynb) | Pooled OLS, FE, RE e sensibilidades |
+| [04](notebooks/04_modelos_painel.ipynb) | Pooled OLS, FE, RE, R² parcial e sensibilidades |
 | [05](notebooks/05_sarima_diagnostico.ipynb) | Seleção do Níger e identificação SARIMA |
-| [06](notebooks/06_sarima_estimacao_previsao.ipynb) | Estimação, validação e teste em 2025 |
+| [06](notebooks/06_sarima_estimacao_previsao.ipynb) | Estimação, validação, teste e contexto de 2025 |
 
 O código auxiliar está em `scripts/`, os testes em `tests/` e os resultados em `resultados/tabelas/` e `resultados/graficos/`.
 

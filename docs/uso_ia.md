@@ -2,7 +2,7 @@
 
 Foram utilizadas ferramentas da OpenAI (Codex e ChatGPT) e da Anthropic (Claude) para apoiar a preparação e revisão do código, a estimação e interpretação dos modelos, as figuras e a redação. As verificações documentadas incluem execução dos notebooks, comparação com as fontes e com as tabelas de resultados e verificações independentes de cálculos.
 
-A revisão editorial de dezembro utilizou ChatGPT para preparar e rever o relatório em LaTeX, reorganizar a documentação e simplificar o texto dos notebooks. Os elementos do grupo devem confirmar os usos individuais e a declaração final antes da submissão. Esta revisão não constitui nova execução integral dos modelos.
+A revisão editorial de dezembro utilizou ChatGPT para preparar e rever o relatório em LaTeX, reorganizar a documentação e simplificar o texto dos notebooks. Os elementos do grupo devem confirmar os usos individuais e a declaração final antes da submissão. Esta revisão não constitui nova execução integral dos modelos. O ChatGPT apoiou ainda o cálculo do R² parcial dos regressores e a contextualização dos erros de previsão com o relatório SIMA/PAM de janeiro de 2026.
 
 ## Registo original
 
