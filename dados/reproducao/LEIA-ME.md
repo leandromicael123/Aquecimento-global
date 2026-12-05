@@ -20,7 +20,7 @@ CSV em UTF-8 com BOM, separador vírgula e ponto decimal. Datas no formato AAAA-
 - `dicionario_variaveis.csv`: significado, unidade, papel, regra de cálculo e fonte de cada coluna.
 - `fontes.csv` e `manifesto_fontes.json`: ligações exatas, versões, datas de recolha e SHA-256 dos arquivos originais.
 - `fontes_originais/`: cópias dos arquivos descarregados, sem alterações.
-- `construir_dataset.py`: reprodução dos dados e indicadores sem novas consultas à Internet.
+- A etapa 01 do [notebook](../../trabalho_ML.ipynb) reproduz os dados e indicadores a partir das fontes arquivadas.
 - `verificacao_dataset.json`: dimensão, omissos, duplicados e conferências independentes dos cálculos.
 
 ## Dados brutos e indicadores
@@ -50,7 +50,7 @@ A Parte 1 manteve uma só especificação: temperatura, défice hídrico, peso a
 
 A Parte 2 usa o Níger (`pais_iso3` = `NER`). As etapas 05 e 06 extraem a série de `dados/processados/painel_longo.csv`, que tem os mesmos valores de `painel_indicadores.csv` para este país. Treino: fevereiro de 2000 a dezembro de 2024 (299 meses). Teste: janeiro a dezembro de 2025 (12 meses). Os modelos são escolhidos só com o treino e comparados com o ARIMA sem componente sazonal e com a previsão ingénua sazonal, a partir do fim do treino e com o mesmo horizonte. A coluna `amostra_temporal` define a separação em todos os países.
 
-Quando este pacote foi construído, o país previsto era Portugal. Por isso, `construir_dataset.py` continua a gerar `portugal_sarima.csv` e a contar os meses de Portugal em `verificacao_dataset.json`, e a nota da coluna `amostra_temporal` em `dicionario_variaveis.csv` refere Portugal. Esses elementos não são usados na Parte 2.
+Quando este pacote foi construído, o país previsto era Portugal. Por isso, a reconstrução gera `portugal_sarima.csv` e regista os meses de Portugal em `verificacao_dataset.json`, e a nota da coluna `amostra_temporal` em `dicionario_variaveis.csv` refere Portugal. Esses elementos não são usados na Parte 2.
 
 Exemplo em Python:
 
@@ -77,10 +77,6 @@ Os dados correspondem às versões recolhidas em outubro de 2026. A avaliação 
 
 ## Reprodução
 
-Na pasta do pacote, com pandas e numpy instalados:
+Executar a reconstrução na etapa 01 do [notebook](../../trabalho_ML.ipynb).
 
-```bash
-python construir_dataset.py
-```
-
-O script usa somente as fontes guardadas e volta a criar os CSV e o relatório de verificação. As versões de Python, pandas e numpy utilizadas constam de `verificacao_dataset.json`. As fontes de origem mantêm as condições de utilização e atribuição das entidades produtoras. Para CRU, citar CRU-CY v4.10 e Harris et al. (2020), Scientific Data 7, 109, https://doi.org/10.1038/s41597-020-0453-3. Para FAOSTAT e Banco Mundial, identificar os conjuntos e indicadores indicados no dicionário e em fontes.csv.
+A verificação reconstrói os CSV com as fontes arquivadas e compara-os com os dados do projeto. As versões de Python, pandas e numpy da construção original estão em `verificacao_dataset.json`. As fontes de origem mantêm as condições de utilização e atribuição das entidades produtoras. Para CRU, citar CRU-CY v4.10 e Harris et al. (2020), Scientific Data 7, 109, https://doi.org/10.1038/s41597-020-0453-3. Para FAOSTAT e Banco Mundial, identificar os conjuntos e indicadores indicados no dicionário e em fontes.csv.

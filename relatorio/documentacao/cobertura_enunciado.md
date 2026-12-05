@@ -13,7 +13,7 @@
 | Diagnóstico do modelo final, Ljung–Box, normalidade e ARCH-LM | etapa 06, secção 4.2.2 |
 | Validação temporal e referências de previsão | etapa 06; `05_validacao_metricas.csv` |
 | Previsões, intervalos, MAE/RMSE e análise dos maiores erros | etapa 06, secção 4.3; `08_previsoes_2025.csv`, `09_metricas_teste.csv`, `10_erros_mensais_M1.csv` |
-| Reprodução e testes | `codigo/verificar_reproducao.py`, `codigo/reexecutar.py`, `codigo/test_auditoria.py` |
+| Reprodução e testes | Etapa 01 e secção de testes do notebook |
 | Relatório final e identificação | PDF e LaTeX preparados separadamente para submissão |
 | Declaração de IA | [Registo de utilização](uso_ia.md), a validar pelo grupo |
 

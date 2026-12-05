@@ -1,13 +1,13 @@
 {
   "estado": "concluido",
-  "inicio_utc": "2026-12-05T18:46:08.293794+00:00",
+  "inicio_utc": "2026-12-05T18:58:44.913515+00:00",
   "python": "3.12.8",
   "notebooks": [
     {
       "notebook": "trabalho_ML.ipynb",
-      "celulas_codigo": 72,
+      "celulas_codigo": 84,
       "erros": 0,
-      "sha256": "be1f0049736c5141e3df51b00e9f9f3d582c12df0b16e42e31b0f2048fd148fb"
+      "sha256": "0750c97491ac7e6af7aff7f42690e83381b372ff954c0170e5d89a78a8cd43a9"
     }
   ],
   "bibliotecas": {
@@ -22,24 +22,5 @@
     "ipykernel": "6.29.5",
     "threadpoolctl": "3.5.0"
   },
-  "fim_utc": "2026-12-05T18:47:29.192753+00:00",
-  "scripts_sha256": {
-    "analise_resultados.py": "8414286405a80a9828bff7d27ebc6f6312f343c23da0b093b25aaddb7e2f45d5",
-    "auditoria.py": "9c08086cdf70b8c420f54852c581d51ededfba3ff2a500b67aa0202366802f57",
-    "avaliar_grelha_sazonal.py": "b1f263f5444cdfed014f4c2b62eb29dcce6e72577cfc9d1a116c27c8e1f9f4b0",
-    "desfasamentos.py": "9ea0828b0758a5fc14d21bc9940cae495f4a47164823f06cabd5b6e16f42453b",
-    "diagnosticos.py": "8c077307d805e5fced331cce0067682431d1efa6ad0b5f8349959bbf8e5b1405",
-    "estilo_iscte.py": "2408ff1168f3ab57ec75bb25de4f305ec32a397cea69344515de04947c55a17d",
-    "exploracao.py": "8da913758567264428bdab77694befa7c383403a2a6840ba772f0af2f42acc46",
-    "graficos.py": "6ec5741870ffd4f2404e658b785a6407321926132cb5b5c2ec2f61d92096c5fc",
-    "graficos_parte1.py": "1f0eeb5615e645c7391ca65a12dd03c8b7c4c096a08e615bbf942725b27cae59",
-    "modelos_painel.py": "7449ca2f36e17307ff754f1d18a5b6829b412caf8ab5c010ad581d6d4da1912e",
-    "preparacao.py": "d4139f31cda7f41bc4c0c2c12f6b155705c48736d32a599e9338586fc8b5070b",
-    "r2_parcial.py": "518cd7276be1e9aec611593105959e6e61a5a227d8e5a8736b398635ceed87a5",
-    "reexecutar.py": "5ba06f4458d35b924d63062ee244ee37bd516e5b855fd73be131c460e85c2690",
-    "sensibilidades_temperatura.py": "11636bf50d261102f045ce93e92442a39a55e7ec83584b1432aaf44c08798477",
-    "sintese_parte1.py": "83b6bf58d8c376a12d79e00078f02da982f5ce2d84f7e5acb202a5000c1956a0",
-    "test_auditoria.py": "cd89ad8ebed41104afe60656588b2a7b899ab0c0b2607f02bf6e1cf6fe8e12aa",
-    "verificar_reproducao.py": "c2f0a8125eda0c64426ad98258ef1aadcd1c2a06dcfeef2cc0213e37e93ce92f"
-  }
+  "fim_utc": "2026-12-05T19:00:21.191299+00:00"
 }

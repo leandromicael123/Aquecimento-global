@@ -34,3 +34,5 @@ Utilizámos o Codex, da OpenAI, e o Claude, da Anthropic, para apoiar a revisão
 
 
 Em 5/12/2026, o Codex reuniu as seis etapas num notebook e reorganizou os ficheiros auxiliares. A verificação incluiu a execução integral do notebook e os testes de auditoria.
+
+Na revisão da estrutura, o Codex reuniu a preparação, a análise e os testes num único notebook e verificou a sua execução.

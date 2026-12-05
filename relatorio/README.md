@@ -1,18 +1,5 @@
 # Relatório final
 
-O ficheiro [Relatorio_Overleaf.tex](Relatorio_Overleaf.tex) corresponde à revisão com R² parcial, erros-padrão Driscoll–Kraay e contexto SIMA/PAM. A versão pública omite os números de estudante; a versão de submissão ao Moodle inclui a identificação completa.
+O [relatório em LaTeX](Relatorio_Overleaf.tex) utiliza as figuras em PDF desta pasta. A versão pública omite os números de estudante. A versão de submissão ao Moodle inclui a identificação completa.
 
-## Compilação
-
-A partir da raiz do repositório, com as dependências Python instaladas:
-
-```powershell
-python relatorio/gerar_figuras.py
-cd relatorio
-xelatex Relatorio_Overleaf.tex
-xelatex Relatorio_Overleaf.tex
-```
-
-É necessário XeLaTeX e a fonte Liberation Serif. Os gráficos são gerados a partir dos CSV guardados no projeto, sem reestimar os modelos. O PDF público compilado ainda não está guardado neste ramo.
-
-Para recalcular o R² parcial: `python codigo/r2_parcial.py` na raiz do projeto. Para a execução integral, seguir o [README principal](../README.md).
+As sínteses da [Parte 1](parte1.md) e da [Parte 2](parte2.md) descrevem os resultados. A análise e o cálculo do R² parcial estão no [notebook](../trabalho_ML.ipynb).

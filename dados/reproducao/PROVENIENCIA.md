@@ -6,12 +6,4 @@ Recuperado de `Dataset_Aquecimento_Global_2000_2025 (2).zip`, disponível localm
 
 O `painel_indicadores.csv` no arquivo coincide byte a byte com o painel de `dados/originais/`. Foram copiados o código, as fontes e os CSV; o ficheiro Excel redundante foi omitido. O script original foi lido antes da execução e preservado. As condições e versões de cada fonte constam do manifesto original.
 
-Para reconstruir e verificar a partir da raiz do projeto:
-
-```bash
-python codigo/verificar_reproducao.py
-```
-
-O comando confere os 51 SHA-256, executa `construir_dataset.py` nesta pasta e compara o resultado com as três tabelas preservadas em `dados/originais/`. O histórico de clima e as normais são recalculados, permitindo reproduzir a anomalia e o défice hídrico. Não são necessários novos descarregamentos.
-
-O documento `dados/originais/metodologia_original.txt` descreve a estrutura do pacote de origem e mantém o seu valor documental. O seu comando `python construir_dataset.py` deve ser executado nesta pasta. O estado atual dos modelos é descrito no README da raiz e no notebook 04, não no texto histórico do pacote.
+Na etapa 01 do [notebook](../../trabalho_ML.ipynb), executar a reconstrução e a comparação com os dados do projeto. A verificação confere os 51 hashes SHA-256, reconstrói os indicadores numa pasta temporária e compara as três tabelas com as entradas preservadas em dados/originais/. A reconstrução usa as fontes arquivadas.
