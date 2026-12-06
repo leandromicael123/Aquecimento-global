@@ -1,7 +1,7 @@
 {
   "estado": "concluido",
-  "inicio_utc": "2026-12-06T22:49:39.694532+00:00",
-  "fim_utc": "2026-12-06T22:50:19.382727+00:00",
+  "inicio_utc": "2026-12-06T23:30:31.126612+00:00",
+  "fim_utc": "2026-12-06T23:31:14.219501+00:00",
   "python": "3.12.16",
   "fontes_verificadas": 51,
   "originais_inalterados": true,
@@ -9,7 +9,10 @@
   "comparacao_csv": "conforme",
   "comparacao_resultados_principais": "conforme",
   "notebook": "código/trabalho_ML.ipynb",
-  "sha256_notebook": "0dadee132bffd49d2bd776c4e05e5f67bbb934f48a0ab5666320d4a4f80de57d",
+  "sha256_notebook": "89f6a8d178544ea72725c3197d5d7c588b0bbb8c17ea511b54f2253dacdac032",
   "celulas_codigo": 84,
+  "graficos_gerados_no_notebook": 24,
+  "imagens_importadas": 0,
+  "html_autonomo_graficos": true,
   "erros": 0
 }
