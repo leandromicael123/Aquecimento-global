@@ -62,7 +62,7 @@ y_{it}={}&\beta_0+\beta_1 T_{it}+\beta_2 D_{it}+\beta_3 A_{it}\\
 &+\beta_4 T_{it}A_{it}+\alpha_i+\lambda_t+\gamma_{i,m(t)}+\varepsilon_{it}.
 \end{aligned}
 \end{equation*}
-$T$ é a anomalia térmica (°C), $D$ o défice hídrico (desvios-padrão) e $A$ o peso agrícola do ano anterior (p.p. do PIB), centrado em 15,436\%. A interação permite que a associação térmica varie com $A$.
+$T$ é a anomalia térmica (°C), $D$ o défice hídrico (desvios-padrão) e $A$ o peso agrícola do ano anterior (p.p. do PIB), centrado em 15,436\%. Como $A$ está centrado, $\beta_1$ representa a associação térmica quando a agricultura corresponde a 15,436\% do PIB. Por cada ponto percentual adicional de peso agrícola, essa associação varia em $\beta_4$.
 
 \begin{center}\small\setlength{\tabcolsep}{3pt}
 \begin{tabular}{@{}lccc@{}}\toprule
@@ -73,7 +73,7 @@ RE & Aleatório & --- & --- \\
 FE + data & Fixo & Sim & --- \\
 FE + saz. & Absorvido & Sim & Sim \\\bottomrule
 \end{tabular}\end{center}
-No último modelo, os efeitos país--mês absorvem $\alpha_i$. OLS e FE usam mínimos quadrados; RE, mínimos quadrados generalizados. Os declives são comuns aos países. Utilizam-se erros-padrão agrupados por país (14 graus de liberdade) e Driscoll--Kraay (DK; 1998), com janelas de 12 e 24 meses, para acomodar dependência temporal e transversal. A sensibilidade inclui a temperatura corrente e até três desfasamentos mensais, com as respetivas interações com $A$.
+As cinco especificações avaliam a estabilidade dos coeficientes perante diferentes controlos da heterogeneidade entre países, dos choques temporais comuns e da sazonalidade. No último modelo, os efeitos país--mês absorvem $\alpha_i$. OLS e FE usam mínimos quadrados; RE, mínimos quadrados generalizados. Os declives são comuns aos países. Utilizam-se erros-padrão agrupados por país (14 graus de liberdade) e, no FE final e nas suas extensões, Driscoll--Kraay (DK; 1998), robustos à dependência temporal e transversal, com janela principal de 12 meses e sensibilidade a 24. A inferência exige cautela dado o reduzido número de países. A sensibilidade considera a temperatura do mês anterior, as temperaturas corrente e anterior em simultâneo e uma extensão exploratória com a temperatura corrente e três desfasamentos mensais, incluindo as respetivas interações com $A$. Exploram-se ainda associações distintas para anomalias térmicas positivas e negativas.
 
 Os seis candidatos à previsão são estimados por máxima verosimilhança, sem regressores externos (Tabela 1).
 \begin{center}\small\setlength{\tabcolsep}{3pt}
@@ -146,7 +146,7 @@ Na regressão com temperatura do mês anterior ($n=4\,650$), a associação tér
 
 Como extensão exploratória, estimámos conjuntamente os desfasamentos de zero a três meses e as quatro interações com o peso agrícola ($n=4\,620$), mantendo os controlos do FE final. Com DK (12 meses), os coeficientes térmicos são $-0{,}065$, $0{,}113$, $0{,}075$ e $-0{,}001$. Apenas o do mês anterior tem IC individual que exclui zero (0,023 a 0,202). A interação nesse mês é 0,0081 (IC: 0,0014 a 0,0148). A soma dos quatro coeficientes térmicos é 0,121 (IC: $-0{,}057$ a $0{,}299$); com DK de 24 meses, $[-0{,}059;0{,}301]$. Os IC são pontuais, sem ajuste de multiplicidade. Na temperatura corrente, os declives para anomalias positivas e negativas são 0,070 e −0,198; a diferença depende da janela DK ($p=0{,}116$ a 12 meses e $0{,}036$ a 24).
 
-Os dados observacionais não permitem estabelecer causalidade: os FE não isolam o clima de fatores que mudam no tempo, como câmbios, conflitos e preços internacionais. Faccia et al. (2021) mostram que os resultados variam por estação e tipo de economia; Kotz et al. (2024) encontram respostas térmicas não lineares e dependentes do clima local. Os declives comuns e o peso agrícola anual podem ocultar parte dessa heterogeneidade.
+Os coeficientes representam associações condicionais, não efeitos causais identificados. Os efeitos fixos, consoante a especificação, controlam a heterogeneidade nacional constante, os choques comuns e a sazonalidade, mas não eliminam o confundimento por fatores que variam entre países e no tempo, como câmbios, conflitos e preços internacionais. Faccia et al. (2021) mostram que os resultados variam por estação e tipo de economia; Kotz et al. (2024) encontram respostas térmicas não lineares e dependentes do clima local. Os declives comuns e o peso agrícola anual podem ocultar parte dessa heterogeneidade.
 
 \subsection*{5.3 Série temporal do Níger e seleção do SARIMA}
 No treino, o Níger apresenta autocorrelação a 12 meses de 0,413 e peso agrícola médio de 37,4\% do PIB. A Figura 2 distingue treino e teste.
@@ -177,7 +177,7 @@ Ingénuo sazonal & 1,859 & 2,588 & 3,526 & 4,609 \\
 Média por mês & 1,584 & 2,104 & 2,957 & 3,765 \\
 \bottomrule\end{tabular}}\endgroup\end{center}
 {\footnotesize Tabela 3: MAE e RMSE em pontos logarítmicos mensais, na validação (2015–2024) e no teste (2025). Menor é melhor.}\par
-Na validação, M1 obtém RMSE de 2,036, melhor do que o ARIMA M6 (2,233) e o ingénuo sazonal (2,588). O ganho é de 8,9\% face ao ARIMA, mas apenas 3,2\% face à média histórica por mês (2,104). M5 obteve o menor RMSE na grelha exploratória de 22 especificações (2,013 contra 2,036, diferença de 1,1\%) e o Ljung--Box também não rejeita a ausência de autocorrelação ($p=0{,}480$; $0{,}634$; $0{,}227$, aos 12, 24 e 36 meses). O AR sazonal de M5 é próximo de um ($\hat{\Phi}_1=0{,}961$; IC de Wald: 0,919 a 1,003), compatível com forte persistência e favorável à diferença sazonal de M1, sem provar uma raiz unitária. M1 também é mais parcimonioso: um parâmetro de dinâmica contra três parâmetros na equação da média de M5, além da variância em ambos.
+Na validação, M1 obtém RMSE de 2,036, melhor do que o ARIMA M6 (2,233) e o ingénuo sazonal (2,588). O ganho é de 8,9\% face ao ARIMA, mas apenas 3,2\% face à média histórica por mês (2,104). M5 obteve o menor RMSE na grelha exploratória de 22 especificações (2,013 contra 2,036, diferença de 1,1\%) e o Ljung--Box também não rejeita a ausência de autocorrelação ($p=0{,}480$; $0{,}634$; $0{,}227$, aos 12, 24 e 36 meses). O AR sazonal de M5 é próximo de um ($\hat{\Phi}_1=0{,}961$; IC de Wald: 0,919 a 1,003), compatível com forte persistência e favorável à diferença sazonal de M1, sem provar uma raiz unitária. M1 é também mais parcimonioso: inclui um parâmetro dinâmico, enquanto M5 inclui dois parâmetros dinâmicos e uma constante.
 
 
 \subsection*{5.4 O teste de 2025}
