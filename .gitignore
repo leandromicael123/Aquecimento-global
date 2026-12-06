@@ -2,14 +2,3 @@ __pycache__/
 *.py[cod]
 .ipynb_checkpoints/
 .venv/
-.venv_validacao/
-tmp/
-
-# Ficheiros auxiliares da compilação LaTeX
-relatorio/*.aux
-relatorio/*.log
-relatorio/*.out
-relatorio/*.synctex.gz
-
-# Identificação de estudantes (versão de submissão)
-relatorio/autores.tex

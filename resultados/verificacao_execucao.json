@@ -1,26 +1,4 @@
 {
-  "estado": "concluido",
-  "inicio_utc": "2026-12-05T18:58:44.913515+00:00",
-  "python": "3.12.8",
-  "notebooks": [
-    {
-      "notebook": "trabalho_ML.ipynb",
-      "celulas_codigo": 84,
-      "erros": 0,
-      "sha256": "0750c97491ac7e6af7aff7f42690e83381b372ff954c0170e5d89a78a8cd43a9"
-    }
-  ],
-  "bibliotecas": {
-    "pandas": "2.2.3",
-    "numpy": "2.2.3",
-    "matplotlib": "3.10.1",
-    "scipy": "1.15.2",
-    "statsmodels": "0.14.6",
-    "linearmodels": "7.1",
-    "nbclient": "0.10.2",
-    "nbformat": "5.10.4",
-    "ipykernel": "6.29.5",
-    "threadpoolctl": "3.5.0"
-  },
-  "fim_utc": "2026-12-05T19:00:21.191299+00:00"
+  "estado": "por_validar",
+  "observacao": "Os resultados iniciais provêm do main anterior à reorganização. O workflow executa o notebook sem resultados prévios e substitui este registo depois de validar."
 }

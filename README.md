@@ -1,37 +1,28 @@
-# Clima e inflação alimentar
+# Clima e inflação alimentar — entregável
 
 Trabalho de grupo de Modelos Longitudinais, Licenciatura em Ciência de Dados, ISCTE, 2026/2027.
 
-## Objetivo
-
-Analisar a relação entre clima e inflação alimentar num painel mensal de 15 países (fevereiro de 2000 a dezembro de 2025) e avaliar a previsão da inflação alimentar no Níger em 2025.
-
-## Grupo
-
-Leandro Bernardo, Tiago Oeber da Fonseca, Paula Relvas, Pedro Gonçalves e Inês Alves Poeira.
-
-## Dados
-
-4 665 observações país–mês. A inflação alimentar provém da FAOSTAT, as variáveis económicas do WDI e os indicadores climáticos do CRU-CY. As fontes, o dicionário e os dados de entrada estão em [dados/originais](dados/originais/) e [dados/reproducao](dados/reproducao/). O painel processado está em [dados/processados](dados/processados/).
-
 ## Estrutura
 
-| Pasta ou ficheiro | Conteúdo |
-|---|---|
-| [trabalho_ML.ipynb](trabalho_ML.ipynb) | Análise completa. As etapas 01 a 03 preparam e exploram os dados, a 04 estima os modelos de painel e as etapas 05 e 06 identificam e estimam o SARIMA. |
-| [dados/](dados/) | Dados de entrada, painel preparado, amostras e fontes para reprodução. |
-| [resultados/](resultados/) | Tabelas, figuras e registo de execução. |
-| [relatorio/](relatorio/) | Relatório LaTeX, sínteses das duas partes e documentação metodológica. |
+- `Relatorio_Overleaf.pdf`: relatório final aprovado para entrega, com quatro páginas de conteúdo e uma de referências.
+- `código/trabalho_ML.ipynb`: notebook da análise completa.
+- `código/manifesto_fontes.json`: proveniência, versões, ligações e hashes das fontes.
+- `dados/fontes_originais/`: apenas os 51 ficheiros originais descarregados da FAOSTAT, CRU-CY e WDI. Não contém CSVs preparados pelo trabalho.
+- `resultados/dados_reconstruidos/`: CSVs reconstruídos a partir das fontes, incluindo o painel e as séries mensais e anuais.
+- `resultados/processados/` e `resultados/modelacao/`: painel preparado e amostras.
+- `resultados/tabelas/` e `resultados/graficos/`: outputs das análises.
+- `resultados/verificacao_fontes.json` e `resultados/verificacao_execucao.json`: registos de validação.
 
-## Execução
+## Reprodução
 
-Python 3.12. Na raiz do projeto, em PowerShell:
+Na raiz do projeto, instalar Python 3.12 e executar:
 
-```powershell
-python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+```bash
+python -m pip install -r código/requirements.txt
 ```
 
-Em Linux/macOS, substituir o caminho do interpretador por `.venv/bin/python`. Abrir `trabalho_ML.ipynb` na raiz no Jupyter ou no VS Code, selecionar o Python do ambiente criado e correr todas as células. O notebook contém a análise e os testes. O registo em `resultados/verificacao_execucao.json` identifica a versão executada.
+Abrir o notebook em Jupyter ou VS Code e executar todas as células por ordem, usando esse ambiente. Pode ser aberto a partir da raiz ou da pasta código. Os CSVs de resultados não são necessários à execução: os dados são reconstruídos antes de qualquer análise. Não é necessário aceder à Internet para recolher dados. Para comprovar a reprodução a partir do zero, mover temporariamente a pasta resultados para outro local e executar o notebook. O notebook recria os diretórios necessários e confere a integridade de cada fonte antes e depois da reconstrução. Não altera os ficheiros em dados/.
 
-O [relatório final em LaTeX](relatorio/Relatorio_Overleaf.tex) está em `relatorio/`, com as figuras em PDF utilizadas no documento. A versão pública omite os números de estudante; o PDF de submissão foi preparado separadamente. As versões anteriores estão em [relatorio/historico](relatorio/historico/).
+A validação do GitHub Actions executa o notebook sem resultados prévios, compara os três CSVs reconstruídos com as entradas do main de referência e verifica que as fontes continuam inalteradas. O relatório PDF é o artefacto aprovado do commit 4f767dc4ff45cf6e4b46bdec95c96e887a02b673.
+
+Fontes: FAOSTAT Consumer Price Indices; CRU-CY v4.10 (Harris et al., 2020, Scientific Data 7, 109, https://doi.org/10.1038/s41597-020-0453-3); World Development Indicators, Banco Mundial. Ver manifesto para URLs e versões.
