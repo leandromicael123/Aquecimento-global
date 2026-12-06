@@ -4,51 +4,36 @@ on:
     branches: [entregavel]
   workflow_dispatch:
 permissions:
-  contents: write
-  actions: read
+  contents: read
 concurrency:
   group: entregavel-validacao
   cancel-in-progress: false
 jobs:
   pdf:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
-        with:
-          ref: entregavel
-      - name: Confirmar conclusão da compilação do main
-        env:
-          GH_TOKEN: ${{ github.token }}
+      - name: Instalar XeLaTeX e fontes
         run: |
-          gh run watch 47714494013 --repo "$GITHUB_REPOSITORY" --exit-status
-      - uses: actions/download-artifact@v4
-        with:
-          name: Relatorio_Overleaf
-          run-id: 47714494013
-          github-token: ${{ github.token }}
-          path: .
-      - name: Confirmar PDF e publicar
-        run: |
-          test -s Relatorio_Overleaf.pdf
           sudo apt-get update -qq
-          sudo apt-get install -y -qq poppler-utils
-          test "$(pdfinfo Relatorio_Overleaf.pdf | awk '/^Pages:/ {print $2}')" = 5
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          pdftotext Relatorio_Overleaf.pdf /tmp/relatorio.txt
-          python3 -c "import re; from pathlib import Path; text=re.sub(r'\\s+', ' ', Path('/tmp/relatorio.txt').read_text()); assert 'favorecendo a' in text and 'especificação mais simples' in text and 'menores valores' in text, 'Texto revisto não encontrado'"
-          python3 -c "import re; from pathlib import Path; text=re.sub(r'\\s+', ' ', Path('/tmp/relatorio.txt').read_text()); assert all(x in text for x in ['Leandro Bernardo (125293)', 'Tiago Oeber (130667)', 'Paula Relvas (43905)', 'Pedro Gonçalves (130668)', 'Inês Alves Poeira (130584)']); assert 'Tiago Oeber da Fonseca' not in text"
-          echo "PDF atualizado: 5 páginas, texto revisto e autores confirmados"
-          sed -i 's/7c64dbd3f9d83d34d53c320783c648f5c744fca2/3853cbd01e0339d6f69c27b31880650d4364d415/g' README.md
-          git add -f Relatorio_Overleaf.pdf
-          git add README.md
-          if ! git diff --cached --quiet; then
-            git commit -m "Adicionar PDF final verificado"
-            git push origin HEAD:entregavel
-          fi
+          sudo apt-get install -y -qq texlive-xetex texlive-latex-extra texlive-lang-portuguese texlive-fonts-recommended lmodern poppler-utils
+      - name: Recompilar e validar o relatório
+        run: |
+          set -e
+          mkdir -p /tmp/relatorio-compilado
+          (
+            cd "relatório/latex"
+            xelatex -interaction=nonstopmode -halt-on-error -output-directory=/tmp/relatorio-compilado -jobname=relatorio "relatório.tex"
+            xelatex -interaction=nonstopmode -halt-on-error -output-directory=/tmp/relatorio-compilado -jobname=relatorio "relatório.tex"
+          )
+          test "$(pdfinfo "relatório/relatório.pdf" | awk '/^Pages:/ {print $2}')" = 5
+          test "$(pdfinfo /tmp/relatorio-compilado/relatorio.pdf | awk '/^Pages:/ {print $2}')" = 5
+          pdftotext -layout "relatório/relatório.pdf" /tmp/publicado.txt
+          pdftotext -layout /tmp/relatorio-compilado/relatorio.pdf /tmp/recompilado.txt
+          cmp /tmp/publicado.txt /tmp/recompilado.txt
+          python3 -c "import re; from pathlib import Path; text=re.sub(r'\\s+', ' ', Path('/tmp/publicado.txt').read_text()); assert all(x in text for x in ['Leandro Bernardo (125293)', 'Tiago Oeber (130667)', 'Paula Relvas (43905)', 'Pedro Gonçalves (130668)', 'Inês Alves Poeira (130584)']); assert 'Tiago Oeber da Fonseca' not in text"
+          echo "Relatório: 5 páginas, autores e texto da recompilação confirmados."
   reproducao:
-    if: github.event_name == 'workflow_dispatch' || !contains(github.event.head_commit.message, '[pdf-only]')
-    needs: pdf
     runs-on: ubuntu-latest
     timeout-minutes: 60
     env:
@@ -58,21 +43,16 @@ jobs:
       MPLBACKEND: Agg
     steps:
       - uses: actions/checkout@v4
-        with:
-          ref: entregavel
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - name: Instalar dependências
         run: python -m pip install -r "código/requirements.txt"
-      - name: Executar notebook desde as fontes originais
+      - name: Validar o notebook e as fontes em ambiente isolado
         run: python "código/validar_entregavel.py"
-      - name: Publicar resultados verificados
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A -- "código/trabalho_ML.ipynb" resultados
-          if ! git diff --cached --quiet; then
-            git commit -m "Regenerar resultados e validar notebook desde as fontes"
-            git push origin HEAD:entregavel
-          fi
+      - name: Guardar registos de validação
+        uses: actions/upload-artifact@v4
+        with:
+          name: verificacao-entregavel
+          path: resultados/verificacao*.json
+          if-no-files-found: error
