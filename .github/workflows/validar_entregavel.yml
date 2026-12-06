@@ -20,11 +20,11 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh run watch 47713144446 --repo "$GITHUB_REPOSITORY" --exit-status
+          gh run watch 47714132277 --repo "$GITHUB_REPOSITORY" --exit-status
       - uses: actions/download-artifact@v4
         with:
           name: Relatorio_Overleaf
-          run-id: 47713144446
+          run-id: 47714132277
           github-token: ${{ github.token }}
           path: .
       - name: Confirmar PDF e publicar
@@ -37,8 +37,9 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           pdftotext Relatorio_Overleaf.pdf /tmp/relatorio.txt
           python3 -c "import re; from pathlib import Path; text=re.sub(r'\\s+', ' ', Path('/tmp/relatorio.txt').read_text()); assert 'favorecendo a' in text and 'especificação mais simples' in text and 'menores valores' in text, 'Texto revisto não encontrado'"
-          echo "PDF atualizado: 5 páginas e texto revisto confirmado"
-          sed -i 's/4f767dc4ff45cf6e4b46bdec95c96e887a02b673/7c64dbd3f9d83d34d53c320783c648f5c744fca2/g' README.md
+          python3 -c "import re; from pathlib import Path; text=re.sub(r'\\s+', ' ', Path('/tmp/relatorio.txt').read_text()); assert all(x in text for x in ['Leandro Bernardo (125293)', 'Tiago Oeber (130667)', 'Paula Relvas (43905)', 'Pedro Gonçalves (130668)', 'Inês Alves Poeira (130584)']); assert 'Tiago Oeber da Fonseca' not in text"
+          echo "PDF atualizado: 5 páginas, texto revisto e autores confirmados"
+          sed -i 's/7c64dbd3f9d83d34d53c320783c648f5c744fca2/76c37a421f08271117fe4ebf35a42deb81b7aad1/g' README.md
           git add -f Relatorio_Overleaf.pdf
           git add README.md
           if ! git diff --cached --quiet; then
