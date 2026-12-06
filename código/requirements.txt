@@ -9,3 +9,4 @@ ipykernel==6.29.5
 linearmodels==7.1
 threadpoolctl==3.5.0
 Jinja2==3.1.6
+nbconvert==7.16.6
