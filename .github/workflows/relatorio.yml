@@ -1,0 +1,31 @@
+name: Compilar relatório PDF
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'relatorio/**'
+      - 'resultados/**'
+      - '.github/workflows/relatorio.yml'
+permissions:
+  contents: read
+jobs:
+  pdf:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Instalar XeLaTeX e fontes
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y texlive-xetex texlive-latex-extra texlive-lang-portuguese texlive-fonts-recommended lmodern poppler-utils
+      - name: Compilar relatório
+        working-directory: relatorio
+        run: |
+          xelatex -interaction=nonstopmode -halt-on-error Relatorio_Overleaf.tex
+          xelatex -interaction=nonstopmode -halt-on-error Relatorio_Overleaf.tex
+          pdfinfo Relatorio_Overleaf.pdf
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Relatorio_Overleaf
+          path: relatorio/Relatorio_Overleaf.pdf
+          if-no-files-found: error
