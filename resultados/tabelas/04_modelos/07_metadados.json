@@ -4,33 +4,33 @@
   "grupos": 15,
   "meses": 311,
   "hausman": {
-    "estatistica": 10.465677549724791,
+    "estatistica": 10.465677549751996,
     "gl": 4,
-    "p_valor": 0.033273071135841284,
+    "p_valor": 0.03327307113546131,
     "matriz_positiva": true,
     "autovalores": [
-      5.7515064832477975e-09,
-      5.419039844404205e-07,
-      1.0786537680472417e-06,
-      0.00011271655947327997
+      5.751506483229498e-09,
+      5.419039844343224e-07,
+      1.0786537680464625e-06,
+      0.00011271655947328409
     ],
     "metodo": "Variância comum do RE, sem alterar coeficientes nem regularizar a matriz",
-    "sigma2_fe": 3.101590541046123,
+    "sigma2_fe": 3.1015905410461238,
     "sigma2_re": 3.105903636280839,
     "autovalores_sem_normalizacao": [
-      -1.8829693373549873e-06,
-      -7.089995153334617e-09,
-      1.0080554258544369e-07,
-      0.00011251653777439831
+      -1.882969337360354e-06,
+      -7.089995153299924e-09,
+      1.0080554258478746e-07,
+      0.00011251653777440241
     ],
     "ressalva": "Referência clássica: requer RE eficiente; não é robusta aos padrões residuais observados."
   },
   "mundlak": {
-    "estatistica_f": 5.730420469650802,
+    "estatistica_f": 5.7304204696526115,
     "gl_numerador": 4,
     "gl_denominador": 14,
-    "p_valor": 0.006024668909363739,
-    "wald": 22.92168187860321,
+    "p_valor": 0.006024668909356064,
+    "wald": 22.921681878610446,
     "n": 4665,
     "grupos": 15,
     "hipotese": "Coeficientes das quatro médias nacionais conjuntamente iguais a zero",
@@ -38,8 +38,8 @@
   },
   "theta_re": 0.6640428329089404,
   "variancias_re": {
-    "Effects": 0.07838715121797804,
-    "Residual": 3.101590541046123,
+    "Effects": 0.07838715121797805,
+    "Residual": 3.1015905410461238,
     "Percent due to Effects": 0.024650220474398188
   },
   "validacoes": [

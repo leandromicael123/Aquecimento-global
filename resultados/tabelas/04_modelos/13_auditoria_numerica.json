@@ -1,6 +1,6 @@
 {
-  "condicao_regressores_apos_controlos": 1.4934757192668122,
-  "erro_maximo_fwl": 3.049643870767227e-15,
+  "condicao_regressores_apos_controlos": 1.4934757192668118,
+  "erro_maximo_fwl": 4.218847493575595e-15,
   "centro_agricultura": 15.436017756224686,
   "janelas_dk": [
     12,
