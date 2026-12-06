@@ -5,13 +5,19 @@ Trabalho de grupo de Modelos Longitudinais, Licenciatura em Ciência de Dados, I
 ## Estrutura
 
 - `Relatorio_Overleaf.pdf`: relatório final aprovado para entrega, com quatro páginas de conteúdo e uma de referências.
-- `código/trabalho_ML.ipynb`: notebook da análise completa.
+- `código/trabalho_ML.ipynb`: notebook da análise completa, com comentários nas células Python.
+- `código/latex/`: fonte LaTeX do relatório e as três figuras necessárias à compilação.
+- `resultados/trabalho_ML.html`: exportação do notebook com o código comentado.
 - `código/manifesto_fontes.json`: proveniência, versões, ligações e hashes das fontes.
 - `dados/fontes_originais/`: apenas os 51 ficheiros originais descarregados da FAOSTAT, CRU-CY e WDI. Não contém CSVs preparados pelo trabalho.
 - `resultados/dados_reconstruidos/`: CSVs reconstruídos a partir das fontes, incluindo o painel e as séries mensais e anuais.
 - `resultados/processados/` e `resultados/modelacao/`: painel preparado e amostras.
 - `resultados/tabelas/` e `resultados/graficos/`: outputs das análises.
 - `resultados/verificacao_fontes.json` e `resultados/verificacao_execucao.json`: registos de validação.
+
+## Compilação do relatório
+
+Na pasta `código/latex`, executar duas vezes `xelatex -interaction=nonstopmode -halt-on-error Relatorio_Overleaf.tex`. Requer XeLaTeX, a fonte Liberation Serif e os pacotes LaTeX indicados no preâmbulo.
 
 ## Reprodução
 

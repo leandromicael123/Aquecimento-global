@@ -14,7 +14,8 @@
 </tbody></table></div>
 <h4>Estrutura do projeto</h4>
 <p>As fontes arquivadas em <code>dados/fontes_originais/</code> são as únicas entradas de dados. O notebook verifica os hashes SHA-256, reconstrói os CSVs e escreve todos os dados derivados, tabelas e gráficos em <code>resultados/</code>. O [README](../README.md) explica a execução.</p></section>
-<section class="cell"><details class="codigo"><summary>In [1] · Código</summary><pre class="source">from pathlib import Path
+<section class="cell"><details class="codigo"><summary>In [1] · Código</summary><pre class="source"># Localizar a raiz do projeto e preparar a pasta onde serão reconstruídos os dados.
+from pathlib import Path
 from IPython.display import Image, Markdown, display
 
 raiz = next((p for p in (Path.cwd().resolve(), *Path.cwd().resolve().parents)
@@ -25,7 +26,8 @@ if raiz is None:
 pasta_dados = raiz / &quot;resultados&quot; / &quot;dados_reconstruidos&quot;
 pasta_dados.mkdir(parents=True, exist_ok=True)</pre></details></section>
 <section class="markdown"><p><strong>Funções de apresentação</strong></p></section>
-<section class="cell"><details class="codigo"><summary>In [2] · Código</summary><pre class="source">import hashlib
+<section class="cell"><details class="codigo"><summary>In [2] · Código</summary><pre class="source"># Definir funções comuns de formatação, exportação e apresentação de tabelas e figuras.
+import hashlib
 import textwrap
 from pathlib import Path
 
@@ -82,6 +84,7 @@ UNITS = {
 VARS = list(VAR_LABELS)
 
 
+# Formatar números para apresentação em português, sem alterar os valores calculados.
 def pt(value, digits=2):
     return (
         f&quot;{value:,.{digits}f}&quot;.replace(&quot;,&quot;, &quot;_&quot;)
@@ -90,6 +93,7 @@ def pt(value, digits=2):
     )
 
 
+# Aplicar a configuração gráfica comum a todas as figuras.
 def configurar():
     installed = {font.name for font in font_manager.fontManager.ttflist}
     font = &quot;Montserrat&quot; if &quot;Montserrat&quot; in installed else &quot;DejaVu Sans&quot;
@@ -119,6 +123,7 @@ def configurar():
     return font
 
 
+# Criar e devolver as pastas de tabelas e gráficos da etapa.
 def dirs(root, etapa):
     tables = root / &quot;resultados&quot; / &quot;tabelas&quot; / etapa
     figures = root / &quot;resultados&quot; / &quot;graficos&quot; / etapa
@@ -127,6 +132,7 @@ def dirs(root, etapa):
     return tables, figures
 
 
+# Apresentar a tabela com os formatos definidos para cada variável.
 def tabela(df, titulo, precisao=3, formatos=None):
     formatters = {
         col: (lambda v, p=precisao: pt(v, p))
@@ -181,10 +187,12 @@ def tabela(df, titulo, precisao=3, formatos=None):
     )
 
 
+# Exportar uma tabela para o ficheiro CSV correspondente.
 def csv(df, path, index=False):
     df.to_csv(path, index=index, encoding=&quot;utf-8-sig&quot;, date_format=&quot;%Y-%m-%d&quot;)
 
 
+# Uniformizar títulos, unidades e elementos dos eixos.
 def eixo(ax, titulo, xlabel, ylabel, zero=False):
     ax.set_title(titulo, loc=&quot;left&quot;, pad=12)
     ax.set_xlabel(xlabel, labelpad=8)
@@ -195,6 +203,7 @@ def eixo(ax, titulo, xlabel, ylabel, zero=False):
         ax.axhline(0, color=CINZA, linewidth=0.65, zorder=1)
 
 
+# Identificar a figura e o seu contexto de leitura.
 def cabecalho_fig(fig, numero, titulo, subtitulo):
     fig.suptitle(
         f&quot;{numero}  |  {titulo}&quot;,
@@ -218,6 +227,7 @@ def cabecalho_fig(fig, numero, titulo, subtitulo):
     )
 
 
+# Guardar a figura nos formatos previstos e apresentá-la.
 def salvar(fig, path, nota_texto):
     # Todas as figuras têm notas de leitura e fontes, e exportação vetorial.
     footer = &quot;\n&quot;.join(textwrap.wrap(nota_texto, width=155))
@@ -237,6 +247,7 @@ def salvar(fig, path, nota_texto):
     plt.close(fig)
 
 
+# Representar uma matriz de valores em formato de mapa de calor.
 def mapa(
     ax,
     data,
@@ -284,10 +295,12 @@ def mapa(
     return im
 
 
+# Calcular o hash SHA-256 para verificar a integridade de um ficheiro.
 def hash_file(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
+# Apresentar o plano de alterações associado aos diagnósticos.
 def apresentar_plano(alteracoes):
     &quot;&quot;&quot;Apresenta o índice e as propostas de alteração.&quot;&quot;&quot;
     tabela(
@@ -306,7 +319,9 @@ def apresentar_plano(alteracoes):
 <section class="markdown"><h3>1.1 Proveniência e integridade das fontes</h3>
 <p>Verificam-se os 51 hashes das fontes originais antes de reconstruir os indicadores. Os CSVs reconstruídos são a única entrada das etapas seguintes.</p></section>
 <section class="markdown"><p><strong>Reconstrução a partir das fontes arquivadas</strong></p></section>
-<section class="cell"><details class="codigo"><summary>In [3] · Código</summary><pre class="source">def construir_dataset(pasta_fontes, pasta_destino):
+<section class="cell"><details class="codigo"><summary>In [3] · Código</summary><pre class="source"># Reconstruir o painel mensal a partir das fontes arquivadas, respeitando a frequência de cada indicador.
+# Ler as fontes originais e reconstruir os indicadores usados no painel.
+def construir_dataset(pasta_fontes, pasta_destino):
     from pathlib import Path
     import json
     import platform
@@ -495,12 +510,14 @@ def apresentar_plano(alteracoes):
 
     build()</pre></details></section>
 <section class="markdown"><p><strong>Verificação da integridade das fontes e reconstrução</strong></p></section>
-<section class="cell"><details class="codigo"><summary>In [4] · Código</summary><pre class="source">import hashlib
+<section class="cell"><details class="codigo"><summary>In [4] · Código</summary><pre class="source"># Verificar os ficheiros originais através dos hashes SHA-256 registados no manifesto.
+import hashlib
 import json
 
 import pandas as pd
 
 
+# Comparar os ficheiros existentes com os hashes esperados no manifesto.
 def verificar(raiz):
     pacote = raiz / &quot;dados&quot;
     manifesto = json.loads((raiz / &quot;código&quot; / &quot;manifesto_fontes.json&quot;).read_text(encoding=&quot;utf-8&quot;))
@@ -524,12 +541,14 @@ def verificar(raiz):
     pd.DataFrame(manifesto).to_csv(destino / &quot;fontes.csv&quot;, index=False, encoding=&quot;utf-8-sig&quot;)
     print(f&quot;{len(verificacoes)} fontes verificadas; indicadores reconstruídos em resultados/.&quot;)
     return verificacoes</pre></details></section>
-<section class="cell"><details class="codigo"><summary>In [5] · Código</summary><pre class="source">fontes_verificadas = verificar(raiz)
+<section class="cell"><details class="codigo"><summary>In [5] · Código</summary><pre class="source"># Interromper a execução se algum ficheiro original não corresponder ao manifesto.
+fontes_verificadas = verificar(raiz)
 assert all(fonte[&quot;confere&quot;] for fonte in fontes_verificadas)</pre></details><pre class="stream ">{&quot;painel&quot;: 4665, &quot;paises&quot;: 15, &quot;meses&quot;: 311, &quot;omissos&quot;: 0, &quot;portugal_treino&quot;: 299, &quot;portugal_teste&quot;: 12}
 51 fontes verificadas; indicadores reconstruídos em resultados/.
 </pre></section>
 <section class="markdown"><p><strong>Leitura e validação dos dados</strong></p></section>
-<section class="cell"><details class="codigo"><summary>In [6] · Código</summary><pre class="source">from pathlib import Path
+<section class="cell"><details class="codigo"><summary>In [6] · Código</summary><pre class="source"># Definir verificações de cobertura, omissos, transformações e valores extremos do painel.
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
@@ -541,12 +560,14 @@ ECONOMICAS = [
 ]
 
 
+# Carregar o painel e preparar os campos necessários à análise.
 def ler_painel(pasta_dados):
     ficheiro = Path(pasta_dados) / &quot;painel_indicadores.csv&quot;
     dados = pd.read_csv(ficheiro, parse_dates=[&quot;data&quot;])
     return dados.sort_values(CHAVE).reset_index(drop=True)
 
 
+# Verificar a extensão temporal e o número de observações de cada país.
 def resumir_cobertura(dados):
     &quot;&quot;&quot;Conta os meses por país e verifica a grelha completa país–mês.&quot;&quot;&quot;
     meses = pd.date_range(dados.data.min(), dados.data.max(), freq=&quot;MS&quot;)
@@ -580,6 +601,7 @@ def resumir_cobertura(dados):
     return resumo, cobertura
 
 
+# Contar valores em falta por variável.
 def contar_omissos(dados):
     return pd.DataFrame(
         {
@@ -593,6 +615,7 @@ def contar_omissos(dados):
     )
 
 
+# Validar os campos obrigatórios e as restrições de qualidade.
 def conferir_campos(dados, variaveis):
     &quot;&quot;&quot;Interrompe a análise se houver chaves ou metadados incoerentes.&quot;&quot;&quot;
     if dados[CHAVE].isna().any().any() or dados.duplicated(CHAVE).any():
@@ -614,6 +637,7 @@ def conferir_campos(dados, variaveis):
         raise ValueError(&quot;Uma covariável anual varia dentro do ano.&quot;)
 
 
+# Verificar as transformações já aplicadas na reconstrução dos dados.
 def conferir_transformacoes(dados, pasta_dados):
     anuais = pd.read_csv(Path(pasta_dados) / &quot;dados_brutos_anuais.csv&quot;)
     comparacao = dados.merge(
@@ -659,6 +683,7 @@ def conferir_transformacoes(dados, pasta_dados):
     return conferencia
 
 
+# Sinalizar extremos através dos limites definidos pelo intervalo interquartil.
 def sinalizar_iqr(serie):
     &quot;&quot;&quot;Sinaliza valores fora de Q1 − 1,5 IQR e Q3 + 1,5 IQR.&quot;&quot;&quot;
     q1, q3 = serie.quantile([0.25, 0.75])
@@ -666,6 +691,7 @@ def sinalizar_iqr(serie):
     return (serie &lt; q1 - 1.5 * amplitude) | (serie &gt; q3 + 1.5 * amplitude)
 
 
+# Resumir os extremos detetados em cada variável.
 def resumir_extremos(dados, variaveis):
     linhas = []
     for variavel in variaveis:
@@ -678,7 +704,8 @@ def resumir_extremos(dados, variaveis):
             }
         )
     return pd.DataFrame(linhas)</pre></details></section>
-<section class="cell"><details class="codigo"><summary>In [7] · Código</summary><pre class="source">configurar()
+<section class="cell"><details class="codigo"><summary>In [7] · Código</summary><pre class="source"># Carregar o painel reconstruído e calcular a cobertura por país e período.
+configurar()
 pasta_dados = raiz / &quot;resultados&quot; / &quot;dados_reconstruidos&quot;
 dados = ler_painel(pasta_dados)
 
@@ -693,7 +720,8 @@ resumo, cobertura = resumir_cobertura(dados)</pre></details></section>
 <section class="markdown"><h3>1.3 Variáveis, unidades e frequência</h3>
 <p>A resposta e as variáveis climáticas são mensais. As covariáveis económicas são anuais, referentes ao ano anterior, e repetem-se nos meses do ano corrente. Não houve interpolação. A repetição não cria medições económicas mensais independentes.</p>
 <p>A inflação é <code>100 × [ln(IPC_t) − ln(IPC_t−1)]</code>: aproximadamente percentagem mensal, diferente da taxa homóloga e da variação percentual exata. O défice hídrico positivo indica condições mais secas; não é SPEI. As interações têm unidades compostas.</p></section>
-<section class="cell"><details class="codigo"><summary>In [8] · Código</summary><pre class="source">unidades = pd.DataFrame(
+<section class="cell"><details class="codigo"><summary>In [8] · Código</summary><pre class="source"># Construir o dicionário de variáveis com as respetivas unidades de medida.
+unidades = pd.DataFrame(
     [
         {
             &quot;Variável&quot;: VAR_LABELS[coluna],
@@ -781,7 +809,8 @@ csv(unidades, tabelas / &quot;01_variaveis_e_unidades.csv&quot;)</pre></details>
 </div></section>
 <section class="markdown"><h3>1.4 Formato longo e cobertura</h3>
 <p>Cada linha representa um país num mês. A chave é <code>pais_iso3</code> + <code>data</code>. O primeiro dia do mês identifica o período, não a data exata de recolha. Verificamos os pares da grelha completa país × mês, além de contar as observações por país.</p></section>
-<section class="cell"><details class="codigo"><summary>In [9] · Código</summary><pre class="source">conferir_campos(dados, VARS)
+<section class="cell"><details class="codigo"><summary>In [9] · Código</summary><pre class="source"># Confirmar a unicidade da chave país-mês e o equilíbrio do painel.
+conferir_campos(dados, VARS)
 assert resumo[&quot;duplicados&quot;] == 0
 assert resumo[&quot;equilibrado&quot;]
 cobertura_visivel = cobertura.rename(
@@ -949,7 +978,8 @@ csv(dados, raiz / &quot;resultados&quot; / &quot;processados&quot; / &quot;paine
 <p>Cada um dos 15 países contribui com 311 meses, de fevereiro de 2000 a dezembro de 2025. O IPC de janeiro de 2000 serve de base ao cálculo da primeira variação mensal.</p></section>
 <section class="markdown"><h3>1.5 Omissos, extremos e tratamento</h3>
 <p>Inspecionamos as 16 colunas. Não se substituem valores em falta por zero. Os extremos são sinalizados pela regra <code>Q1 − 1,5 × IQR</code> e <code>Q3 + 1,5 × IQR</code>; essa regra pode assinalar diferenças estruturais entre países e não determina exclusões.</p></section>
-<section class="cell"><details class="codigo"><summary>In [10] · Código</summary><pre class="source">omissos = contar_omissos(dados)
+<section class="cell"><details class="codigo"><summary>In [10] · Código</summary><pre class="source"># Quantificar omissos e extremos sem eliminar observações da amostra.
+omissos = contar_omissos(dados)
 tabela(omissos, &quot;Tabela 1.3 · Valores em falta por coluna&quot;)
 csv(omissos, tabelas / &quot;03_omissos_e_tipos.csv&quot;)
 extremos = resumir_extremos(dados, VARS)
@@ -1171,7 +1201,8 @@ csv(extremos, tabelas / &quot;04_sinalizacao_iqr.csv&quot;)</pre></details><div 
 <p>As 16 colunas estão completas. A regra global do intervalo interquartil sinaliza 519 observações de inflação (11,1%). A etapa 03 compara estes casos com os identificados dentro de cada país e confere a variação do IPC nas fontes.</p></section>
 <section class="markdown"><h3>1.6 Conferência das transformações e alinhamento anual</h3>
 <p>Verificamos o logaritmo do PIB, o peso agrícola do ano anterior e as duas interações usando a tabela anual. Uma concordância numérica verifica o cálculo; não demonstra que o dado já estivesse publicado em tempo real.</p></section>
-<section class="cell"><details class="codigo"><summary>In [11] · Código</summary><pre class="source">conferencia = conferir_transformacoes(dados, pasta_dados)
+<section class="cell"><details class="codigo"><summary>In [11] · Código</summary><pre class="source"># Conferir as transformações das variáveis e o alinhamento temporal dos indicadores.
+conferencia = conferir_transformacoes(dados, pasta_dados)
 tabela(
     conferencia,
     &quot;Tabela 1.5 · Conferência das transformações&quot;,
@@ -1232,7 +1263,8 @@ csv(conferencia, tabelas / &quot;05_transformacoes_conferidas.csv&quot;)</pre></
   </tbody>
 </table>
 </div></section>
-<section class="cell"><details class="codigo"><summary>In [12] · Código</summary><pre class="source">flags = (
+<section class="cell"><details class="codigo"><summary>In [12] · Código</summary><pre class="source"># Contabilizar os códigos de proveniência da FAOSTAT para o IPC alimentar.
+flags = (
     dados.flag_ipc_faostat.value_counts()
     .rename_axis(&quot;Flag FAOSTAT&quot;)
     .reset_index(name=&quot;Observações&quot;)
@@ -1293,7 +1325,8 @@ csv(flags, tabelas / &quot;07_origem_ipc.csv&quot;)</pre></details><div class="s
 <p>As quatro transformações apresentam erros absolutos inferiores a 10⁻⁹. A flag X identifica valores de organizações externas (4 463 observações); A identifica valores oficiais (202). X não significa imputação. Mantemos as 4 665 observações; a conferência aritmética não avalia revisões ou diferenças nos cabazes.</p></section>
 <section class="markdown"><h3>1.7 Decisões de preparação</h3>
 <p>Guardamos o painel ordenado sem alterar a resposta ou as covariáveis. A inflação é mensal; as variáveis económicas são anuais e desfasadas um ano. A base permite análise retrospetiva, mas não documenta disponibilidade das variáveis em tempo real.</p></section>
-<section class="cell"><details class="codigo"><summary>In [13] · Código</summary><pre class="source">import json
+<section class="cell"><details class="codigo"><summary>In [13] · Código</summary><pre class="source"># Registar as decisões de preparação e a integridade da entrada utilizada na análise.
+import json
 
 registo = {
     **resumo,
@@ -1306,10 +1339,12 @@ registo = {
 <section class="markdown"><h2 id="sec-2">02. Exploração do painel</h2>
 <p>Cada país contribui com 311 meses. Começamos por comparar as distribuições nacionais. Depois separamos as diferenças entre países das oscilações mensais dentro de cada país e examinamos como a inflação acompanha os indicadores climáticos.</p></section>
 <section class="markdown"><p><strong>Funções de exploração</strong></p></section>
-<section class="cell"><details class="codigo"><summary>In [14] · Código</summary><pre class="source">import pandas as pd
+<section class="cell"><details class="codigo"><summary>In [14] · Código</summary><pre class="source"># Definir as estatísticas descritivas e as decomposições utilizadas na exploração do painel.
+import pandas as pd
 
 
 
+# Calcular medidas de localização, dispersão e quantis das variáveis.
 def estatisticas_globais(dados, variaveis):
     nomes = {
         &quot;count&quot;: &quot;N&quot;,
@@ -1329,6 +1364,7 @@ def estatisticas_globais(dados, variaveis):
     return resumo.reset_index(names=&quot;coluna&quot;)
 
 
+# Calcular estatísticas descritivas separadamente para cada país.
 def estatisticas_por_pais(dados):
     return (
         dados.groupby([&quot;pais_iso3&quot;, &quot;pais&quot;])[Y]
@@ -1337,10 +1373,12 @@ def estatisticas_por_pais(dados):
     )
 
 
+# Resumir a distribuição da inflação entre países em cada mês.
 def evolucao_agregada(dados):
     return dados.groupby(&quot;data&quot;)[Y].agg([&quot;mean&quot;, &quot;median&quot;])
 
 
+# Distinguir a dispersão entre unidades da dispersão temporal.
 def decompor_dispersao(dados, variaveis):
     &quot;&quot;&quot;Calcula os três desvios padrão; não são componentes aditivas.&quot;&quot;&quot;
     linhas = []
@@ -1362,6 +1400,7 @@ def decompor_dispersao(dados, variaveis):
     return pd.DataFrame(linhas)
 
 
+# Agregar as anomalias térmicas à frequência anual.
 def anomalias_anuais(dados):
     return dados.pivot_table(
         index=&quot;pais&quot;,
@@ -1376,6 +1415,7 @@ import pandas as pd
 
 
 
+# Construir medidas comparáveis para os países.
 def comparar_paises(dados):
     tabela = dados.groupby(&quot;pais&quot;)[Y].agg(
         media=&quot;mean&quot;,
@@ -1391,6 +1431,7 @@ def comparar_paises(dados):
     return tabela.reset_index().sort_values(&quot;media&quot;, ascending=False)
 
 
+# Calcular as estatísticas por período e as diferenças entre períodos.
 def comparar_periodos(dados):
     &quot;&quot;&quot;Compara taxas mensais; não as confunde com inflação anual acumulada.&quot;&quot;&quot;
     trabalho = dados.copy()
@@ -1420,6 +1461,7 @@ def comparar_periodos(dados):
     return resumo, nacional.reset_index()
 
 
+# Decompor a variabilidade total nas componentes entre e dentro dos países.
 def decompor_variancia(dados, variaveis):
     &quot;&quot;&quot;Decompõe a soma de quadrados, com ponderação pelo número de meses.&quot;&quot;&quot;
     linhas = []
@@ -1440,6 +1482,7 @@ def decompor_variancia(dados, variaveis):
     return pd.DataFrame(linhas)
 
 
+# Comparar as médias térmicas das janelas climáticas definidas.
 def comparar_janelas_climaticas(dados):
     &quot;&quot;&quot;Usa duas janelas completas de cinco anos, com 60 meses por país.&quot;&quot;&quot;
     cedo = dados.loc[dados.ano.between(2001, 2005)]
@@ -1457,6 +1500,7 @@ def comparar_janelas_climaticas(dados):
     )
 
 
+# Calcular associações lineares exploratórias com a inflação.
 def correlacoes_com_inflacao(dados):
     &quot;&quot;&quot;Compara associações brutas, dentro do país e após dupla centração.&quot;&quot;&quot;
     variaveis = [
@@ -1492,6 +1536,7 @@ def correlacoes_com_inflacao(dados):
     return pd.DataFrame(linhas)
 
 
+# Identificar os extremos mensais e a amplitude dos perfis sazonais.
 def resumir_perfil_sazonal(perfil):
     resumo = pd.DataFrame(
         {
@@ -1511,13 +1556,15 @@ def resumir_perfil_sazonal(perfil):
         &quot;Amplitude (p.p. aprox.)&quot;, ascending=False
     )</pre></details></section>
 <section class="markdown"><p><strong>Funções gráficas</strong></p></section>
-<section class="cell"><details class="codigo"><summary>In [15] · Código</summary><pre class="source">import matplotlib.dates as mdates
+<section class="cell"><details class="codigo"><summary>In [15] · Código</summary><pre class="source"># Definir funções gráficas reutilizáveis para os resultados exploratórios e os diagnósticos.
+import matplotlib.dates as mdates
 import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.lines import Line2D
 
 
 
+# Representar a evolução temporal de cada país.
 def trajetorias_por_pais(dados, pasta):
     figura, eixos = plt.subplots(
         5, 3, figsize=(17, 17), sharex=True, sharey=True
@@ -1569,6 +1616,7 @@ def trajetorias_por_pais(dados, pasta):
     )
 
 
+# Comparar graficamente a distribuição da inflação.
 def distribuicoes_nacionais(dados, pasta):
     medias = dados.groupby(&quot;pais&quot;)[Y].mean().sort_values()
     grupos = [dados.loc[dados.pais.eq(pais), Y] for pais in medias.index]
@@ -1622,6 +1670,7 @@ def distribuicoes_nacionais(dados, pasta):
     )
 
 
+# Representar a trajetória da inflação agregada.
 def evolucao_da_media(mensal, pasta):
     figura, ax = plt.subplots(figsize=(13, 5.8))
     media_movel = mensal[&quot;mean&quot;].rolling(12, min_periods=12).mean()
@@ -1666,6 +1715,7 @@ def evolucao_da_media(mensal, pasta):
     )
 
 
+# Visualizar as componentes da dispersão.
 def dispersao_entre_dentro(variacao, pasta):
     colunas = [
         Y,
@@ -1711,6 +1761,7 @@ def dispersao_entre_dentro(variacao, pasta):
     )
 
 
+# Visualizar a evolução das anomalias térmicas.
 def mapa_anomalias(anual, pasta):
     figura, ax = plt.subplots(figsize=(15, 7.5))
     limite = float(np.abs(anual.to_numpy()).max())
@@ -1743,6 +1794,7 @@ def mapa_anomalias(anual, pasta):
     )
 
 
+# Comparar os perfis mensais dos países.
 def mapa_sazonal(perfil, pasta):
     tabela = perfil.copy()
     tabela.columns = MESES
@@ -1774,6 +1826,7 @@ def mapa_sazonal(perfil, pasta):
     )
 
 
+# Representar a autocorrelação nos desfasamentos selecionados.
 def mapa_autocorrelacao(acfs, pasta):
     figura, eixos = plt.subplots(1, 2, figsize=(18, 8))
     nomes = [
@@ -1813,6 +1866,7 @@ def mapa_autocorrelacao(acfs, pasta):
     )
 
 
+# Visualizar a intensidade dos movimentos comuns ao longo do tempo.
 def serie_choques(choques, pasta):
     figura, ax = plt.subplots(figsize=(13, 6))
     ax.plot(
@@ -1861,6 +1915,7 @@ def serie_choques(choques, pasta):
     )
 
 
+# Representar a matriz de correlações entre países.
 def mapa_correlacoes(correlacao, pasta):
     figura, ax = plt.subplots(figsize=(13, 10))
     mapa(
@@ -1891,6 +1946,7 @@ def mapa_correlacoes(correlacao, pasta):
     )
 
 
+# Comparar a frequência de valores extremos por país.
 def extremos_por_pais(resumo, pasta):
     resumo = resumo.sort_values(&quot;percentagem&quot;)
     figura, ax = plt.subplots(figsize=(12, 8))
@@ -1918,6 +1974,7 @@ def extremos_por_pais(resumo, pasta):
     )
 
 
+# Visualizar o efeito dos extremos sobre as médias.
 def sensibilidade_da_media(sensibilidade, pasta):
     tabela = sensibilidade.sort_values(&quot;media_original&quot;)
     posicoes = np.arange(len(tabela))
@@ -1961,14 +2018,16 @@ def sensibilidade_da_media(sensibilidade, pasta):
         &quot; tratamento. Mudanças nos coeficientes terão de ser avaliadas após&quot;
         &quot; estimação.&quot;,
     )</pre></details></section>
-<section class="cell"><details class="codigo"><summary>In [16] · Código</summary><pre class="source">configurar()
+<section class="cell"><details class="codigo"><summary>In [16] · Código</summary><pre class="source"># Preparar os dados e os diretórios da segunda etapa.
+configurar()
 pasta_dados = raiz / &quot;resultados&quot; / &quot;dados_reconstruidos&quot;
 dados = ler_painel(pasta_dados)
 
 tabelas, graficos = dirs(raiz, &quot;02_exploracao&quot;)</pre></details></section>
 <section class="markdown"><h3>2.1 Estatísticas descritivas</h3>
 <p>Cada observação país–mês tem igual peso. O painel é equilibrado, pelo que cada país contribui com 311 meses. Unidades diferentes não são comparadas diretamente pela dimensão numérica do desvio padrão.</p></section>
-<section class="cell"><details class="codigo"><summary>In [17] · Código</summary><pre class="source">descritivas = estatisticas_globais(dados, VARS)
+<section class="cell"><details class="codigo"><summary>In [17] · Código</summary><pre class="source"># Calcular e guardar as estatísticas descritivas globais das variáveis.
+descritivas = estatisticas_globais(dados, VARS)
 tabela(
     descritivas.drop(columns=&quot;coluna&quot;),
     &quot;Tabela 2.1 · Estatísticas globais&quot;,
@@ -2110,25 +2169,29 @@ csv(estatisticas_por_pais(dados), tabelas / &quot;02_inflacao_por_pais.csv&quot;
 <p>A inflação mensal varia entre −10,13 pontos logarítmicos no Benim, em fevereiro de 2022, e +11,88 na Nigéria, em julho de 2005. O desvio padrão do conjunto é 1,78.</p></section>
 <section class="markdown"><h3>2.2 Trajetórias por país</h3>
 <p>Todos os painéis usam a mesma escala. Azul: taxa mensal. Laranja: média móvel retrospetiva dos últimos 12 meses, sem usar meses futuros. O suavizador perde os primeiros 11 meses e não constitui ajuste sazonal.</p></section>
-<section class="cell"><details class="codigo"><summary>In [18] · Código</summary><pre class="source">trajetorias_por_pais(dados, graficos)
+<section class="cell"><details class="codigo"><summary>In [18] · Código</summary><pre class="source"># Comparar as trajetórias mensais e a inflação média por país.
+trajetorias_por_pais(dados, graficos)
 medias = dados.groupby(&quot;pais&quot;)[Y].mean().sort_values()</pre></details></section>
 <section class="markdown"><figure><img class="plot" alt="trajetorias por pais" src="graficos/02_exploracao/01_trajetorias_por_pais.png" onerror="this.onerror=null;this.src='https://github.com/leandromicael123/Aquecimento-global/raw/refs/heads/entregavel/resultados/graficos/02_exploracao/01_trajetorias_por_pais.png'"><figcaption><a href="https://github.com/leandromicael123/Aquecimento-global/raw/refs/heads/entregavel/resultados/graficos/02_exploracao/01_trajetorias_por_pais.png">Abrir gráfico original</a></figcaption></figure></section>
 <section class="markdown"><h4>Nível médio e volatilidade</h4>
 <p>A inflação mensal média é 1,20 na Nigéria, 0,19 em Portugal e 0,13 no Japão. O Burundi e o Brasil têm médias relativamente próximas (0,84 e 0,58), mas as oscilações mensais são muito maiores no Burundi. O desvio padrão é 2,99, contra 0,81 no Brasil.</p></section>
 <section class="markdown"><h3>2.3 Distribuições nacionais</h3>
 <p>As caixas mostram Q1, mediana e Q3; os bigodes seguem a regra de 1,5 × IQR. O ponto azul é a média. Os pontos exteriores são omitidos apenas do gráfico: permanecem no painel e nas estatísticas. As caixas não são intervalos de confiança.</p></section>
-<section class="cell"><details class="codigo"><summary>In [19] · Código</summary><pre class="source">distribuicoes_nacionais(dados, graficos)</pre></details></section>
+<section class="cell"><details class="codigo"><summary>In [19] · Código</summary><pre class="source"># Visualizar a distribuição da inflação nos países da amostra.
+distribuicoes_nacionais(dados, graficos)</pre></details></section>
 <section class="markdown"><figure><img class="plot" alt="distribuicoes nacionais" src="graficos/02_exploracao/02_distribuicoes_nacionais.png" onerror="this.onerror=null;this.src='https://github.com/leandromicael123/Aquecimento-global/raw/refs/heads/entregavel/resultados/graficos/02_exploracao/02_distribuicoes_nacionais.png'"><figcaption><a href="https://github.com/leandromicael123/Aquecimento-global/raw/refs/heads/entregavel/resultados/graficos/02_exploracao/02_distribuicoes_nacionais.png">Abrir gráfico original</a></figcaption></figure></section>
 <section class="markdown"><h4>Distribuições por país</h4>
 <p>Benim e Espanha têm médias próximas (0,20 e 0,26), embora o desvio padrão seja mais de cinco vezes superior no Benim (2,83 contra 0,51). No Níger, os preços desceram em 47,3% dos meses. Na Nigéria, essa proporção foi de 11,9%.</p></section>
 <section class="markdown"><h3>2.4 Evolução da média transversal</h3>
 <p>Comparam-se a média e a mediana dos países em cada mês. Os países não são ponderados pela população ou despesa alimentar: esta agregação não é uma taxa oficial de inflação mundial.</p></section>
-<section class="cell"><details class="codigo"><summary>In [20] · Código</summary><pre class="source">mensal = evolucao_agregada(dados)
+<section class="cell"><details class="codigo"><summary>In [20] · Código</summary><pre class="source"># Agregar a inflação por mês sem ponderar os países pela população.
+mensal = evolucao_agregada(dados)
 evolucao_da_media(mensal, graficos)
 csv(mensal.reset_index(), tabelas / &quot;03_evolucao_agregada.csv&quot;)
 pico = mensal[&quot;mean&quot;].idxmax()</pre></details></section>
 <section class="markdown"><figure><img class="plot" alt="evolucao agregada" src="graficos/02_exploracao/03_evolucao_agregada.png" onerror="this.onerror=null;this.src='https://github.com/leandromicael123/Aquecimento-global/raw/refs/heads/entregavel/resultados/graficos/02_exploracao/03_evolucao_agregada.png'"><figcaption><a href="https://github.com/leandromicael123/Aquecimento-global/raw/refs/heads/entregavel/resultados/graficos/02_exploracao/03_evolucao_agregada.png">Abrir gráfico original</a></figcaption></figure></section>
-<section class="cell"><details class="codigo"><summary>In [21] · Código</summary><pre class="source">periodos, periodos_pais = comparar_periodos(dados)
+<section class="cell"><details class="codigo"><summary>In [21] · Código</summary><pre class="source"># Comparar a evolução da inflação entre os períodos definidos.
+periodos, periodos_pais = comparar_periodos(dados)
 tabela(periodos, &quot;Tabela 2.2 · Inflação mensal por período&quot;)
 comparacao_pais = periodos_pais.rename(
     columns={
@@ -2354,7 +2417,8 @@ csv(periodos_pais, tabelas / &quot;07_periodos_por_pais.csv&quot;)</pre></detail
 <p>Os períodos têm 119, 120 e 72 meses, respetivamente. Cada país tem o mesmo peso dentro de cada período. São médias mensais, não taxas anuais acumuladas.</p></section>
 <section class="markdown"><h3>2.5 Variabilidade entre e dentro dos países</h3>
 <p><strong>Entre:</strong> desvio padrão das 15 médias nacionais. <strong>Dentro:</strong> desvio padrão dos desvios face à média do respetivo país. Os denominadores são diferentes; estas medidas não são parcelas aditivas de variância. Cada painel da figura usa a unidade indicada no seu eixo.</p></section>
-<section class="cell"><details class="codigo"><summary>In [22] · Código</summary><pre class="source">variacao = decompor_dispersao(dados, VARS)
+<section class="cell"><details class="codigo"><summary>In [22] · Código</summary><pre class="source"># Separar a dispersão entre países da dispersão dentro de cada país.
+variacao = decompor_dispersao(dados, VARS)
 tabela(
     variacao.drop(columns=&quot;coluna&quot;),
     &quot;Tabela 2.4 · Variabilidade entre e dentro&quot;,
@@ -2451,7 +2515,8 @@ dispersao_entre_dentro(variacao, graficos)</pre></details><div class="scroll"><s
   </tbody>
 </table>
 </div></section>
-<section class="cell"><details class="codigo"><summary>In [23] · Código</summary><pre class="source">partes_variancia = decompor_variancia(dados, VARS)
+<section class="cell"><details class="codigo"><summary>In [23] · Código</summary><pre class="source"># Quantificar o contributo das componentes da variabilidade para a variância total.
+partes_variancia = decompor_variancia(dados, VARS)
 tabela(
     partes_variancia, &quot;Tabela 2.5 · Percentagens da soma de quadrados total&quot;
 )
@@ -2535,11 +2600,13 @@ csv(partes_variancia, tabelas / &quot;08_partes_da_variancia.csv&quot;)</pre></d
 <p>A decomposição usa somas de quadrados aditivas, não a soma dos desvios padrão da tabela anterior.</p></section>
 <section class="markdown"><h3>2.6 Evolução das anomalias térmicas</h3>
 <p>As células representam médias anuais de anomalias mensais face à referência 1991–2020, calculada por país e mês. Fevereiro–dezembro de 2000 contém 11 meses; os outros anos contêm 12. Médias nacionais e anuais podem ocultar extremos locais.</p></section>
-<section class="cell"><details class="codigo"><summary>In [24] · Código</summary><pre class="source">anual = anomalias_anuais(dados)
+<section class="cell"><details class="codigo"><summary>In [24] · Código</summary><pre class="source"># Agregar as anomalias térmicas por ano para identificar padrões de evolução.
+anual = anomalias_anuais(dados)
 mapa_anomalias(anual, graficos)
 csv(anual.reset_index(), tabelas / &quot;05_anomalias_anuais.csv&quot;)</pre></details></section>
 <section class="markdown"><figure><img class="plot" alt="anomalias termicas" src="graficos/02_exploracao/05_anomalias_termicas.png" onerror="this.onerror=null;this.src='https://github.com/leandromicael123/Aquecimento-global/raw/refs/heads/entregavel/resultados/graficos/02_exploracao/05_anomalias_termicas.png'"><figcaption><a href="https://github.com/leandromicael123/Aquecimento-global/raw/refs/heads/entregavel/resultados/graficos/02_exploracao/05_anomalias_termicas.png">Abrir gráfico original</a></figcaption></figure></section>
-<section class="cell"><details class="codigo"><summary>In [25] · Código</summary><pre class="source">janelas_clima = comparar_janelas_climaticas(dados)
+<section class="cell"><details class="codigo"><summary>In [25] · Código</summary><pre class="source"># Comparar as anomalias térmicas nas duas janelas de cinco anos.
+janelas_clima = comparar_janelas_climaticas(dados)
 tabela(
     janelas_clima.rename(columns={&quot;pais&quot;: &quot;País&quot;}),
     &quot;Tabela 2.6 · Anomalias em duas janelas de cinco anos&quot;,
@@ -2680,7 +2747,8 @@ csv(janelas_clima, tabelas / &quot;09_janelas_climaticas.csv&quot;)</pre></detai
 <p>A comparação de médias não estima uma tendência anual nem representa diretamente a temperatura global.</p></section>
 <section class="markdown"><h3>2.7 Associação exploratória entre clima e inflação</h3>
 <p>Para responder à segunda questão de investigação, comparamos correlações de Pearson em três escalas: observações brutas, desvios face à média do país, e desvios após retirar as médias de país e de data. A última transformação usa a grelha equilibrada e remove movimentos aditivos comuns de país e de mês–ano. Não ajusta simultaneamente todas as covariáveis, não é um modelo causal e não produz aqui testes de significância.</p></section>
-<section class="cell"><details class="codigo"><summary>In [26] · Código</summary><pre class="source">associacoes = correlacoes_com_inflacao(dados)
+<section class="cell"><details class="codigo"><summary>In [26] · Código</summary><pre class="source"># Calcular associações exploratórias contemporâneas, sem interpretação causal.
+associacoes = correlacoes_com_inflacao(dados)
 tabela(associacoes, &quot;Tabela 2.7 · Correlações contemporâneas com a inflação&quot;)
 csv(associacoes, tabelas / &quot;10_correlacoes_exploratorias.csv&quot;)</pre></details><div class="scroll"><style type="text/css">
 #T_338bd caption {
@@ -2752,7 +2820,8 @@ csv(associacoes, tabelas / &quot;10_correlacoes_exploratorias.csv&quot;)</pre></
 <section class="markdown"><h2 id="sec-3">03. Sazonalidade, dependência temporal e extremos</h2>
 <p>Um pico de inflação pode repetir-se no mesmo mês de cada ano ou atingir vários países ao mesmo tempo. Comparamos os perfis mensais nacionais, medimos a dependência entre meses e verificamos os extremos nas fontes. A última secção especifica as amostras que a etapa 04 compara.</p></section>
 <section class="markdown"><p><strong>Funções de diagnóstico</strong></p></section>
-<section class="cell"><details class="codigo"><summary>In [27] · Código</summary><pre class="source">from pathlib import Path
+<section class="cell"><details class="codigo"><summary>In [27] · Código</summary><pre class="source"># Definir os diagnósticos de sazonalidade, autocorrelação, extremos e preparação das amostras.
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
@@ -2778,6 +2847,7 @@ ESPECIFICACOES = {
 }
 
 
+# Calcular os perfis médios mensais da inflação.
 def perfil_sazonal(dados):
     trabalho = dados.assign(
         mes_calendario=dados.data.dt.month,
@@ -2792,6 +2862,7 @@ def perfil_sazonal(dados):
     )
 
 
+# Retirar os efeitos de calendário na especificação definida.
 def ajustar_calendario(grupo, desfasamentos=12):
     &quot;&quot;&quot;Ajusta uma tendência linear e 11 indicadores mensais com constante.&quot;&quot;&quot;
     grupo = grupo.sort_values(&quot;data&quot;).reset_index(drop=True)
@@ -2807,6 +2878,7 @@ def ajustar_calendario(grupo, desfasamentos=12):
     return modelo
 
 
+# Aplicar os testes de sazonalidade aos países.
 def testar_sazonalidade(dados):
     &quot;&quot;&quot;Compara Kruskal com Wald/HAC; BH é aplicado por família de 15 testes.&quot;&quot;&quot;
     linhas = []
@@ -2839,6 +2911,7 @@ def testar_sazonalidade(dados):
     return testes
 
 
+# Comparar a dependência temporal das séries e dos resíduos.
 def diagnosticar_dependencia(dados):
     &quot;&quot;&quot;Mede a dependência antes e depois de ajustar calendário e tendência.&quot;&quot;&quot;
     linhas = []
@@ -2884,6 +2957,7 @@ def diagnosticar_dependencia(dados):
     return tabela, pd.DataFrame(acfs)
 
 
+# Identificar movimentos partilhados e correlações entre países.
 def medir_choques_comuns(dados):
     &quot;&quot;&quot;Retira o perfil país–mês e calcula média transversal e correlações.&quot;&quot;&quot;
     trabalho = dados.assign(mes_calendario=dados.data.dt.month)
@@ -2902,6 +2976,7 @@ def medir_choques_comuns(dados):
     return resumo, matriz.corr()
 
 
+# Verificar a inflação calculada a partir dos índices de preços.
 def conferir_inflacao(dados, pasta_dados):
     &quot;&quot;&quot;Recalcula a resposta a partir do IPC publicado incluído no conjunto.&quot;&quot;&quot;
     brutos = pd.read_csv(
@@ -2937,6 +3012,7 @@ def conferir_inflacao(dados, pasta_dados):
     return conferencia
 
 
+# Identificar e resumir observações extremas para diagnóstico.
 def analisar_extremos(conferencia):
     resultado = conferencia.copy()
     resultado[&quot;iqr_global&quot;] = sinalizar_iqr(resultado[Y])
@@ -2960,6 +3036,7 @@ def analisar_extremos(conferencia):
     return resultado.loc[selecionados].copy(), resumo
 
 
+# Avaliar a influência dos valores extremos nas estatísticas.
 def sensibilidade_extremos(dados):
     &quot;&quot;&quot;Compara a distribuição com uma aparagem de 1% por cauda e país.&quot;&quot;&quot;
     trabalho = dados.copy()
@@ -2981,6 +3058,7 @@ def sensibilidade_extremos(dados):
     return resumo
 
 
+# Construir amostras para comparar especificações na mesma base de dados.
 def preparar_amostras(dados):
     &quot;&quot;&quot;Devolve as duas amostras por especificação e a interseção.&quot;&quot;&quot;
     amostras = {}
@@ -3006,6 +3084,7 @@ def preparar_amostras(dados):
     return amostras, pd.DataFrame(linhas)
 
 
+# Organizar os diagnósticos que justificam as escolhas de modelação.
 def plano_alteracoes(
     sazonalidade, dependencia, extremos, correlacao, n_amostra
 ):
@@ -3128,7 +3207,8 @@ def plano_alteracoes(
             &quot;Como verificar&quot;,
         ],
     )</pre></details></section>
-<section class="cell"><details class="codigo"><summary>In [28] · Código</summary><pre class="source">configurar()
+<section class="cell"><details class="codigo"><summary>In [28] · Código</summary><pre class="source"># Recarregar o painel e preparar as pastas da etapa de diagnóstico.
+configurar()
 pasta_dados = raiz / &quot;resultados&quot; / &quot;dados_reconstruidos&quot;
 dados = ler_painel(pasta_dados)
 
@@ -3136,7 +3216,8 @@ tabelas, graficos = dirs(raiz, &quot;03_diagnosticos&quot;)</pre></details></sec
 <section class="markdown"><h3>3.1 Sazonalidade: padrão visual e teste HAC</h3>
 <p>Comparamos médias mensais centradas por país. Em cada país, ajustamos uma regressão auxiliar com constante, tendência linear e 11 indicadores de mês.</p>
 <p>O teste de Wald verifica se os 11 coeficientes são conjuntamente nulos, com covariância HAC a 12 e 24 atrasos. Aplicamos Benjamini–Hochberg aos 15 testes de cada método; a dependência entre países limita a interpretação. Kruskal–Wallis é apenas uma comparação exploratória porque não considera dependência serial. <a href="https://www.statsmodels.org/stable/generated/statsmodels.regression.linear_model.RegressionResults.get_robustcov_results.html">Documentação HAC</a>.</p></section>
-<section class="cell"><details class="codigo"><summary>In [29] · Código</summary><pre class="source">perfil = perfil_sazonal(dados)
+<section class="cell"><details class="codigo"><summary>In [29] · Código</summary><pre class="source"># Comparar perfis sazonais e testes de sazonalidade, incluindo versões com correção HAC.
+perfil = perfil_sazonal(dados)
 sazonalidade = testar_sazonalidade(dados)
 mapa_sazonal(perfil, graficos)
 colunas_sazonais = [&quot;pais&quot;, &quot;q_kruskal&quot;, &quot;q_hac_12&quot;, &quot;q_hac_24&quot;]
@@ -3288,7 +3369,8 @@ csv(perfil.reset_index(), tabelas / &quot;02_perfil_sazonal.csv&quot;)</pre></de
 </table>
 </div></section>
 <section class="markdown"><figure><img class="plot" alt="perfil sazonal" src="graficos/03_diagnosticos/01_perfil_sazonal.png" onerror="this.onerror=null;this.src='https://github.com/leandromicael123/Aquecimento-global/raw/refs/heads/entregavel/resultados/graficos/03_diagnosticos/01_perfil_sazonal.png'"><figcaption><a href="https://github.com/leandromicael123/Aquecimento-global/raw/refs/heads/entregavel/resultados/graficos/03_diagnosticos/01_perfil_sazonal.png">Abrir gráfico original</a></figcaption></figure></section>
-<section class="cell"><details class="codigo"><summary>In [30] · Código</summary><pre class="source">amplitudes = resumir_perfil_sazonal(perfil)
+<section class="cell"><details class="codigo"><summary>In [30] · Código</summary><pre class="source"># Identificar os meses de máximo e mínimo e calcular a amplitude sazonal por país.
+amplitudes = resumir_perfil_sazonal(perfil)
 tabela(amplitudes, &quot;Tabela 3.2 · Meses de máximo e mínimo e amplitude sazonal&quot;)
 csv(amplitudes, tabelas / &quot;12_amplitudes_sazonais.csv&quot;)</pre></details><div class="scroll"><style type="text/css">
 #T_7ee8e caption {
@@ -3458,7 +3540,8 @@ csv(amplitudes, tabelas / &quot;12_amplitudes_sazonais.csv&quot;)</pre></details
 <section class="markdown"><h3>3.2 Dependência temporal: antes e depois do calendário</h3>
 <p>Calculamos autocorrelações até 24 meses e Ljung–Box até ao desfasamento 12 em cada país. Comparamos a resposta original com os resíduos da regressão auxiliar de calendário e tendência. A continuidade mensal é verificada antes do cálculo.</p>
 <p>Ljung–Box testa conjuntamente autocorrelações; não testa normalidade. Na série residual, os valores-p são referências exploratórias: a retirada de componentes estimadas e eventuais quebras tornam a calibração menos direta. Não são diagnósticos de resíduos de um modelo de painel final. <a href="https://www.statsmodels.org/stable/generated/statsmodels.stats.diagnostic.acorr_ljungbox.html">Documentação de Ljung–Box</a>.</p></section>
-<section class="cell"><details class="codigo"><summary>In [31] · Código</summary><pre class="source">dependencia, acfs = diagnosticar_dependencia(dados)
+<section class="cell"><details class="codigo"><summary>In [31] · Código</summary><pre class="source"># Comparar a autocorrelação antes e depois de retirar os efeitos de calendário.
+dependencia, acfs = diagnosticar_dependencia(dados)
 mapa_autocorrelacao(acfs, graficos)
 dependencia_visivel = dependencia.rename(
     columns={
@@ -3741,7 +3824,8 @@ csv(acfs, tabelas / &quot;04_acf_1_a_24_meses.csv&quot;)</pre></details><div cla
 <p>No Senegal, a ACF a 12 meses passa de 0,516 para −0,039 e no Mali de 0,381 para −0,024. No Brasil, a ACF a um mês permanece elevada (0,638 para 0,636); em Portugal sobe de 0,229 para 0,302. O calendário não absorve toda a persistência. Voltamos a examinar os resíduos na etapa 04.</p></section>
 <section class="markdown"><h3>3.3 Movimentos comuns e correlações entre países</h3>
 <p>Retiramos a média do mesmo país e mês do calendário e calculamos a média e a mediana transversais dos desvios. Os pares usam a mesma janela de meses. Esta centração não retira tendências nem identifica causalmente um choque mundial: correlações podem refletir fatores regionais ou acontecimentos não observados. O perfil usa toda a amostra e teria de ser recalculado apenas no treino num exercício de previsão.</p></section>
-<section class="cell"><details class="codigo"><summary>In [32] · Código</summary><pre class="source">choques, correlacao = medir_choques_comuns(dados)
+<section class="cell"><details class="codigo"><summary>In [32] · Código</summary><pre class="source"># Identificar movimentos comuns e dependência contemporânea entre países.
+choques, correlacao = medir_choques_comuns(dados)
 serie_choques(choques, graficos)
 mapa_correlacoes(correlacao, graficos)
 maiores_choques = choques.assign(absoluto=choques.media_transversal.abs())
@@ -3868,7 +3952,8 @@ csv(correlacao.reset_index(), tabelas / &quot;06_correlacoes_paises.csv&quot;)</
 <section class="markdown"><h3>3.4 Verificação complementar: extremos</h3>
 <p>Recalculamos a inflação a partir do IPC do mês anterior e do mês atual, verificando a distância de um mês. Comparamos a sinalização IQR global com a calculada dentro de cada país. Um caso pode satisfazer ambas, mas é contado uma só vez na união.</p>
 <p>A concordância com o IPC publicado confirma a transformação numérica. Não verifica alterações de cabaz, metodologia ou erros nas entidades produtoras. Os sinalizadores A/X também não certificam ausência de estimativas a montante.</p></section>
-<section class="cell"><details class="codigo"><summary>In [33] · Código</summary><pre class="source">conferencia = conferir_inflacao(dados, pasta_dados)
+<section class="cell"><details class="codigo"><summary>In [33] · Código</summary><pre class="source"># Conferir o cálculo da inflação e identificar observações extremas para inspeção.
+conferencia = conferir_inflacao(dados, pasta_dados)
 extremos, resumo_extremos = analisar_extremos(conferencia)
 extremos_por_pais(resumo_extremos, graficos)
 casos = extremos.assign(absoluto=extremos[Y].abs()).nlargest(12, &quot;absoluto&quot;)
@@ -4066,7 +4151,8 @@ csv(resumo_extremos, tabelas / &quot;08_extremos_por_pais.csv&quot;)</pre></deta
 <section class="markdown"><h4>Valores extremos</h4>
 <p>A união das regras global e nacional sinaliza 600 observações (12,9%): 519 globais, 185 nacionais e 104 comuns. Benim tem 103 sinalizações globais e três nacionais; Espanha, uma global e 20 nacionais.</p>
 <p>Seis países (Benim, Burundi, Burkina Faso, Níger, Senegal e Mali) concentram 78,7% dos casos. Eliminar extremos indiscriminadamente alteraria a composição da amostra. O recálculo da inflação a partir do IPC confirma os valores dentro de 10⁻⁹; a confirmação nas fontes continua necessária para classificar um registo como erro.</p></section>
-<section class="cell"><details class="codigo"><summary>In [34] · Código</summary><pre class="source">sensibilidade = sensibilidade_extremos(dados)
+<section class="cell"><details class="codigo"><summary>In [34] · Código</summary><pre class="source"># Medir a sensibilidade das estatísticas descritivas aos valores extremos.
+sensibilidade = sensibilidade_extremos(dados)
 sensibilidade_da_media(sensibilidade, graficos)
 csv(sensibilidade, tabelas / &quot;09_sensibilidade_descritiva.csv&quot;)
 erro_maximo = conferencia.erro_absoluto.max()
@@ -4076,7 +4162,8 @@ maior_mudanca = sensibilidade.diferenca_media.abs().max()</pre></details></secti
 <p>Com limites nacionais nos quantis 1% e 99%, a média da Nigéria passa de 1,203 para 1,174 e o desvio padrão de 1,725 para 1,522. Em Portugal, a média quase não muda (0,18742 para 0,18727), mas o desvio padrão desce de 0,668 para 0,618. A resposta original é preservada; a sensibilidade aos coeficientes é avaliada na etapa 04.</p></section>
 <section class="markdown"><h3>3.5 Amostras comparáveis para os modelos</h3>
 <p>Preservam-se as duas amostras originalmente preparadas. A especificação <strong>agricultura</strong> é a principal da etapa 04, com a variável anual centrada e a interação recalculada. A amostra desenvolvimento fica disponível como exploração complementar; não se apresentam seis modelos concorrentes na síntese.</p></section>
-<section class="cell"><details class="codigo"><summary>In [35] · Código</summary><pre class="source">amostras, comparacao = preparar_amostras(dados)
+<section class="cell"><details class="codigo"><summary>In [35] · Código</summary><pre class="source"># Construir e exportar amostras comparáveis para os modelos de painel.
+amostras, comparacao = preparar_amostras(dados)
 pasta_modelacao = raiz / &quot;resultados&quot; / &quot;modelacao&quot;
 pasta_modelacao.mkdir(parents=True, exist_ok=True)
 for nome, amostra in amostras.items():
@@ -4151,7 +4238,8 @@ csv(comparacao, tabelas / &quot;10_comparabilidade_especificacoes.csv&quot;)</pr
 <p>As especificações de desenvolvimento e agricultura usam 4 665 observações, 15 países e 311 meses, sem perdas por omissos. Os ficheiros em <code>resultados/modelacao/</code> mantêm a chave país–data. A comparação Pooled/FE/RE usa a mesma amostra, covariáveis e tratamento temporal; variantes com desfasamentos são comparadas na amostra comum.</p></section>
 <section class="markdown"><h3>3.6 Implicações para a modelação</h3>
 <p>A etapa 04 usa estes diagnósticos para comparar efeitos de país, data e sazonalidade, inferência agrupada e sensibilidades aos extremos.</p></section>
-<section class="cell"><details class="codigo"><summary>In [36] · Código</summary><pre class="source">alteracoes = plano_alteracoes(
+<section class="cell"><details class="codigo"><summary>In [36] · Código</summary><pre class="source"># Relacionar os diagnósticos exploratórios com as escolhas de especificação.
+alteracoes = plano_alteracoes(
     sazonalidade, dependencia, extremos, correlacao, len(amostras[&quot;comum&quot;])
 )
 estados = {
@@ -4287,7 +4375,8 @@ csv(alteracoes, tabelas / &quot;11_plano_de_alteracoes.csv&quot;)</pre></details
 <section class="markdown"><h2 id="sec-4">04. Modelos de painel</h2>
 <p>Como muda a associação entre temperatura e inflação quando comparamos cada país consigo próprio? Estimamos primeiro pooled OLS, efeitos fixos e efeitos aleatórios com os mesmos quatro termos. Depois acrescentamos efeitos de data e um calendário mensal próprio de cada país. Os intervalos da comparação principal agrupam os erros por país (15 grupos).</p></section>
 <section class="markdown"><p><strong>Funções de estimação e diagnóstico</strong></p></section>
-<section class="cell"><details class="codigo"><summary>In [37] · Código</summary><pre class="source">import json
+<section class="cell"><details class="codigo"><summary>In [37] · Código</summary><pre class="source"># Definir os estimadores de painel, os testes de especificação e os diagnósticos dos resíduos.
+import json
 import warnings
 from pathlib import Path
 
@@ -4305,6 +4394,7 @@ Y = &quot;inflacao_alimentar_log_pct&quot;
 TERMOS = [&quot;calor&quot;, &quot;defice&quot;, &quot;agricultura_c&quot;, &quot;calor_agricultura&quot;]
 
 
+# Preparar a resposta, as covariáveis e a interação para os modelos.
 def preparar(dados):
     d = dados.sort_values([&quot;pais_iso3&quot;, &quot;data&quot;]).reset_index(drop=True).copy()
     conferir_campos(
@@ -4333,6 +4423,7 @@ def preparar(dados):
     return d, centro
 
 
+# Construir a matriz de desenho com os efeitos e controlos especificados.
 def desenho(d, pais=False, data=False, sazonal=False, tendencias=False,
             termos=TERMOS):
     &quot;&quot;&quot;Contrastes explícitos de posto completo, incluindo país × mês.
@@ -4373,6 +4464,7 @@ def desenho(d, pais=False, data=False, sazonal=False, tendencias=False,
     return pd.concat(blocos, axis=1)
 
 
+# Estimar a especificação OLS com os efeitos solicitados.
 def ajustar_ols(d, **efeitos):
     x = desenho(d, **efeitos)
     convencional = sm.OLS(d[Y], x).fit()
@@ -4399,6 +4491,7 @@ def ajustar_ols(d, **efeitos):
     }
 
 
+# Estimar o modelo de efeitos aleatórios.
 def ajustar_re(d):
     painel = d.set_index([&quot;pais_iso3&quot;, &quot;data&quot;])
     modelo = RandomEffects(painel[Y], sm.add_constant(painel[TERMOS]))
@@ -4421,6 +4514,7 @@ def ajustar_re(d):
     }
 
 
+# Reunir estimativas e medidas de inferência numa tabela comparável.
 def tabela_coeficientes(modelos, grupos=15):
     linhas = []
     critico = t.ppf(0.975, grupos - 1)
@@ -4447,6 +4541,7 @@ def tabela_coeficientes(modelos, grupos=15):
     return pd.DataFrame(linhas)
 
 
+# Comparar FE e RE através do teste de Hausman.
 def hausman(fe, re):
     &quot;&quot;&quot;Hausman clássico com variância comum do RE (princípio de sigmamore).
 
@@ -4490,6 +4585,7 @@ def hausman(fe, re):
     )
 
 
+# Avaliar a especificação RE através da inclusão das médias por país.
 def testar_mundlak(d):
     &quot;&quot;&quot;Testa conjuntamente as médias por país dos quatro regressores.
 
@@ -4541,6 +4637,7 @@ def testar_mundlak(d):
     return teste, tabela, modelo.params[TERMOS]
 
 
+# Avaliar a dispersão e dependência temporal dos resíduos.
 def diagnosticar_residuos(d, modelos):
     linhas, sintese = [], []
     for nome, r in modelos.items():
@@ -4580,6 +4677,7 @@ def diagnosticar_residuos(d, modelos):
     return pd.DataFrame(linhas), pd.DataFrame(sintese)
 
 
+# Aplicar testes de raiz unitária e estacionariedade.
 def testes_estacionariedade(dados):
     &quot;&quot;&quot;Covariáveis anuais testadas uma vez por ano, nunca como 311 réplicas.&quot;&quot;&quot;
     linhas = []
@@ -4633,6 +4731,7 @@ def testes_estacionariedade(dados):
     return pd.DataFrame(linhas)
 
 
+# Estimar as especificações de painel e exportar os diagnósticos.
 def estimar_modelos_painel(dados, pasta):
     pasta = Path(pasta)
     pasta.mkdir(parents=True, exist_ok=True)
@@ -4761,7 +4860,8 @@ def estimar_modelos_painel(dados, pasta):
     )
     return coefs, res, resumo, meta</pre></details></section>
 <section class="markdown"><p><strong>Funções de inferência robusta, desfasamentos e R² parcial</strong></p></section>
-<section class="cell"><details class="codigo"><summary>In [38] · Código</summary><pre class="source">import json
+<section class="cell"><details class="codigo"><summary>In [38] · Código</summary><pre class="source"># Definir a inferência robusta, os modelos com desfasamentos e o R² parcial.
+import json
 from pathlib import Path
 
 import numpy as np
@@ -4773,6 +4873,7 @@ from threadpoolctl import threadpool_limits
 
 
 
+# Reavaliar a inferência dos modelos através das verificações definidas.
 def auditar(dados, pasta):
     pasta = Path(pasta)
     pasta.mkdir(parents=True, exist_ok=True)
@@ -4907,6 +5008,7 @@ from threadpoolctl import threadpool_limits
 
 
 
+# Estimar a associação térmica contemporânea e desfasada.
 def estimar_desfasamentos(dados, pasta):
     dados, centro = preparar(dados)
     dados[&quot;calor_lag1&quot;] = dados.groupby(&quot;pais_iso3&quot;).calor.shift(1)
@@ -4982,6 +5084,7 @@ from threadpoolctl import threadpool_limits
 
 
 
+# Ajustar a especificação indicada e calcular os contrastes definidos.
 def estimar(dados, nome, termos, contrastes):
     x = desenho(dados, pais=True, data=True, sazonal=True, termos=termos)
     ajuste = sm.OLS(dados[Y], x).fit()
@@ -5012,6 +5115,7 @@ def estimar(dados, nome, termos, contrastes):
     return linhas
 
 
+# Comparar especificações alternativas para avaliar a robustez.
 def estimar_sensibilidades(dados, pasta):
     d, centro = preparar(dados)
     d[&quot;quente&quot;] = d.calor.clip(lower=0)
@@ -5055,6 +5159,7 @@ import numpy as np
 import pandas as pd
 
 
+# Calcular o R² adicional dos regressores após controlar os efeitos fixos.
 def calcular_r2_parcial(painel):
     p = painel.copy()
     assert not p.duplicated([&quot;pais_iso3&quot;, &quot;data&quot;]).any()
@@ -5095,7 +5200,8 @@ def calcular_r2_parcial(painel):
         resultados, columns=[&quot;modelo&quot;, &quot;r2_total&quot;, &quot;r2_so_FE&quot;, &quot;r2_parcial&quot;]
     )</pre></details></section>
 <section class="markdown"><p><strong>Funções gráficas</strong></p></section>
-<section class="cell"><details class="codigo"><summary>In [39] · Código</summary><pre class="source">from pathlib import Path
+<section class="cell"><details class="codigo"><summary>In [39] · Código</summary><pre class="source"># Definir os gráficos dos modelos de painel e das análises de sensibilidade.
+from pathlib import Path
 
 import matplotlib.pyplot as plt
 import numpy as np
@@ -5112,6 +5218,7 @@ FONTE = &quot;DejaVu Sans&quot;
 Y = &quot;inflacao_alimentar_log_pct&quot;
 
 
+# Aplicar o estilo gráfico dos resultados de painel.
 def estilo():
     plt.rcParams.update(
         {
@@ -5139,6 +5246,7 @@ def estilo():
     )
 
 
+# Guardar uma figura do painel nos formatos previstos.
 def guardar_figura_painel(fig, pasta, nome):
     pasta = Path(pasta)
     pasta.mkdir(parents=True, exist_ok=True)
@@ -5147,6 +5255,7 @@ def guardar_figura_painel(fig, pasta, nome):
     plt.close(fig)
 
 
+# Representar a evolução das variáveis do painel.
 def evolucao(dados, pasta):
     s = dados.groupby(&quot;data&quot;)[Y].mean()
     fig, ax = plt.subplots(figsize=(6.9, 2.55), layout=&quot;constrained&quot;)
@@ -5173,6 +5282,7 @@ def evolucao(dados, pasta):
     guardar_figura_painel(fig, pasta, &quot;01_evolucao&quot;)
 
 
+# Comparar a variabilidade entre países e ao longo do tempo.
 def variabilidade(dados, pasta):
     cols = [Y, &quot;peso_agricola_pct_ano_anterior&quot;, &quot;ln_pib_pc_ppc_ano_anterior&quot;]
     dentro = []
@@ -5214,6 +5324,7 @@ def variabilidade(dados, pasta):
     guardar_figura_painel(fig, pasta, &quot;02_variabilidade&quot;)
 
 
+# Representar estimativas e intervalos de confiança.
 def coeficientes(coefs, pasta):
     nomes = [
         &quot;Pooled&quot;,
@@ -5253,6 +5364,7 @@ def coeficientes(coefs, pasta):
     guardar_figura_painel(fig, pasta, &quot;03_calor_modelos&quot;)
 
 
+# Visualizar os diagnósticos residuais.
 def residuos(residuos, pasta):
     dados = residuos.sort_values([&quot;pais_iso3&quot;, &quot;data&quot;])
     modelos = [&quot;FE pais e data&quot;, &quot;FE pais data sazonal&quot;]
@@ -5296,6 +5408,7 @@ def residuos(residuos, pasta):
     guardar_figura_painel(fig, pasta, &quot;04_residuos&quot;)
 
 
+# Representar as estimativas das especificações alternativas.
 def sensibilidade(lag, robustez, coefs, pasta):
     frames = [coefs[coefs.modelo.eq(&quot;FE pais data sazonal&quot;)], lag, robustez]
     d = pd.concat(frames).query(&quot;termo == 'calor'&quot;)
@@ -5329,6 +5442,7 @@ def sensibilidade(lag, robustez, coefs, pasta):
     guardar_figura_painel(fig, pasta, &quot;05_sensibilidade&quot;)
 
 
+# Gerar o conjunto de figuras dos modelos de painel.
 def criar_graficos(dados, tabelas, pasta):
     estilo()
     tabelas = Path(tabelas)
@@ -5344,12 +5458,15 @@ def criar_graficos(dados, tabelas, pasta):
         pasta,
     )</pre></details></section>
 <section class="markdown"><p><strong>Funções de apresentação de coeficientes</strong></p></section>
-<section class="cell"><details class="codigo"><summary>In [40] · Código</summary><pre class="source">def numero(x, casas=3):
+<section class="cell"><details class="codigo"><summary>In [40] · Código</summary><pre class="source"># Uniformizar a apresentação de coeficientes e intervalos de confiança.
+# Formatar um valor para apresentação, tratando os valores em falta.
+def numero(x, casas=3):
     if x is None or pd.isna(x):
         return &quot;não disponível&quot;
     return f&quot;{x:.{casas}f}&quot;.replace(&quot;.&quot;, &quot;,&quot;)
 
 
+# Apresentar o coeficiente e o respetivo intervalo de confiança.
 def estimativa(linha):
     return (
         f&quot;{numero(linha.coeficiente)} [{numero(linha.ic95_inf)};&quot;
@@ -5357,6 +5474,7 @@ def estimativa(linha):
     )
 
 
+# Construir uma tabela de comparação das especificações.
 def tabela_modelos(coefs, modelos):
     nomes = {
         &quot;calor&quot;: &quot;Anomalia térmica&quot;,
@@ -5383,7 +5501,8 @@ def tabela_modelos(coefs, modelos):
         valores = [numero(por_modelo.loc[m, coluna], casas) for m in modelos]
         linhas.append([nome, *valores])
     return &quot;\n&quot;.join(&quot;| &quot; + &quot; | &quot;.join(linha) + &quot; |&quot; for linha in linhas)</pre></details></section>
-<section class="cell"><details class="codigo"><summary>In [41] · Código</summary><pre class="source">dados = ler_painel(raiz / &quot;resultados/dados_reconstruidos&quot;)
+<section class="cell"><details class="codigo"><summary>In [41] · Código</summary><pre class="source"># Estimar os modelos de painel e gerar os resultados das análises complementares.
+dados = ler_painel(raiz / &quot;resultados/dados_reconstruidos&quot;)
 tabelas = raiz / &quot;resultados/tabelas/04_modelos&quot;
 graficos = raiz / &quot;resultados/graficos/04_modelos&quot;
 # Estimação dos modelos de painel
@@ -5405,7 +5524,8 @@ print(
 <p>O pooled omite os efeitos de país; o FE estima interceptos nacionais; o RE trata esses interceptos como aleatórios e exige ausência de correlação com todas as covariáveis. O trio inicial não inclui efeitos de tempo. As duas extensões FE acrescentam efeitos de data e de país × mês, sempre com os mesmos quatro termos e 4 665 observações.</p>
 <p>No FE, a associação vem das mudanças dentro do mesmo país. Com efeitos de data, retiram-se também os choques comuns. Uma variável constante no país seria absorvida. A agricultura não é constante, mas apenas 2,81% da sua variabilidade ocorre dentro dos países; não se deve interpretar o coeficiente próprio como efeito causal. Mantê-lo respeita a hierarquia da interação.</p>
 <p>No RE, a condição $E(\alpha_i\mid X_i)=0$ é forte: estrutura alimentar, instituições e integração comercial podem relacionar-se com os regressores. O FE permite essa correlação, mas não elimina endogeneidade nos erros que variam no tempo.</p></section>
-<section class="cell"><details class="codigo"><summary>In [42] · Código</summary><pre class="source">display(
+<section class="cell"><details class="codigo"><summary>In [42] · Código</summary><pre class="source"># Apresentar a centragem da agricultura e a transformação usada no estimador RE.
+display(
     Markdown(
         f&quot;O centro da agricultura é **{metadados['centro_agricultura']:.3f}%&quot;
         f&quot; do PIB**. No RE, θ = **{metadados['theta_re']:.3f}**. As previsões&quot;
@@ -5416,7 +5536,8 @@ print(
 <section class="markdown"><h3>4.2 Comparação dos coeficientes</h3>
 <p><strong>Tabela 4.1.</strong> Coeficientes e IC 95%, com erros agrupados por país, correção finita e distribuição t(14). Os CSV incluem ainda erros padrão e valores-p. Há apenas 15 grupos: a inferência é aproximada.</p>
 <p>O R² OLS do pooled e FE inclui os efeitos estimados; o R² RE é da regressão transformada por GLS. Não são usados como uma escala comum para escolher o estimador.</p></section>
-<section class="cell"><details class="codigo"><summary>In [43] · Código</summary><pre class="source">display(Markdown(tabela_modelos(coefs, [&quot;Pooled&quot;, &quot;FE pais&quot;, &quot;RE&quot;])))</pre></details><div class="markdown"><div class='scroll'><table><thead><tr><th>Termo</th><th>Pooled</th><th>FE país</th><th>RE</th></tr></thead><tbody>
+<section class="cell"><details class="codigo"><summary>In [43] · Código</summary><pre class="source"># Comparar Pooled OLS, efeitos fixos de país e efeitos aleatórios na mesma amostra.
+display(Markdown(tabela_modelos(coefs, [&quot;Pooled&quot;, &quot;FE pais&quot;, &quot;RE&quot;])))</pre></details><div class="markdown"><div class='scroll'><table><thead><tr><th>Termo</th><th>Pooled</th><th>FE país</th><th>RE</th></tr></thead><tbody>
 <tr><td>Anomalia térmica</td><td>-0,060 [-0,117; -0,003]</td><td>-0,049 [-0,109; 0,011]</td><td>-0,051 [-0,110; 0,007]</td></tr>
 <tr><td>Défice hídrico</td><td>-0,028 [-0,107; 0,050]</td><td>-0,025 [-0,104; 0,055]</td><td>-0,026 [-0,105; 0,052]</td></tr>
 <tr><td>Peso agrícola centrado</td><td>0,005 [-0,007; 0,017]</td><td>-0,032 [-0,073; 0,009]</td><td>-0,002 [-0,014; 0,010]</td></tr>
@@ -5427,7 +5548,8 @@ print(
 <section class="markdown"><p>O coeficiente térmico mantém o sinal negativo no FE país, mas o intervalo passa a incluir zero. O coeficiente próprio da agricultura muda de sinal. A comparação mostra por que motivo diferenças entre países não devem ser lidas como mudanças dentro do mesmo país.</p>
 <h4>Choques comuns e sazonalidade nacional</h4>
 <p><strong>Tabela 4.2.</strong> Extensões de efeitos fixos. O efeito de cada data controla choques comuns; os contrastes país × mês permitem calendários sazonais diferentes. Como os meses comuns já estão contidos nos efeitos de data, usam-se 14 × 11 = 154 contrastes sazonais adicionais, evitando colinearidade.</p></section>
-<section class="cell"><details class="codigo"><summary>In [44] · Código</summary><pre class="source">display(
+<section class="cell"><details class="codigo"><summary>In [44] · Código</summary><pre class="source"># Comparar as extensões de efeitos fixos com controlos de data e sazonalidade.
+display(
     Markdown(tabela_modelos(coefs, [&quot;FE pais e data&quot;, &quot;FE pais data sazonal&quot;]))
 )
 display(Image(filename=str(graficos / &quot;03_calor_modelos.png&quot;), width=550))</pre></details><div class="markdown"><div class='scroll'><table><thead><tr><th>Termo</th><th>FE país e data</th><th>FE país, data e sazonalidade</th></tr></thead><tbody>
@@ -5444,7 +5566,8 @@ display(Image(filename=str(graficos / &quot;03_calor_modelos.png&quot;), width=5
 <h4>Sinal, magnitude e interação</h4>
 <p>Ao peso agrícola médio, mais 1 °C associa-se a −0,044 pontos logarítmicos de inflação mensal (IC [−0,097; 0,008]). O défice tem coeficiente −0,022 [−0,081; 0,037].</p>
 <p>O coeficiente agrícola é −0,031 por ponto percentual de peso agrícola quando a anomalia é zero. A interação é 0,0017 [−0,0043; 0,0077]. O efeito marginal é β₁ + β₄Aᶜ; o IC utiliza a covariância dos dois coeficientes.</p></section>
-<section class="cell"><details class="codigo"><summary>In [45] · Código</summary><pre class="source">marginais = pd.read_csv(tabelas / &quot;06_efeitos_marginais.csv&quot;)
+<section class="cell"><details class="codigo"><summary>In [45] · Código</summary><pre class="source"># Apresentar os efeitos marginais da temperatura em diferentes níveis de peso agrícola.
+marginais = pd.read_csv(tabelas / &quot;06_efeitos_marginais.csv&quot;)
 display(marginais.round(4))</pre></details><div class="scroll"><div>
 <style scoped>
     .dataframe tbody tr th:only-of-type {
@@ -5503,7 +5626,8 @@ display(marginais.round(4))</pre></details><div class="scroll"><div>
 <p>A comparação usa FE país e RE com a mesma amostra e quatro regressores. A diferença direta das covariâncias não é definida positiva. O Hausman com variância comum do RE normaliza as escalas, segundo o princípio de <a href="https://www.stata.com/manuals/rhausman.pdf">sigmamore</a>, sem alterar os coeficientes.</p>
 <p>Como a eficiência do RE sob H₀ é uma hipótese forte perante dependência e heteroscedasticidade, acrescentamos um diagnóstico de <a href="https://blog.stata.com/2015/10/29/fixed-effects-or-random-effects-the-mundlak-approach/">Mundlak</a>: incluir a média por país de cada regressor no RE e testar conjuntamente os quatro coeficientes das médias com covariância agrupada. Calculamos diretamente a média da interação. A igualdade dos declives com FE foi conferida numericamente.</p>
 <p>A referência F(4,14) é aproximada. Os testes avaliam as restrições de RE, não a escolha dos efeitos de data ou sazonalidade.</p></section>
-<section class="cell"><details class="codigo"><summary>In [46] · Código</summary><pre class="source">h = metadados[&quot;hausman&quot;]
+<section class="cell"><details class="codigo"><summary>In [46] · Código</summary><pre class="source"># Comparar FE e RE com os diagnósticos de Hausman e Mundlak.
+h = metadados[&quot;hausman&quot;]
 m = metadados[&quot;mundlak&quot;]
 
 display(
@@ -5648,7 +5772,8 @@ display(
 <div class="markdown"><p>Mundlak agrupado: p = <strong>0,0060</strong>. O teste é complementar e a referência F é aproximada com 15 países. A escolha do modelo considera também as hipóteses e os resíduos.</p></div></details></section>
 <section class="markdown"><h3>4.4 Diagnósticos principais dos resíduos</h3>
 <p>Os diagnósticos seguintes são dos resíduos dos modelos, não apenas da resposta. A dispersão é comparada por país; as autocorrelações e o Ljung–Box são calculados separadamente dentro de cada série ordenada.</p></section>
-<section class="cell"><details class="codigo"><summary>In [47] · Código</summary><pre class="source">display(resumo_residuos.round(3))
+<section class="cell"><details class="codigo"><summary>In [47] · Código</summary><pre class="source"># Quantificar a autocorrelação residual e a heterogeneidade dos resíduos entre países.
+display(resumo_residuos.round(3))
 contagens = residuos_pais.groupby(&quot;modelo&quot;).agg(
     paises_p_lb12_menor_005=(&quot;p_lb12&quot;, lambda s: int((s &lt; 0.05).sum())),
     paises_p_lb24_menor_005=(&quot;p_lb24&quot;, lambda s: int((s &lt; 0.05).sum())),
@@ -5968,7 +6093,8 @@ display(Image(filename=str(graficos / &quot;04_residuos.png&quot;), width=850))<
 <section class="markdown"><h3>4.5 Estacionariedade</h3>
 <p>A resposta usa a variação logarítmica mensal do IPC, em vez de índices de preços em nível. O ADF testa a hipótese de raiz unitária; o KPSS testa estacionariedade. Não rejeitar uma hipótese não a prova.</p>
 <p>Para a resposta mensal, os testes incluem constante. Para as variáveis económicas, usa-se uma observação por ano e constante/tendência: repetir valores anuais nos meses não aumenta a informação para testar raízes unitárias.</p></section>
-<section class="cell"><details class="codigo"><summary>In [48] · Código</summary><pre class="source">estacionariedade = pd.read_csv(tabelas / &quot;05_estacionariedade.csv&quot;)
+<section class="cell"><details class="codigo"><summary>In [48] · Código</summary><pre class="source"># Resumir os testes ADF e KPSS, tendo em conta a frequência de cada variável.
+estacionariedade = pd.read_csv(tabelas / &quot;05_estacionariedade.csv&quot;)
 display(
     estacionariedade.groupby(&quot;variavel&quot;).agg(
         n_por_pais=(&quot;n&quot;, &quot;first&quot;),
@@ -6224,7 +6350,8 @@ display(
 <section class="markdown"><h3>4.6 Sensibilidade e desfasamentos</h3>
 <p>As tendências nacionais acrescentam 14 contrastes lineares; a tendência comum já está nas datas. Os limites 1%/99% aplicam-se apenas a uma cópia da resposta.</p>
 <p>Substituir a temperatura corrente pela anterior recalcula a interação, mantendo o défice corrente e a agricultura do ano anterior ao mês da resposta. O contemporâneo é também reestimado nos mesmos 4 650 pares.</p></section>
-<section class="cell"><details class="codigo"><summary>In [49] · Código</summary><pre class="source">lag = pd.read_csv(tabelas / &quot;04_sensibilidade_lag.csv&quot;)
+<section class="cell"><details class="codigo"><summary>In [49] · Código</summary><pre class="source"># Comparar as estimativas em especificações alternativas e com temperatura desfasada.
+lag = pd.read_csv(tabelas / &quot;04_sensibilidade_lag.csv&quot;)
 robustez = pd.read_csv(tabelas / &quot;08_robustez.csv&quot;)
 display(
     Markdown(
@@ -6261,7 +6388,8 @@ display(Image(filename=str(graficos / &quot;05_sensibilidade.png&quot;), width=8
 <section class="markdown"><h3>4.7 Inferência robusta e influência dos países</h3>
 <p>Recalculamos o FE por Frisch–Waugh–Lovell, residualizando os quatro regressores e a resposta face aos controlos. A condição da matriz residualizada e padronizada avalia colinearidade.</p>
 <p>A inferência de <a href="https://www.statsmodels.org/stable/generated/statsmodels.stats.sandwich_covariance.cov_nw_groupsum.html">Driscoll–Kraay</a> usa kernel de Bartlett, larguras de 12 e 24 meses, correção N/(N−K) e referência aproximada t(T−1), admitindo dependência temporal e transversal. Retiramos também um país de cada vez com centro agrícola fixo. Nenhum país é excluído do modelo principal.</p></section>
-<section class="cell"><details class="codigo"><summary>In [50] · Código</summary><pre class="source">display(
+<section class="cell"><details class="codigo"><summary>In [50] · Código</summary><pre class="source"># Apresentar a inferência Driscoll–Kraay e a sensibilidade à exclusão de países.
+display(
     inferencia_dk.query(&quot;termo == 'calor'&quot;)[
         [
             &quot;modelo&quot;,
@@ -6444,7 +6572,8 @@ display(
 <p>Com DK12, os IC são [−0,137; 0,048] no contemporâneo (p ≈ 0,344) e [0,019; 0,200] no desfasado (p ≈ 0,018). DK24 dá conclusões semelhantes. A seleção de 15 países e a dependência residual limitam a inferência.</p></section>
 <section class="markdown"><h3>4.8 Exposição corrente e desfasada</h3>
 <p>A regressão complementar inclui as duas temperaturas e as duas interações, com défice corrente e agricultura, nos mesmos 4 650 pares. A soma dos coeficientes descreve a associação de mais 1 °C em ambos os meses com a inflação do mês da resposta, ao peso agrícola médio; o IC usa a covariância conjunta.</p></section>
-<section class="cell"><details class="codigo"><summary>In [51] · Código</summary><pre class="source">contrastes = [&quot;calor&quot;, &quot;calor_lag1&quot;, &quot;soma_calor&quot;, &quot;soma_interacao&quot;]
+<section class="cell"><details class="codigo"><summary>In [51] · Código</summary><pre class="source"># Comparar coeficientes individuais e contrastes conjuntos da exposição térmica.
+contrastes = [&quot;calor&quot;, &quot;calor_lag1&quot;, &quot;soma_calor&quot;, &quot;soma_interacao&quot;]
 display(
     desfasamentos.loc[desfasamentos.termo.isin(contrastes),
         [&quot;metodo&quot;, &quot;termo&quot;, &quot;coeficiente&quot;, &quot;ic95_inf&quot;,
@@ -6606,7 +6735,8 @@ assert desfasamentos.n.eq(4650).all()</pre></details><div class="scroll"><div>
 <section class="markdown"><h4>Calor, frio e desfasamentos até três meses</h4>
 <p>No modelo com quatro temperaturas e interações (4 620 observações), o coeficiente de t−1 é 0,113 (IC DK12 [0,023; 0,202]) ao peso agrícola médio de 15,44%. A interação em t−1 é 0,0081 [0,0014; 0,0148]. A soma dos quatro coeficientes térmicos é 0,121: IC agrupado [0,003; 0,238] e DK12 [−0,057; 0,299].</p>
 <p>Na temperatura corrente, os declives acima e abaixo de zero são 0,070 e −0,198. A diferença tem p = 0,125 por país, 0,116 com DK12 e 0,036 com DK24; a evidência de assimetria depende da janela.</p></section>
-<section class="cell"><details class="codigo"><summary>In [52] · Código</summary><pre class="source">sensibilidades = estimar_sensibilidades(dados, tabelas)
+<section class="cell"><details class="codigo"><summary>In [52] · Código</summary><pre class="source"># Investigar assimetrias térmicas e associações com desfasamentos até três meses.
+sensibilidades = estimar_sensibilidades(dados, tabelas)
 termos = [&quot;quente&quot;, &quot;frio&quot;, &quot;diferenca_declives&quot;, &quot;calor&quot;, &quot;lag1&quot;, &quot;lag2&quot;,
           &quot;lag3&quot;, &quot;soma_t_a_t3&quot;, &quot;lag1_ag&quot;]
 comparacao = sensibilidades[sensibilidades.termo.isin(termos)]
@@ -6731,7 +6861,8 @@ display(comparacao.pivot(index=[&quot;modelo&quot;, &quot;termo&quot;, &quot;coe
 </div></div></details></section>
 <section class="markdown"><h3>4.9 Ajustamento após retirar efeitos fixos</h3>
 <p>O R² total inclui o contributo dos efeitos fixos. Calculamos também 1 − RSS(modelo completo)/RSS(modelo apenas com os mesmos FE), por residualização. Esta medida é o R² parcial dos quatro regressores e não deve ser confundida com o R² total ou com outras definições de R² within. A tabela publicada indica 0,0023, 0,0025 e 0,0030: no modelo principal, os regressores explicam cerca de 0,30% da variabilidade que resta após retirar os controlos.</p></section>
-<section class="cell"><details class="codigo"><summary>In [53] · Código</summary><pre class="source">r2_parcial = calcular_r2_parcial(pd.read_csv(raiz / &quot;resultados/processados/painel_longo.csv&quot;))
+<section class="cell"><details class="codigo"><summary>In [53] · Código</summary><pre class="source"># Conferir o R² total e calcular o contributo adicional dos regressores após retirar os efeitos fixos.
+r2_parcial = calcular_r2_parcial(pd.read_csv(raiz / &quot;resultados/processados/painel_longo.csv&quot;))
 fe = coefs.drop_duplicates(&quot;modelo&quot;).set_index(&quot;modelo&quot;)
 nomes_fe = [&quot;FE pais&quot;, &quot;FE pais e data&quot;, &quot;FE pais data sazonal&quot;]
 assert all(abs(a - b) &lt; 1e-8 for a, b in zip(
@@ -6857,7 +6988,8 @@ display(dk12[[&quot;termo&quot;, &quot;coeficiente&quot;, &quot;ep&quot;, &quot;
 <p>A associação térmica desfasada e a interação com o peso agrícola em t−1 são positivas com DK12 e DK24. A soma dos coeficientes térmicos é imprecisa. Os quatro regressores explicam cerca de 0,30% da variabilidade residual após retirar os efeitos fixos.</p>
 <p>As estimativas são associações condicionais, não efeitos causais. O peso agrícola varia pouco no tempo; comércio, câmbio, energia, políticas e conflitos não estão modelados, e as médias nacionais podem não representar as áreas agrícolas.</p>
 <p>Os CSV em <code>resultados/tabelas/04_modelos/</code> documentam as estimativas.</p></section>
-<section class="cell"><details class="codigo"><summary>In [54] · Código</summary><pre class="source">assert metadados[&quot;n&quot;] == 4665
+<section class="cell"><details class="codigo"><summary>In [54] · Código</summary><pre class="source"># Verificar a dimensão das amostras e a coerência dos intervalos de confiança.
+assert metadados[&quot;n&quot;] == 4665
 assert lag.n.eq(4650).all()
 assert (
     coefs[[&quot;coeficiente&quot;, &quot;ep_cluster&quot;, &quot;ic95_inf&quot;, &quot;ic95_sup&quot;]]
@@ -6875,7 +7007,8 @@ print(
 <section class="markdown"><h2 id="sec-5">05. Identificação da série temporal do Níger</h2>
 <p>Resposta: inflação alimentar mensal, <code>inflacao_alimentar_log_pct</code> = 100 × Δln(IPC alimentar).</p>
 <p>Escolhemos o Níger pela maior amplitude sazonal média no treino entre os 15 países (5,67 pontos logarítmicos). A ACF a 12 meses é 0,41, a segunda mais alta, depois do Senegal. O peso agrícola médio no treino é cerca de 37%. A comparação usa apenas dados até dezembro de 2024.</p></section>
-<section class="cell"><details class="codigo"><summary>In [55] · Código</summary><pre class="source">import matplotlib.pyplot as plt
+<section class="cell"><details class="codigo"><summary>In [55] · Código</summary><pre class="source"># Importar as ferramentas de análise de séries temporais e preparar os gráficos.
+import matplotlib.pyplot as plt
 import pandas as pd
 from IPython.display import display
 from statsmodels.graphics.tsaplots import month_plot, plot_acf, plot_pacf
@@ -6887,7 +7020,8 @@ plt.rcParams[&quot;savefig.facecolor&quot;] = &quot;white&quot;
 
 pasta_graficos = raiz / &quot;resultados&quot; / &quot;graficos&quot; / &quot;05_sarima&quot;
 pasta_graficos.mkdir(parents=True, exist_ok=True)</pre></details></section>
-<section class="cell"><details class="codigo"><summary>In [56] · Código</summary><pre class="source"># Painel da Parte 1, guardado no repositório (não precisa de ligação à
+<section class="cell"><details class="codigo"><summary>In [56] · Código</summary><pre class="source"># Extrair a série mensal do Níger a partir do painel processado.
+# Painel da Parte 1, guardado no repositório (não precisa de ligação à
 # Internet)
 painel = pd.read_csv(
     raiz / &quot;resultados&quot; / &quot;processados&quot; / &quot;painel_longo.csv&quot;, parse_dates=[&quot;data&quot;]
@@ -6915,7 +7049,8 @@ Início: 2000-02-01 | Fim: 2025-12-01 | n = 311
 <p>A série é mensal e regular (frequência <code>MS</code>), sem datas duplicadas nem valores em falta: 311 observações, de fev/2000 a dez/2025. Começa em fevereiro porque a primeira diferença do log perde a observação inicial.</p></section>
 <section class="markdown"><h3>5.2 Escolha do país</h3>
 <p>Para cada país, calculamos a inflação média de cada mês do calendário até dezembro de 2024. A diferença entre a maior e a menor destas doze médias mede a amplitude sazonal. O Níger ocupa o primeiro lugar (5,67 pontos logarítmicos). A autocorrelação a 12 meses e o peso da agricultura caracterizam a série escolhida.</p></section>
-<section class="cell"><details class="codigo"><summary>In [57] · Código</summary><pre class="source"># Comparação dos 15 países no treino
+<section class="cell"><details class="codigo"><summary>In [57] · Código</summary><pre class="source"># Comparar a amplitude sazonal dos países utilizando apenas o período de treino.
+# Comparação dos 15 países no treino
 painel_treino = painel[painel[&quot;amostra_temporal&quot;] == &quot;treino_ate_2024&quot;]
 linhas = []
 for iso, dados_pais in painel_treino.groupby(&quot;pais_iso3&quot;):
@@ -7114,7 +7249,8 @@ print(
 </div></div>
 <pre class="stream ">Posição do Níger: {'amplitude_sazonal': 1, 'acf_lag12': 2, 'peso_agricola_medio_pct': 2, 'ln_pib_pc_medio': 2}
 </pre></section>
-<section class="cell"><details class="codigo"><summary>In [58] · Código</summary><pre class="source">treino = serie[niger[&quot;amostra_temporal&quot;] == &quot;treino_ate_2024&quot;]
+<section class="cell"><details class="codigo"><summary>In [58] · Código</summary><pre class="source"># Representar a evolução temporal da inflação alimentar do Níger no treino.
+treino = serie[niger[&quot;amostra_temporal&quot;] == &quot;treino_ate_2024&quot;]
 fig, ax = plt.subplots(figsize=(10, 4))
 treino.plot(ax=ax, linewidth=1, label=&quot;Inflação alimentar&quot;)
 ax.axhline(0, color=&quot;black&quot;, linewidth=0.8, linestyle=&quot;--&quot;)
@@ -7131,7 +7267,8 @@ print(&quot;Média do treino:&quot;, round(treino.mean(), 2))</pre></details><pr
 <section class="markdown"><figure><img class="plot" alt="serie" src="graficos/05_sarima/01_serie.png" onerror="this.onerror=null;this.src='https://github.com/leandromicael123/Aquecimento-global/raw/refs/heads/entregavel/resultados/graficos/05_sarima/01_serie.png'"><figcaption><a href="https://github.com/leandromicael123/Aquecimento-global/raw/refs/heads/entregavel/resultados/graficos/05_sarima/01_serie.png">Abrir gráfico original</a></figcaption></figure></section>
 <section class="markdown"><h3>5.3 Evolução e calendário sazonal</h3>
 <p>A inflação mensal do Níger oscila em torno de 0,304 pontos logarítmicos no treino. O gráfico sugere diferenças de dispersão entre anos. A etapa 06 examina essa questão nos resíduos do modelo.</p></section>
-<section class="cell"><details class="codigo"><summary>In [59] · Código</summary><pre class="source">fig, ax = plt.subplots(figsize=(10, 4))
+<section class="cell"><details class="codigo"><summary>In [59] · Código</summary><pre class="source"># Visualizar o perfil da inflação por mês do ano.
+fig, ax = plt.subplots(figsize=(10, 4))
 month_plot(treino, ax=ax)
 ax.set_title(&quot;Níger — inflação alimentar por mês do ano (treino 2000–2024)&quot;)
 ax.set_ylabel(&quot;%/mês&quot;)
@@ -7146,7 +7283,8 @@ print(
 </pre></section>
 <section class="markdown"><figure><img class="plot" alt="grafico sazonal" src="graficos/05_sarima/02_grafico_sazonal.png" onerror="this.onerror=null;this.src='https://github.com/leandromicael123/Aquecimento-global/raw/refs/heads/entregavel/resultados/graficos/05_sarima/02_grafico_sazonal.png'"><figcaption><a href="https://github.com/leandromicael123/Aquecimento-global/raw/refs/heads/entregavel/resultados/graficos/05_sarima/02_grafico_sazonal.png">Abrir gráfico original</a></figcaption></figure></section>
 <section class="markdown"><p>O gráfico sazonal por mês (<code>month_plot</code>), nos dados de treino, mostra sazonalidade anual: a inflação sobe de março a junho (máximo em junho, ≈ 4 %/mês) e desce de julho a outubro (mínimo em outubro, ≈ −1,6 %/mês). Com dados mensais, o período sazonal é s = 12.</p></section>
-<section class="cell"><details class="codigo"><summary>In [60] · Código</summary><pre class="source">periodos = {
+<section class="cell"><details class="codigo"><summary>In [60] · Código</summary><pre class="source"># Comparar o perfil sazonal em diferentes subperíodos da amostra de treino.
+periodos = {
     &quot;2000–2008&quot;: (&quot;2000&quot;, &quot;2008&quot;),
     &quot;2009–2016&quot;: (&quot;2009&quot;, &quot;2016&quot;),
     &quot;2017–2024&quot;: (&quot;2017&quot;, &quot;2024&quot;),
@@ -7193,7 +7331,8 @@ Anos com máximo em junho: 11 em 25
 </pre></section>
 <section class="markdown"><figure><img class="plot" alt="sazonalidade por periodo" src="graficos/05_sarima/03_sazonalidade_por_periodo.png" onerror="this.onerror=null;this.src='https://github.com/leandromicael123/Aquecimento-global/raw/refs/heads/entregavel/resultados/graficos/05_sarima/03_sazonalidade_por_periodo.png'"><figcaption><a href="https://github.com/leandromicael123/Aquecimento-global/raw/refs/heads/entregavel/resultados/graficos/05_sarima/03_sazonalidade_por_periodo.png">Abrir gráfico original</a></figcaption></figure></section>
 <section class="markdown"><p>Junho teve a média mais elevada nos três subperíodos e o máximo anual em 11 dos 25 anos. A amplitude do perfil médio desceu de 7,7 para 6,1 e depois para 5,0 pontos logarítmicos. O mês de menor inflação média também mudou. Cada perfil resume apenas oito ou nove anos.</p></section>
-<section class="cell"><details class="codigo"><summary>In [61] · Código</summary><pre class="source">teste = serie[niger[&quot;amostra_temporal&quot;] == &quot;teste_2025&quot;]
+<section class="cell"><details class="codigo"><summary>In [61] · Código</summary><pre class="source"># Separar o teste de 2025 do treino e verificar os limites temporais.
+teste = serie[niger[&quot;amostra_temporal&quot;] == &quot;teste_2025&quot;]
 
 print(
     &quot;Treino:&quot;,
@@ -7215,7 +7354,8 @@ Teste:  2025-01-01 → 2025-12-01 | n = 12
 </pre></section>
 <section class="markdown"><h3>5.4 Estacionariedade e identificação das ordens</h3>
 <p>Os últimos 12 meses (jan–dez 2025) ficam reservados para teste e não são usados na seleção dos modelos. O treino tem 299 observações (fev/2000–dez/2024). Todas as decisões seguintes usam apenas o treino.</p></section>
-<section class="cell"><details class="codigo"><summary>In [62] · Código</summary><pre class="source">fig, ax = plt.subplots(2, 1, figsize=(10, 6))
+<section class="cell"><details class="codigo"><summary>In [62] · Código</summary><pre class="source"># Inspecionar a ACF e a PACF do treino até 36 meses.
+fig, ax = plt.subplots(2, 1, figsize=(10, 6))
 plot_acf(treino, lags=36, ax=ax[0])
 ax[0].set_title(&quot;ACF — treino&quot;)
 plot_pacf(treino, lags=36, ax=ax[1], method=&quot;ywm&quot;)
@@ -7224,7 +7364,8 @@ plt.tight_layout()
 plt.savefig(pasta_graficos / &quot;04_acf_pacf_treino.png&quot;, dpi=300)
 plt.show()</pre></details></section>
 <section class="markdown"><figure><img class="plot" alt="acf pacf treino" src="graficos/05_sarima/04_acf_pacf_treino.png" onerror="this.onerror=null;this.src='https://github.com/leandromicael123/Aquecimento-global/raw/refs/heads/entregavel/resultados/graficos/05_sarima/04_acf_pacf_treino.png'"><figcaption><a href="https://github.com/leandromicael123/Aquecimento-global/raw/refs/heads/entregavel/resultados/graficos/05_sarima/04_acf_pacf_treino.png">Abrir gráfico original</a></figcaption></figure></section>
-<section class="cell"><details class="codigo"><summary>In [63] · Código</summary><pre class="source">adf1 = adfuller(treino, autolag=&quot;AIC&quot;, regression=&quot;c&quot;)
+<section class="cell"><details class="codigo"><summary>In [63] · Código</summary><pre class="source"># Aplicar ADF e KPSS à série de treino para avaliar a necessidade de diferenciação regular.
+adf1 = adfuller(treino, autolag=&quot;AIC&quot;, regression=&quot;c&quot;)
 adf1_result = pd.Series(
     adf1[0:4],
     index=[
@@ -7256,7 +7397,8 @@ look-up table. The actual p-value is greater than the p-value returned.
   kpss1 = kpss(treino, regression=&quot;c&quot;, nlags=&quot;auto&quot;)
 </pre></section>
 <section class="markdown"><p>A resposta já é a diferença logarítmica do IPC. ADF rejeita raiz unitária e KPSS é compatível com estacionaridade em torno de uma constante: d = 0. A ACF a 12, 24 e 36 meses é 0,41, 0,39 e 0,38. Testamos a diferença sazonal de 12 meses.</p></section>
-<section class="cell"><details class="codigo"><summary>In [64] · Código</summary><pre class="source">treino_d12 = treino.diff(12).dropna()
+<section class="cell"><details class="codigo"><summary>In [64] · Código</summary><pre class="source"># Repetir os diagnósticos após aplicar uma diferença sazonal de 12 meses.
+treino_d12 = treino.diff(12).dropna()
 
 adf2 = adfuller(treino_d12, autolag=&quot;AIC&quot;, regression=&quot;n&quot;)
 adf2_result = pd.Series(
@@ -7305,14 +7447,16 @@ look-up table. The actual p-value is greater than the p-value returned.
 <p>O pico negativo isolado na ACF a 12 meses (−0,47) e o decaimento da PACF sazonal sugerem Q = 1. As autocorrelações nos primeiros atrasos são pequenas: p = q = 0 é um candidato plausível. A etapa 06 compara SARIMA(0,0,0)(0,1,1)₁₂ com outras ordens e D = 0.</p></section>
 <section class="markdown"><h2 id="sec-6">06. Estimação SARIMA e previsão para 2025</h2>
 <p>Em dezembro de 2024, que variação mensal dos preços seria de esperar em 2025? Ajustamos seis modelos à série de fevereiro de 2000 a dezembro de 2024. Comparamos três deles em previsões anuais sucessivas e avaliamos o modelo escolhido nos doze meses de 2025. Os erros estão na unidade da resposta, pontos logarítmicos mensais.</p></section>
-<section class="cell"><details class="codigo"><summary>In [65] · Código</summary><pre class="source">import matplotlib.pyplot as plt
+<section class="cell"><details class="codigo"><summary>In [65] · Código</summary><pre class="source"># Importar os estimadores SARIMA e os testes de diagnóstico.
+import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 from IPython.display import display
 from statsmodels.stats.diagnostic import acorr_ljungbox, het_arch
 from statsmodels.tsa.statespace.sarimax import SARIMAX
 from statsmodels.tsa.stattools import acf</pre></details></section>
-<section class="cell"><details class="codigo"><summary>In [66] · Código</summary><pre class="source">pasta_tabelas = raiz / &quot;resultados&quot; / &quot;tabelas&quot; / &quot;06_sarima&quot;
+<section class="cell"><details class="codigo"><summary>In [66] · Código</summary><pre class="source"># Preparar diretórios, constantes gráficas e a função de exportação dos CSV.
+pasta_tabelas = raiz / &quot;resultados&quot; / &quot;tabelas&quot; / &quot;06_sarima&quot;
 pasta_graficos = raiz / &quot;resultados&quot; / &quot;graficos&quot; / &quot;06_sarima&quot;
 pasta_tabelas.mkdir(parents=True, exist_ok=True)
 pasta_graficos.mkdir(parents=True, exist_ok=True)
@@ -7333,6 +7477,7 @@ plt.rcParams[&quot;axes.spines.right&quot;] = False
 plt.rcParams[&quot;font.size&quot;] = 9
 
 
+# Guardar os resultados da análise temporal em CSV.
 def guardar_csv(tabela, nome, index=False):
     # Valores sem arredondamento, como nas tabelas da Parte 1 (UTF-8 com
     # BOM, para abrir no Excel)
@@ -7342,7 +7487,8 @@ def guardar_csv(tabela, nome, index=False):
         encoding=&quot;utf-8-sig&quot;,
         date_format=&quot;%Y-%m-%d&quot;,
     )</pre></details></section>
-<section class="cell"><details class="codigo"><summary>In [67] · Código</summary><pre class="source"># Mesma fonte e mesma divisão treino/teste do etapa 05
+<section class="cell"><details class="codigo"><summary>In [67] · Código</summary><pre class="source"># Reconstituir a mesma divisão temporal e verificar que o teste não entra no treino.
+# Mesma fonte e mesma divisão treino/teste do etapa 05
 painel = pd.read_csv(
     raiz / &quot;resultados&quot; / &quot;processados&quot; / &quot;painel_longo.csv&quot;, parse_dates=[&quot;data&quot;]
 )
@@ -7421,7 +7567,8 @@ ACF da série com diff(12): lags 1 a 3 = [ 0.023  0.024 -0.035] | lag 12 = -0.46
 </tbody></table></div>
 <p>Os modelos com D = 1 não têm constante: a média da série com diff(12) é 0,008, e uma constante nesse modelo faria a inflação subir o mesmo valor em cada ano, uma tendência que a etapa 05 não encontrou. Os modelos com D = 0 têm constante, porque a média do treino (0,304) não é zero.</p>
 <p>Em cada modelo, o Ljung–Box é feito nos lags 12, 24 e 36 (múltiplos do período sazonal), com os graus de liberdade descontados dos coeficientes AR e MA estimados: lag − (p + q + P + Q) (caderno, solução 29). Com diferenciação, as primeiras d + D·s inovações só servem para iniciar as diferenças e ficam fora dos resíduos analisados.</p></section>
-<section class="cell"><details class="codigo"><summary>In [68] · Código</summary><pre class="source"># Especificações candidatas: ordem (p, d, q), ordem sazonal (P, D, Q, s)
+<section class="cell"><details class="codigo"><summary>In [68] · Código</summary><pre class="source"># Definir as seis especificações candidatas e funções comuns de estimação e diagnóstico.
+# Especificações candidatas: ordem (p, d, q), ordem sazonal (P, D, Q, s)
 # e constante
 # trend=&quot;n&quot;: sem constante; trend=&quot;c&quot;: com constante
 candidatos = {
@@ -7442,6 +7589,7 @@ designacao = {
 }
 
 
+# Estimar um modelo SARIMA com as ordens e a tendência indicadas.
 def ajustar(serie, especificacao):
     &quot;&quot;&quot;Estima por máxima verosimilhança e verifica a convergência.&quot;&quot;&quot;
     modelo = SARIMAX(serie, **especificacao)
@@ -7450,6 +7598,7 @@ def ajustar(serie, especificacao):
     return resultado
 
 
+# Contar os parâmetros AR e MA para ajustar os graus de liberdade.
 def n_coef_arma(especificacao):
     # Número de coeficientes AR e MA (p + q + P + Q), a descontar nos
     # graus de liberdade do Ljung–Box
@@ -7458,6 +7607,7 @@ def n_coef_arma(especificacao):
     return ar + ma + ar_sazonal + ma_sazonal
 
 
+# Selecionar os resíduos utilizáveis nos diagnósticos.
 def residuos_validos(resultado):
     # Retira as primeiras d + D·s inovações, que dependem da
     # inicialização das diferenças
@@ -7465,6 +7615,7 @@ def residuos_validos(resultado):
     return resultado.resid.iloc[inicio:]
 
 
+# Testar a autocorrelação residual nos desfasamentos indicados.
 def ljung_box(resultado, especificacao, lags=(12, 24, 36)):
     # H0: autocorrelações dos resíduos nulas até ao lag indicado; graus
     # de liberdade = lag − (p + q + P + Q)
@@ -7474,7 +7625,8 @@ def ljung_box(resultado, especificacao, lags=(12, 24, 36)):
         model_df=n_coef_arma(especificacao),
         return_df=True,
     )</pre></details></section>
-<section class="cell"><details class="codigo"><summary>In [69] · Código</summary><pre class="source"># Estimação dos seis candidatos, só com o treino
+<section class="cell"><details class="codigo"><summary>In [69] · Código</summary><pre class="source"># Estimar os candidatos no treino e guardar os critérios, coeficientes e diagnósticos.
+# Estimação dos seis candidatos, só com o treino
 ajustes = {}
 linhas = []
 coeficientes = []
@@ -7867,7 +8019,8 @@ display(coeficientes.round(4))</pre></details><details class="complementar"><sum
 <li>No M5, o coeficiente AR sazonal é 0,961 (IC 95% [0,919; 1,003]). A estimativa indica persistência sazonal. A escolha entre D = 0 e D = 1 considera o erro de previsão nas dez janelas de validação.</li>
 <li>Os AIC dos modelos com D = 0 (M5 e M6) não se comparam com os de D = 1, porque a verosimilhança usa observações diferentes (299 contra 287). Entre M5 e M6, que partilham essa base, o AIC desce de 1372,6 para 1283,2 com os termos sazonais.</li>
 </ul></section>
-<section class="cell"><details class="codigo"><summary>In [70] · Código</summary><pre class="source">sazonais = comparacao[
+<section class="cell"><details class="codigo"><summary>In [70] · Código</summary><pre class="source"># Verificar o menor valor-p de Ljung–Box entre os candidatos sazonais.
+sazonais = comparacao[
     comparacao[&quot;modelo&quot;].isin([&quot;M1&quot;, &quot;M2&quot;, &quot;M3&quot;, &quot;M4&quot;, &quot;M5&quot;])
 ]
 print(
@@ -7877,7 +8030,8 @@ print(
 </pre></details></section>
 <section class="markdown"><h3>6.2 Verificação complementar: ARIMA sem sazonalidade</h3>
 <p>O ARIMA de comparação deve ser uma especificação razoável e não um modelo fraco de propósito. Estima-se uma grelha pequena de ARIMA não sazonais (p, q ≤ 2, d = 0, com constante) para verificar se outro ARIMA, escolhido pelo AIC, mudaria a conclusão.</p></section>
-<section class="cell"><details class="codigo"><summary>In [71] · Código</summary><pre class="source"># Grelha de ARIMA(p,0,q) com constante, p e q até 2, estimados no treino
+<section class="cell"><details class="codigo"><summary>In [71] · Código</summary><pre class="source"># Comparar especificações ARIMA não sazonais como verificação complementar.
+# Grelha de ARIMA(p,0,q) com constante, p e q até 2, estimados no treino
 grelha = []
 for p in range(3):
     for q in range(3):
@@ -8048,15 +8202,19 @@ Período do ciclo das raízes AR (meses): [12.08 12.08]
 <p>Em dezembro de 2014 a 2023, reestimamos M1, M5 e M6 com o histórico disponível e prevemos os 12 meses seguintes. A escolha do país e das ordens é comum às dez janelas, usando dados até 2024; 2025 fica fora. Cada método produz 120 previsões.</p>
 <p>As referências são a média histórica, o último ano e a média histórica por mês. Calculamos MAE e RMSE na escala da inflação.</p>
 <p>Comparamos os três modelos candidatos e as três referências simples; a tabela síntese apresenta RMSE e MAE.</p></section>
-<section class="cell"><details class="codigo"><summary>In [72] · Código</summary><pre class="source"># Métricas de previsão (aula 3, slide 24)
+<section class="cell"><details class="codigo"><summary>In [72] · Código</summary><pre class="source"># Avaliar os modelos em janelas temporais com horizonte de 12 meses, sem usar observações futuras.
+# Métricas de previsão (aula 3, slide 24)
+# Calcular o erro absoluto médio, na unidade da variável de resposta.
 def mae(erros):
     return np.mean(np.abs(erros))
 
 
+# Calcular a raiz do erro quadrático médio, penalizando erros de maior magnitude.
 def rmse(erros):
     return np.sqrt(np.mean(np.square(erros)))
 
 
+# Construir a referência sazonal com médias mensais do histórico disponível.
 def media_por_mes(historico, datas):
     medias = historico.groupby(historico.index.month).mean()
     assert len(medias) == 12
@@ -8367,7 +8525,8 @@ M1 com RMSE menor do que Média por mês: 6 de 10 janelas
 <tr><td>Média por mês</td><td>2,104</td><td>1,584</td></tr>
 </tbody></table></div>
 <p>Detalhes: <code>05_validacao_metricas.csv</code> e <code>06_validacao_rmse_por_janela.csv</code>.</p></section>
-<section class="cell"><details class="codigo"><summary>In [73] · Código</summary><pre class="source"># Figura 6.1: RMSE de cada janela de validação, por método (só treino)
+<section class="cell"><details class="codigo"><summary>In [73] · Código</summary><pre class="source"># Visualizar a evolução do RMSE por janela de validação.
+# Figura 6.1: RMSE de cada janela de validação, por método (só treino)
 estilos = {
     &quot;M1&quot;: {&quot;color&quot;: AZUL, &quot;linestyle&quot;: &quot;-&quot;, &quot;marker&quot;: &quot;o&quot;, &quot;linewidth&quot;: 1.8},
     &quot;M5&quot;: {&quot;color&quot;: ROXO, &quot;linestyle&quot;: &quot;--&quot;, &quot;marker&quot;: &quot;s&quot;, &quot;linewidth&quot;: 1.1},
@@ -8431,7 +8590,8 @@ plt.show()</pre></details></section>
 <p>M5 tem RMSE 2,013 e M1 2,036; M5 vence em seis das dez janelas. A média por mês dá 2,104: M1 reduz este erro em 3,2%, e o do ingénuo sazonal em 21,3%.</p>
 <h4>Escolha do M1</h4>
 <p>M1 estima um parâmetro dinâmico; M5 estima dois parâmetros dinâmicos e uma constante (além da variância em ambos). M5 tem AR sazonal de 0,961 (IC [0,919; 1,003]), o que sugere elevada persistência e apoia considerar D = 1, sem constituir um teste formal de raiz unitária. Preferimos M1 pela parcimónia, AIC/BIC entre candidatos comparáveis e diagnóstico dos resíduos. A média por mês foi introduzida após a avaliação original; não alterou a escolha de M1.</p></section>
-<section class="cell"><details class="codigo"><summary>In [74] · Código</summary><pre class="source">print(
+<section class="cell"><details class="codigo"><summary>In [74] · Código</summary><pre class="source"># Comparar as diferenças percentuais de erro e o desempenho relativo na validação.
+print(
     &quot;RMSE do M1 face a cada método (%):&quot;,
     metricas_validacao[&quot;RMSE_M1_face_pct&quot;].round(1).to_dict(),
 )
@@ -8448,7 +8608,8 @@ Diferença de RMSE entre M6 e M1 em 2015: 0.0006
 </pre></details></section>
 <section class="markdown"><h3>6.4 Diagnósticos principais do modelo final</h3>
 <p>O modelo final é $(1 - B^{12})\,y_t = (1 + \Theta_1 B^{12})\,\varepsilon_t$, ou seja, $y_t = y_{t-12} + \varepsilon_t + \Theta_1\,\varepsilon_{t-12}$, com a convenção de sinal do MA da UC (1 + ΘB). Analisam-se os resíduos a partir de fevereiro de 2001 (287 meses), depois dos 12 que iniciam a diferença sazonal.</p></section>
-<section class="cell"><details class="codigo"><summary>In [75] · Código</summary><pre class="source"># Resumo do modelo final, estimado no treino
+<section class="cell"><details class="codigo"><summary>In [75] · Código</summary><pre class="source"># Selecionar o ajustamento M1 já estimado no treino e apresentar o resumo.
+# Resumo do modelo final, estimado no treino
 final = ajustes[&quot;M1&quot;]
 print(final.summary())</pre></details><details class="complementar"><summary>Resultados detalhados e verificações complementares</summary><pre class="stream ">                                   SARIMAX Results                                    
 ======================================================================================
@@ -8475,7 +8636,8 @@ Warnings:
 [1] Covariance matrix calculated using the outer product of gradients (complex-step).
 </pre></details></section>
 <section class="markdown"><p><strong>Resultado principal — coeficiente MA sazonal do M1:</strong> −0,782 (IC 95% [−0,875; −0,690]). O resumo completo do ajustamento permanece no output recolhido.</p></section>
-<section class="cell"><details class="codigo"><summary>In [76] · Código</summary><pre class="source"># Ljung–Box nos lags 12, 24 e 36, com graus de liberdade = lag − 1 (um
+<section class="cell"><details class="codigo"><summary>In [76] · Código</summary><pre class="source"># Testar autocorrelação, normalidade e heteroscedasticidade condicional dos resíduos do M1.
+# Ljung–Box nos lags 12, 24 e 36, com graus de liberdade = lag − 1 (um
 # coeficiente MA sazonal)
 lb_final = ljung_box(final, candidatos[&quot;M1&quot;])
 lb_final[&quot;graus_liberdade&quot;] = lb_final.index - n_coef_arma(candidatos[&quot;M1&quot;])
@@ -8650,7 +8812,8 @@ Lags 1 a 36 fora da banda: {25: np.float64(-0.134), 35: np.float64(0.159)}
 Desvio padrão anual dos resíduos: mínimo 1.19 em 2014 | máximo 3.4 em 2005
 Anos com desvio padrão acima de 2,5: [(2005, 3.4), (2008, 2.65), (2010, 2.75), (2015, 2.63), (2017, 2.92), (2024, 2.89)]
 </pre></section>
-<section class="cell"><details class="codigo"><summary>In [77] · Código</summary><pre class="source"># Figura 6.2: resíduos padronizados, histograma, QQ normal e
+<section class="cell"><details class="codigo"><summary>In [77] · Código</summary><pre class="source"># Visualizar os resíduos padronizados, a distribuição e o correlograma do modelo final.
+# Figura 6.2: resíduos padronizados, histograma, QQ normal e
 # correlograma até ao lag 36
 fig = final.plot_diagnostics(figsize=(9, 6.5), lags=36)
 eixos = fig.axes
@@ -8679,7 +8842,8 @@ plt.show()</pre></details></section>
 <p>Os resíduos têm curtose de 4,85 e o teste de Jarque–Bera rejeita a normalidade (p &lt; 0,001). Os intervalos baseados na distribuição normal podem, por isso, subestimar a frequência de erros grandes. O desvio padrão anual observado varia entre 1,19 e 3,40. O teste H compara o primeiro e o último terço do treino (p = 0,359). O ARCH-LM procura dependência nos quadrados dos resíduos até 12 meses (p = 0,982).</p></section>
 <section class="markdown"><h3>6.5 Previsão e avaliação fora da amostra</h3>
 <p>M1, M5, M6 e as três referências preveem os 12 meses de 2025 a partir de dezembro de 2024. O SARIMAX devolve as previsões na escala da resposta, 100 × Δln(IPC alimentar), já integrando a diferença sazonal. MAE e RMSE medem pontos logarítmicos mensais, aproximadamente pontos percentuais. Não é necessária transformação inversa.</p></section>
-<section class="cell"><details class="codigo"><summary>In [78] · Código</summary><pre class="source"># Previsões a 12 meses a partir de dezembro de 2024
+<section class="cell"><details class="codigo"><summary>In [78] · Código</summary><pre class="source"># Prever os 12 meses de 2025, calcular os intervalos de previsão e avaliar os métodos.
+# Previsões a 12 meses a partir de dezembro de 2024
 previsao_final = final.get_forecast(steps=12)
 intervalo_95 = previsao_final.conf_int(alpha=0.05)
 assert previsao_final.predicted_mean.index.equals(teste.index)
@@ -9056,7 +9220,8 @@ Junho de 2024: observado 7.27 | previsto a um passo 2.19
 <tr><td>Média por mês</td><td>3,765</td><td>2,957</td></tr>
 </tbody></table></div>
 <p>Sete dos 12 valores observados estão dentro do intervalo de previsão de 95% do M1. Detalhes: <code>08_previsoes_2025.csv</code> e <code>09_metricas_teste.csv</code>.</p></section>
-<section class="cell"><details class="codigo"><summary>In [79] · Código</summary><pre class="source"># Figura 6.3: valores observados, previsões e intervalo de previsão de
+<section class="cell"><details class="codigo"><summary>In [79] · Código</summary><pre class="source"># Representar os valores observados, as previsões e os intervalos do modelo M1.
+# Figura 6.3: valores observados, previsões e intervalo de previsão de
 # 95% do M1
 inicio = pd.Timestamp(&quot;2023-01-01&quot;)
 observado = y.loc[inicio:]
@@ -9135,7 +9300,8 @@ plt.show()</pre></details></section>
 <p>M1 supera o ingénuo sazonal (RMSE 3,632 contra 4,609), mas fica atrás de M6 (3,229), média (3,273) e M5 (3,533). A média por mês dá 3,765. No MAE, M1 dá 2,751; média 2,742; M6 2,686.</p>
 <p>O erro médio de M1 é −1,698; sete dos doze meses ficam no intervalo de previsão. Janeiro fica acima e maio, junho, agosto e setembro abaixo. A largura é ±3,97 nos primeiros 12 horizontes, pois os valores e resíduos sazonais anteriores já são conhecidos. No 13.º mês passa a ±4,06.</p>
 <p>Para h ≤ 12, a previsão é $\hat y_{T+h} = (1+\Theta_1)y_{T+h-12}-\Theta_1\hat y_{T+h-12}$. Com Θ₁ = −0,782, combina 0,218 do observado de 2024 e 0,782 da previsão a um passo desse mês, conforme a saída do statsmodels.</p></section>
-<section class="cell"><details class="codigo"><summary>In [80] · Código</summary><pre class="source"># Erros mensais do M1 e posição de cada mês de 2025 na história do mesmo mês
+<section class="cell"><details class="codigo"><summary>In [80] · Código</summary><pre class="source"># Identificar os meses de maior erro e comparar os valores observados com a história sazonal.
+# Erros mensais do M1 e posição de cada mês de 2025 na história do mesmo mês
 anos_por_mes = y.groupby(y.index.month).size()
 posicao_2025 = [
     int(
@@ -9404,7 +9570,8 @@ Percentagem do erro quadrático em maio e junho: 58.9%
 <section class="markdown"><p><strong>Maiores erros.</strong> Maio e junho concentram os maiores desvios (−7,71 e −5,81). A previsão era 1,53 e 3,30; observaram-se −6,17 e −2,51, os mínimos desses meses em 26 anos. Seguem-se setembro (−4,25), janeiro (+4,06) e agosto (−4,05). O IPC alimentar caiu 14,3% em 2025, quando M1 previa subida de 5,0%.</p>
 <p>Junho de 2024 teve inflação de 7,27, a segunda mais alta entre os junhos do treino. Isso ajuda a entender a subida prevista em 2025, não a queda observada. Entre agosto e outubro de 2024, o défice hídrico foi especialmente negativo (−2,67, −2,36 e −2,05 desvios padrão), indicando condições húmidas. O painel não contém produção agrícola para testar se as colheitas explicam a queda. O coeficiente contemporâneo do défice no painel é −0,022, IC [−0,081; 0,037]. O contributo preditivo de covariáveis conhecidas na origem fica por avaliar.</p>
 <p>O <a href="https://reca-niger.org/spip.php?article2109">relatório anual conjunto SIMA/PAM (2026, pp. 3 e 5)</a> regista uma colheita de cereais de 5,9 milhões de toneladas em 2024 (16% acima da média quinquenal) e associa a estabilização de maio–julho de 2025 à libertação de stocks e à regulação das exportações. Esta informação, publicada após o teste, contextualiza os erros; o seu contributo para o IPC não foi estimado e não é utilizado para selecionar o modelo.</p></section>
-<section class="cell"><details class="codigo"><summary>In [81] · Código</summary><pre class="source"># O treino usa previsões a um passo. A validação e o teste usam 1 a 12 meses.
+<section class="cell"><details class="codigo"><summary>In [81] · Código</summary><pre class="source"># Comparar os erros de treino, validação e teste, distinguindo os horizontes.
+# O treino usa previsões a um passo. A validação e o teste usam 1 a 12 meses.
 comparacao_erros = pd.Series(
     {
         &quot;Treino, a um passo (resíduos)&quot;: rmse(residuos),
@@ -9422,7 +9589,8 @@ Name: RMSE do M1, dtype: float64</pre></section>
 <section class="markdown"><h3>6.6 Interpretação e limites da previsão</h3>
 <p>O padrão sazonal melhora a previsão na validação, mas não no teste de 2025 face a M6 e à média. Maio e junho concentram 58,9% da soma dos erros quadráticos. O RMSE de M1 passa de 2,036 para 3,632; o MAE de teste é 2,751. Um ano de teste limita a avaliação.</p>
 <p>A Parte 1 analisa associações com o clima; a Parte 2 prevê a inflação pelo histórico. Avaliar o contributo preditivo do clima exigiria informação disponível à origem de cada previsão.</p></section>
-<section class="cell"><details class="codigo"><summary>In [82] · Código</summary><pre class="source"># Verificações finais dos números citados nas respostas
+<section class="cell"><details class="codigo"><summary>In [82] · Código</summary><pre class="source"># Conferir os números citados na interpretação e a dimensão dos erros de previsão.
+# Verificações finais dos números citados nas respostas
 print(
     &quot;RMSE do teste face ao da validação:&quot;,
     round(
@@ -9449,7 +9617,8 @@ Sinalizadores do IPC no Níger: {'X': 311}
 <section class="markdown"><h2 id="sec-7">07. Verificações complementares e reprodutibilidade</h2>
 <h3>7.1 Testes automáticos</h3>
 <p>As verificações e a grelha adicional ficam separadas da análise principal.</p></section>
-<section class="cell"><details class="codigo"><summary>In [83] · Código</summary><pre class="source">import tempfile
+<section class="cell"><details class="codigo"><summary>In [83] · Código</summary><pre class="source"># Executar testes automáticos sobre a preparação, os modelos e os resultados reportados.
+import tempfile
 import unittest
 
 
@@ -9561,7 +9730,8 @@ OK
 </pre></details></section>
 <section class="markdown"><h3>7.2 Grelha sazonal exploratória</h3>
 <p>A função permite repetir a grelha adicional no treino. O modelo principal foi escolhido na etapa 06.</p></section>
-<section class="cell"><details class="codigo"><summary>In [84] · Código</summary><pre class="source">import itertools
+<section class="cell"><details class="codigo"><summary>In [84] · Código</summary><pre class="source"># Explorar uma grelha sazonal adicional com validação temporal, sem alterar a seleção principal.
+import itertools
 import warnings
 from pathlib import Path
 
@@ -9571,6 +9741,7 @@ from statsmodels.tsa.statespace.sarimax import SARIMAX
 from statsmodels.stats.diagnostic import acorr_ljungbox
 
 
+# Avaliar candidatos sazonais adicionais em janelas de validação temporal.
 def avaliar_grelha_sazonal(root):
     root = Path(root)
     df = pd.read_csv(root / 'resultados/processados/painel_longo.csv', parse_dates=['data'])
