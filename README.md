@@ -23,6 +23,6 @@ python -m pip install -r código/requirements.txt
 
 Abrir o notebook em Jupyter ou VS Code e executar todas as células por ordem, usando esse ambiente. Pode ser aberto a partir da raiz ou da pasta código. Os CSVs de resultados não são necessários à execução: os dados são reconstruídos antes de qualquer análise. Não é necessário aceder à Internet para recolher dados. Para comprovar a reprodução a partir do zero, mover temporariamente a pasta resultados para outro local e executar o notebook. O notebook recria os diretórios necessários e confere a integridade de cada fonte antes e depois da reconstrução. Não altera os ficheiros em dados/.
 
-A validação do GitHub Actions executa o notebook sem resultados prévios, compara os três CSVs reconstruídos com as entradas do main de referência e verifica que as fontes continuam inalteradas. O relatório PDF é o artefacto aprovado do commit 4f767dc4ff45cf6e4b46bdec95c96e887a02b673.
+A validação do GitHub Actions executa o notebook sem resultados prévios, compara os três CSVs reconstruídos com as entradas do main de referência e verifica que as fontes continuam inalteradas. O relatório PDF é o artefacto aprovado do commit 7c64dbd3f9d83d34d53c320783c648f5c744fca2.
 
 Fontes: FAOSTAT Consumer Price Indices; CRU-CY v4.10 (Harris et al., 2020, Scientific Data 7, 109, https://doi.org/10.1038/s41597-020-0453-3); World Development Indicators, Banco Mundial. Ver manifesto para URLs e versões.
