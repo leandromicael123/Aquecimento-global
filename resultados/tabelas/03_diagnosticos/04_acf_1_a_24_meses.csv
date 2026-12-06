@@ -1,721 +1,721 @@
 ﻿pais,serie,desfasamento,acf
-Burundi,original,1,0.016140453066893233
-Burundi,original,2,0.07469744569267954
-Burundi,original,3,0.05524146922991227
-Burundi,original,4,-0.08271061252377092
-Burundi,original,5,0.06792502850429878
-Burundi,original,6,0.06154438897628969
-Burundi,original,7,-0.03203266870849821
-Burundi,original,8,0.10001416503642598
-Burundi,original,9,-0.05319377365811519
-Burundi,original,10,-0.011638082772696057
-Burundi,original,11,0.08231929798049821
-Burundi,original,12,0.06755421246673356
+Burundi,original,1,0.016140453066893684
+Burundi,original,2,0.0746974456926795
+Burundi,original,3,0.05524146922991209
+Burundi,original,4,-0.08271061252377088
+Burundi,original,5,0.0679250285042986
+Burundi,original,6,0.0615443889762898
+Burundi,original,7,-0.03203266870849814
+Burundi,original,8,0.10001416503642588
+Burundi,original,9,-0.05319377365811516
+Burundi,original,10,-0.011638082772696049
+Burundi,original,11,0.08231929798049832
+Burundi,original,12,0.06755421246673345
 Burundi,original,13,-0.10031375637818427
-Burundi,original,14,0.09062160049515826
-Burundi,original,15,-0.1159763924256461
-Burundi,original,16,0.04152780994170104
-Burundi,original,17,-0.09433569788003458
-Burundi,original,18,-0.00362194813620775
-Burundi,original,19,0.008106972933450095
-Burundi,original,20,-0.0507257664126853
-Burundi,original,21,0.004611067910327181
-Burundi,original,22,-0.004682436537772597
-Burundi,original,23,0.0757667947567329
-Burundi,original,24,0.19948332358035414
-Burundi,sem_calendario_tendencia,1,-0.0660290523451003
-Burundi,sem_calendario_tendencia,2,0.08879438515210401
-Burundi,sem_calendario_tendencia,3,0.12084688988328772
-Burundi,sem_calendario_tendencia,4,-0.07482602059356826
-Burundi,sem_calendario_tendencia,5,0.09711435058902292
-Burundi,sem_calendario_tendencia,6,0.0840191067088897
-Burundi,sem_calendario_tendencia,7,-0.017892577399537656
+Burundi,original,14,0.09062160049515809
+Burundi,original,15,-0.11597639242564618
+Burundi,original,16,0.04152780994170112
+Burundi,original,17,-0.09433569788003482
+Burundi,original,18,-0.0036219481362075546
+Burundi,original,19,0.0081069729334502
+Burundi,original,20,-0.05072576641268535
+Burundi,original,21,0.004611067910327212
+Burundi,original,22,-0.00468243653777265
+Burundi,original,23,0.0757667947567327
+Burundi,original,24,0.1994833235803545
+Burundi,sem_calendario_tendencia,1,-0.06602905234509968
+Burundi,sem_calendario_tendencia,2,0.0887943851521039
+Burundi,sem_calendario_tendencia,3,0.12084688988328766
+Burundi,sem_calendario_tendencia,4,-0.07482602059356819
+Burundi,sem_calendario_tendencia,5,0.09711435058902272
+Burundi,sem_calendario_tendencia,6,0.08401910670888993
+Burundi,sem_calendario_tendencia,7,-0.01789257739953753
 Burundi,sem_calendario_tendencia,8,0.14327568314301198
-Burundi,sem_calendario_tendencia,9,-0.004249626618248399
-Burundi,sem_calendario_tendencia,10,-0.01720463870700814
-Burundi,sem_calendario_tendencia,11,0.00913019395754347
-Burundi,sem_calendario_tendencia,12,-0.09051192736693195
-Burundi,sem_calendario_tendencia,13,-0.1922247383879642
-Burundi,sem_calendario_tendencia,14,0.10685494899530346
-Burundi,sem_calendario_tendencia,15,-0.07629385571156623
-Burundi,sem_calendario_tendencia,16,0.07411249283277599
-Burundi,sem_calendario_tendencia,17,-0.08908623997622414
-Burundi,sem_calendario_tendencia,18,0.006230553125709512
-Burundi,sem_calendario_tendencia,19,0.03141957640030718
-Burundi,sem_calendario_tendencia,20,-0.03033314847111352
-Burundi,sem_calendario_tendencia,21,0.06724992994455453
-Burundi,sem_calendario_tendencia,22,-0.001062225313193683
-Burundi,sem_calendario_tendencia,23,0.011178224882141345
-Burundi,sem_calendario_tendencia,24,0.06654585497293522
-Benim,original,1,-0.04315527362743882
-Benim,original,2,-0.13893125607718393
-Benim,original,3,-0.2162993401913495
-Benim,original,4,0.014984115475710338
-Benim,original,5,0.0017144868837254404
-Benim,original,6,0.10087488039411435
-Benim,original,7,0.011552164221573001
-Benim,original,8,-0.13263932390577338
+Burundi,sem_calendario_tendencia,9,-0.004249626618248228
+Burundi,sem_calendario_tendencia,10,-0.017204638707008182
+Burundi,sem_calendario_tendencia,11,0.009130193957543465
+Burundi,sem_calendario_tendencia,12,-0.09051192736693217
+Burundi,sem_calendario_tendencia,13,-0.19222473838796408
+Burundi,sem_calendario_tendencia,14,0.10685494899530325
+Burundi,sem_calendario_tendencia,15,-0.07629385571156638
+Burundi,sem_calendario_tendencia,16,0.07411249283277609
+Burundi,sem_calendario_tendencia,17,-0.08908623997622439
+Burundi,sem_calendario_tendencia,18,0.006230553125709785
+Burundi,sem_calendario_tendencia,19,0.03141957640030734
+Burundi,sem_calendario_tendencia,20,-0.030333148471113656
+Burundi,sem_calendario_tendencia,21,0.06724992994455471
+Burundi,sem_calendario_tendencia,22,-0.0010622253131937869
+Burundi,sem_calendario_tendencia,23,0.011178224882141138
+Burundi,sem_calendario_tendencia,24,0.06654585497293534
+Benim,original,1,-0.04315527362743878
+Benim,original,2,-0.13893125607718385
+Benim,original,3,-0.21629934019134942
+Benim,original,4,0.014984115475710325
+Benim,original,5,0.0017144868837254453
+Benim,original,6,0.1008748803941144
+Benim,original,7,0.011552164221572993
+Benim,original,8,-0.13263932390577343
 Benim,original,9,-0.09450974316795345
-Benim,original,10,-0.09284693597494167
-Benim,original,11,-0.006119744523545074
-Benim,original,12,0.20993732513679753
-Benim,original,13,0.07415984282761835
-Benim,original,14,0.038206722869470265
-Benim,original,15,-0.21745586899136296
-Benim,original,16,-0.029005942617644397
-Benim,original,17,0.006760898004551803
-Benim,original,18,0.2378057502253958
-Benim,original,19,0.01642127163812866
-Benim,original,20,-0.07955635195153293
-Benim,original,21,-0.2263742016751279
-Benim,original,22,-0.08065001539117364
-Benim,original,23,0.1125792359909462
+Benim,original,10,-0.09284693597494158
+Benim,original,11,-0.006119744523545098
+Benim,original,12,0.20993732513679747
+Benim,original,13,0.07415984282761834
+Benim,original,14,0.03820672286947029
+Benim,original,15,-0.21745586899136307
+Benim,original,16,-0.02900594261764435
+Benim,original,17,0.006760898004551801
+Benim,original,18,0.23780575022539566
+Benim,original,19,0.016421271638128652
+Benim,original,20,-0.07955635195153296
+Benim,original,21,-0.2263742016751277
+Benim,original,22,-0.08065001539117367
+Benim,original,23,0.11257923599094616
 Benim,original,24,0.16363488516365002
-Benim,sem_calendario_tendencia,1,-0.10709325353826489
-Benim,sem_calendario_tendencia,2,-0.14132222596769367
-Benim,sem_calendario_tendencia,3,-0.07319848156851953
-Benim,sem_calendario_tendencia,4,0.11197581094374229
-Benim,sem_calendario_tendencia,5,-0.022185151975720834
-Benim,sem_calendario_tendencia,6,-0.08502958518256531
-Benim,sem_calendario_tendencia,7,-0.017920988959027814
-Benim,sem_calendario_tendencia,8,-0.0907786486772116
-Benim,sem_calendario_tendencia,9,0.09044989503909527
-Benim,sem_calendario_tendencia,10,-0.07748886649061656
-Benim,sem_calendario_tendencia,11,-0.054360442220089844
-Benim,sem_calendario_tendencia,12,-0.06423653562523689
-Benim,sem_calendario_tendencia,13,0.05253362206645579
-Benim,sem_calendario_tendencia,14,0.09743289249528041
-Benim,sem_calendario_tendencia,15,-0.06932456871350057
-Benim,sem_calendario_tendencia,16,0.04882851248918943
-Benim,sem_calendario_tendencia,17,-0.005086827575669476
-Benim,sem_calendario_tendencia,18,0.08476925256183955
-Benim,sem_calendario_tendencia,19,-0.018571092131975976
-Benim,sem_calendario_tendencia,20,-0.02259061669149631
-Benim,sem_calendario_tendencia,21,-0.08319274542466715
-Benim,sem_calendario_tendencia,22,-0.05626428446180924
-Benim,sem_calendario_tendencia,23,0.10574896970252957
-Benim,sem_calendario_tendencia,24,-0.12612544253334665
+Benim,sem_calendario_tendencia,1,-0.10709325353826482
+Benim,sem_calendario_tendencia,2,-0.14132222596769356
+Benim,sem_calendario_tendencia,3,-0.0731984815685195
+Benim,sem_calendario_tendencia,4,0.11197581094374236
+Benim,sem_calendario_tendencia,5,-0.022185151975720813
+Benim,sem_calendario_tendencia,6,-0.08502958518256537
+Benim,sem_calendario_tendencia,7,-0.01792098895902783
+Benim,sem_calendario_tendencia,8,-0.09077864867721162
+Benim,sem_calendario_tendencia,9,0.09044989503909528
+Benim,sem_calendario_tendencia,10,-0.07748886649061665
+Benim,sem_calendario_tendencia,11,-0.054360442220089865
+Benim,sem_calendario_tendencia,12,-0.0642365356252368
+Benim,sem_calendario_tendencia,13,0.052533622066455836
+Benim,sem_calendario_tendencia,14,0.09743289249528037
+Benim,sem_calendario_tendencia,15,-0.06932456871350053
+Benim,sem_calendario_tendencia,16,0.04882851248918942
+Benim,sem_calendario_tendencia,17,-0.005086827575669479
+Benim,sem_calendario_tendencia,18,0.08476925256183962
+Benim,sem_calendario_tendencia,19,-0.018571092131976007
+Benim,sem_calendario_tendencia,20,-0.022590616691496302
+Benim,sem_calendario_tendencia,21,-0.08319274542466717
+Benim,sem_calendario_tendencia,22,-0.056264284461809234
+Benim,sem_calendario_tendencia,23,0.10574896970252949
+Benim,sem_calendario_tendencia,24,-0.12612544253334673
 Burkina Faso,original,1,0.10565430686594186
 Burkina Faso,original,2,0.03602411261569308
-Burkina Faso,original,3,-0.07466717123280947
-Burkina Faso,original,4,-0.08015340229799192
-Burkina Faso,original,5,-0.07707541955380369
-Burkina Faso,original,6,-0.10088360835898633
-Burkina Faso,original,7,-0.04881507919062715
+Burkina Faso,original,3,-0.07466717123280944
+Burkina Faso,original,4,-0.08015340229799194
+Burkina Faso,original,5,-0.07707541955380368
+Burkina Faso,original,6,-0.10088360835898624
+Burkina Faso,original,7,-0.04881507919062714
 Burkina Faso,original,8,-0.24840526261465123
-Burkina Faso,original,9,-0.117917158735166
+Burkina Faso,original,9,-0.11791715873516591
 Burkina Faso,original,10,0.06508204380762944
-Burkina Faso,original,11,0.2128009883356733
-Burkina Faso,original,12,0.3186454274608715
-Burkina Faso,original,13,0.15932890756136717
-Burkina Faso,original,14,-0.04736403148357897
-Burkina Faso,original,15,-0.06699478824282915
-Burkina Faso,original,16,-0.09503119850553753
-Burkina Faso,original,17,-0.17786425553308385
-Burkina Faso,original,18,-0.11578509871961544
-Burkina Faso,original,19,-0.22686991449746122
-Burkina Faso,original,20,-0.15259103832916945
-Burkina Faso,original,21,-0.09769683030628565
+Burkina Faso,original,11,0.21280098833567304
+Burkina Faso,original,12,0.31864542746087143
+Burkina Faso,original,13,0.15932890756136686
+Burkina Faso,original,14,-0.04736403148357895
+Burkina Faso,original,15,-0.06699478824282917
+Burkina Faso,original,16,-0.09503119850553743
+Burkina Faso,original,17,-0.1778642555330838
+Burkina Faso,original,18,-0.11578509871961552
+Burkina Faso,original,19,-0.2268699144974614
+Burkina Faso,original,20,-0.15259103832916948
+Burkina Faso,original,21,-0.09769683030628556
 Burkina Faso,original,22,0.04636460214721815
 Burkina Faso,original,23,0.170257017236323
-Burkina Faso,original,24,0.2438791968175664
-Burkina Faso,sem_calendario_tendencia,1,-0.0988683969616401
-Burkina Faso,sem_calendario_tendencia,2,-0.006770413827019184
-Burkina Faso,sem_calendario_tendencia,3,-0.04124484727974993
+Burkina Faso,original,24,0.24387919681756662
+Burkina Faso,sem_calendario_tendencia,1,-0.09886839696164
+Burkina Faso,sem_calendario_tendencia,2,-0.006770413827019167
+Burkina Faso,sem_calendario_tendencia,3,-0.041244847279749954
 Burkina Faso,sem_calendario_tendencia,4,0.027113333293126627
-Burkina Faso,sem_calendario_tendencia,5,0.07873807266890849
-Burkina Faso,sem_calendario_tendencia,6,0.08373270552298433
-Burkina Faso,sem_calendario_tendencia,7,0.12640214213162196
-Burkina Faso,sem_calendario_tendencia,8,-0.20275904796292687
-Burkina Faso,sem_calendario_tendencia,9,-0.11048325122976942
-Burkina Faso,sem_calendario_tendencia,10,0.02631343432523438
-Burkina Faso,sem_calendario_tendencia,11,0.046160332057560795
-Burkina Faso,sem_calendario_tendencia,12,0.0604379094773667
+Burkina Faso,sem_calendario_tendencia,5,0.07873807266890846
+Burkina Faso,sem_calendario_tendencia,6,0.08373270552298424
+Burkina Faso,sem_calendario_tendencia,7,0.12640214213162185
+Burkina Faso,sem_calendario_tendencia,8,-0.20275904796292696
+Burkina Faso,sem_calendario_tendencia,9,-0.1104832512297694
+Burkina Faso,sem_calendario_tendencia,10,0.02631343432523432
+Burkina Faso,sem_calendario_tendencia,11,0.04616033205756086
+Burkina Faso,sem_calendario_tendencia,12,0.06043790947736678
 Burkina Faso,sem_calendario_tendencia,13,-0.02798980696109973
-Burkina Faso,sem_calendario_tendencia,14,-0.13488822276309748
-Burkina Faso,sem_calendario_tendencia,15,-0.045000983219167776
-Burkina Faso,sem_calendario_tendencia,16,0.0014137761633329275
-Burkina Faso,sem_calendario_tendencia,17,-0.058780240834968356
-Burkina Faso,sem_calendario_tendencia,18,0.05781268280883055
-Burkina Faso,sem_calendario_tendencia,19,-0.11101898572893806
-Burkina Faso,sem_calendario_tendencia,20,-0.05886770774052252
-Burkina Faso,sem_calendario_tendencia,21,-0.0622527446347691
-Burkina Faso,sem_calendario_tendencia,22,0.022109511802600287
-Burkina Faso,sem_calendario_tendencia,23,-0.014928863505463874
-Burkina Faso,sem_calendario_tendencia,24,-0.04334210809628327
-Brasil,original,1,0.6383547654216118
-Brasil,original,2,0.32045592273434703
+Burkina Faso,sem_calendario_tendencia,14,-0.13488822276309753
+Burkina Faso,sem_calendario_tendencia,15,-0.045000983219167706
+Burkina Faso,sem_calendario_tendencia,16,0.0014137761633329013
+Burkina Faso,sem_calendario_tendencia,17,-0.05878024083496838
+Burkina Faso,sem_calendario_tendencia,18,0.05781268280883051
+Burkina Faso,sem_calendario_tendencia,19,-0.11101898572893824
+Burkina Faso,sem_calendario_tendencia,20,-0.058867707740522586
+Burkina Faso,sem_calendario_tendencia,21,-0.06225274463476906
+Burkina Faso,sem_calendario_tendencia,22,0.02210951180260025
+Burkina Faso,sem_calendario_tendencia,23,-0.014928863505463888
+Burkina Faso,sem_calendario_tendencia,24,-0.04334210809628332
+Brasil,original,1,0.6383547654216122
+Brasil,original,2,0.32045592273434675
 Brasil,original,3,0.14165038419248163
-Brasil,original,4,0.039090313041451774
-Brasil,original,5,-0.031189273523542355
-Brasil,original,6,-0.055996262551001784
-Brasil,original,7,-0.10430173044045102
-Brasil,original,8,-0.02478224194902846
-Brasil,original,9,0.09388439881269049
-Brasil,original,10,0.0981660735729905
-Brasil,original,11,0.07909456929186173
-Brasil,original,12,0.09346148918255788
+Brasil,original,4,0.03909031304145177
+Brasil,original,5,-0.031189273523542373
+Brasil,original,6,-0.0559962625510018
+Brasil,original,7,-0.104301730440451
+Brasil,original,8,-0.024782241949028457
+Brasil,original,9,0.0938843988126905
+Brasil,original,10,0.09816607357299059
+Brasil,original,11,0.07909456929186175
+Brasil,original,12,0.09346148918255791
 Brasil,original,13,0.041275278434482615
 Brasil,original,14,0.01954158707783767
-Brasil,original,15,-0.035695345608002464
-Brasil,original,16,-0.09279327932161907
-Brasil,original,17,-0.12337230734323479
-Brasil,original,18,-0.08624932381433066
+Brasil,original,15,-0.03569534560800248
+Brasil,original,16,-0.0927932793216191
+Brasil,original,17,-0.1233723073432348
+Brasil,original,18,-0.08624932381433073
 Brasil,original,19,-0.09269730360825847
-Brasil,original,20,-0.06487484242547795
-Brasil,original,21,-0.03985261206186888
-Brasil,original,22,0.0017709620507873568
-Brasil,original,23,-0.002964513013599302
-Brasil,original,24,-0.002372033305728971
-Brasil,sem_calendario_tendencia,1,0.6361480448106128
-Brasil,sem_calendario_tendencia,2,0.31843778668854206
-Brasil,sem_calendario_tendencia,3,0.15898168968642995
-Brasil,sem_calendario_tendencia,4,0.09431503544365973
-Brasil,sem_calendario_tendencia,5,0.04721268101773842
-Brasil,sem_calendario_tendencia,6,0.043253258620988534
-Brasil,sem_calendario_tendencia,7,-0.014796027965529378
-Brasil,sem_calendario_tendencia,8,0.05144623730883514
+Brasil,original,20,-0.0648748424254779
+Brasil,original,21,-0.039852612061868894
+Brasil,original,22,0.0017709620507873759
+Brasil,original,23,-0.002964513013599314
+Brasil,original,24,-0.0023720333057289655
+Brasil,sem_calendario_tendencia,1,0.636148044810613
+Brasil,sem_calendario_tendencia,2,0.31843778668854217
+Brasil,sem_calendario_tendencia,3,0.15898168968643
+Brasil,sem_calendario_tendencia,4,0.09431503544365971
+Brasil,sem_calendario_tendencia,5,0.047212681017738456
+Brasil,sem_calendario_tendencia,6,0.04325325862098857
+Brasil,sem_calendario_tendencia,7,-0.014796027965529365
+Brasil,sem_calendario_tendencia,8,0.05144623730883517
 Brasil,sem_calendario_tendencia,9,0.1307746167222594
-Brasil,sem_calendario_tendencia,10,0.07587291339030519
-Brasil,sem_calendario_tendencia,11,-0.01297577345159036
-Brasil,sem_calendario_tendencia,12,-0.05842140629346239
-Brasil,sem_calendario_tendencia,13,-0.06630641133588243
+Brasil,sem_calendario_tendencia,10,0.07587291339030522
+Brasil,sem_calendario_tendencia,11,-0.012975773451590417
+Brasil,sem_calendario_tendencia,12,-0.05842140629346242
+Brasil,sem_calendario_tendencia,13,-0.0663064113358824
 Brasil,sem_calendario_tendencia,14,-0.0368907159747384
 Brasil,sem_calendario_tendencia,15,-0.04296887735060194
-Brasil,sem_calendario_tendencia,16,-0.04924641256604947
-Brasil,sem_calendario_tendencia,17,-0.05442863762430347
-Brasil,sem_calendario_tendencia,18,0.0075467569431935
-Brasil,sem_calendario_tendencia,19,-0.002595011595811125
-Brasil,sem_calendario_tendencia,20,-0.0007432208600820724
-Brasil,sem_calendario_tendencia,21,-0.027128072895780803
-Brasil,sem_calendario_tendencia,22,-0.034152643456748365
-Brasil,sem_calendario_tendencia,23,-0.10325872144945103
-Brasil,sem_calendario_tendencia,24,-0.1620311765823413
-Espanha,original,1,0.2779862626933389
-Espanha,original,2,0.1726217243070589
-Espanha,original,3,0.11663727553808328
+Brasil,sem_calendario_tendencia,16,-0.04924641256604951
+Brasil,sem_calendario_tendencia,17,-0.05442863762430344
+Brasil,sem_calendario_tendencia,18,0.007546756943193569
+Brasil,sem_calendario_tendencia,19,-0.002595011595811131
+Brasil,sem_calendario_tendencia,20,-0.0007432208600820903
+Brasil,sem_calendario_tendencia,21,-0.027128072895780814
+Brasil,sem_calendario_tendencia,22,-0.03415264345674842
+Brasil,sem_calendario_tendencia,23,-0.103258721449451
+Brasil,sem_calendario_tendencia,24,-0.16203117658234106
+Espanha,original,1,0.27798626269333904
+Espanha,original,2,0.17262172430705894
+Espanha,original,3,0.11663727553808335
 Espanha,original,4,0.24923095893492944
-Espanha,original,5,0.17734815870447584
-Espanha,original,6,0.2683100035038465
-Espanha,original,7,0.15396278611161868
+Espanha,original,5,0.17734815870447582
+Espanha,original,6,0.26831000350384643
+Espanha,original,7,0.15396278611161873
 Espanha,original,8,0.2505201965250456
-Espanha,original,9,0.10490477853218731
-Espanha,original,10,0.05969321018249781
-Espanha,original,11,0.05797565323777353
-Espanha,original,12,0.3032024784063878
-Espanha,original,13,-0.03634481738362298
-Espanha,original,14,0.003496355995363717
-Espanha,original,15,0.027295569824723823
-Espanha,original,16,0.06020217648959655
-Espanha,original,17,-0.04101331147726432
-Espanha,original,18,0.03481654638698528
-Espanha,original,19,-0.06404371124749256
-Espanha,original,20,0.02616985416919173
+Espanha,original,9,0.10490477853218727
+Espanha,original,10,0.0596932101824978
+Espanha,original,11,0.05797565323777355
+Espanha,original,12,0.30320247840638787
+Espanha,original,13,-0.03634481738362296
+Espanha,original,14,0.0034963559953637194
+Espanha,original,15,0.027295569824723837
+Espanha,original,16,0.06020217648959659
+Espanha,original,17,-0.041013311477264336
+Espanha,original,18,0.034816546386985336
+Espanha,original,19,-0.06404371124749253
+Espanha,original,20,0.026169854169191712
 Espanha,original,21,-0.05367393049626583
-Espanha,original,22,-0.060029004912249224
-Espanha,original,23,-0.0795998039848286
-Espanha,original,24,0.276194532411157
-Espanha,sem_calendario_tendencia,1,0.35024120315462814
-Espanha,sem_calendario_tendencia,2,0.20475376037197027
-Espanha,sem_calendario_tendencia,3,0.13203681117086474
-Espanha,sem_calendario_tendencia,4,0.2885973393970044
-Espanha,sem_calendario_tendencia,5,0.20381314891589938
-Espanha,sem_calendario_tendencia,6,0.2756479554151864
-Espanha,sem_calendario_tendencia,7,0.1870503624840049
-Espanha,sem_calendario_tendencia,8,0.29954524383300035
-Espanha,sem_calendario_tendencia,9,0.11506341329910034
-Espanha,sem_calendario_tendencia,10,0.07779883665710141
-Espanha,sem_calendario_tendencia,11,0.11363968825735217
-Espanha,sem_calendario_tendencia,12,0.21583418320257652
-Espanha,sem_calendario_tendencia,13,-0.008223882081492905
-Espanha,sem_calendario_tendencia,14,0.016081438210139437
-Espanha,sem_calendario_tendencia,15,0.038291519820077224
-Espanha,sem_calendario_tendencia,16,0.06915537918902889
-Espanha,sem_calendario_tendencia,17,-0.045712887808621136
-Espanha,sem_calendario_tendencia,18,0.009460859899774922
-Espanha,sem_calendario_tendencia,19,-0.05602543498198879
-Espanha,sem_calendario_tendencia,20,0.047091487571152044
-Espanha,sem_calendario_tendencia,21,-0.06429973822661972
-Espanha,sem_calendario_tendencia,22,-0.06634349030535817
-Espanha,sem_calendario_tendencia,23,-0.04028201307292029
+Espanha,original,22,-0.06002900491224928
+Espanha,original,23,-0.07959980398482855
+Espanha,original,24,0.27619453241115693
+Espanha,sem_calendario_tendencia,1,0.35024120315462837
+Espanha,sem_calendario_tendencia,2,0.2047537603719702
+Espanha,sem_calendario_tendencia,3,0.13203681117086477
+Espanha,sem_calendario_tendencia,4,0.2885973393970045
+Espanha,sem_calendario_tendencia,5,0.20381314891589936
+Espanha,sem_calendario_tendencia,6,0.27564795541518655
+Espanha,sem_calendario_tendencia,7,0.18705036248400483
+Espanha,sem_calendario_tendencia,8,0.2995452438330004
+Espanha,sem_calendario_tendencia,9,0.11506341329910036
+Espanha,sem_calendario_tendencia,10,0.07779883665710151
+Espanha,sem_calendario_tendencia,11,0.11363968825735225
+Espanha,sem_calendario_tendencia,12,0.21583418320257644
+Espanha,sem_calendario_tendencia,13,-0.008223882081492908
+Espanha,sem_calendario_tendencia,14,0.01608143821013949
+Espanha,sem_calendario_tendencia,15,0.03829151982007722
+Espanha,sem_calendario_tendencia,16,0.06915537918902893
+Espanha,sem_calendario_tendencia,17,-0.04571288780862112
+Espanha,sem_calendario_tendencia,18,0.009460859899774946
+Espanha,sem_calendario_tendencia,19,-0.05602543498198876
+Espanha,sem_calendario_tendencia,20,0.04709148757115205
+Espanha,sem_calendario_tendencia,21,-0.06429973822661968
+Espanha,sem_calendario_tendencia,22,-0.06634349030535819
+Espanha,sem_calendario_tendencia,23,-0.04028201307292032
 Espanha,sem_calendario_tendencia,24,0.184665088585859
-Honduras,original,1,0.36857208935085534
-Honduras,original,2,0.005544450245688187
-Honduras,original,3,0.11211288225126376
+Honduras,original,1,0.368572089350856
+Honduras,original,2,0.00554445024568819
+Honduras,original,3,0.11211288225126387
 Honduras,original,4,0.23264169629881482
-Honduras,original,5,0.09771830045715697
+Honduras,original,5,0.097718300457157
 Honduras,original,6,0.0802564093686674
-Honduras,original,7,0.1828700500738665
+Honduras,original,7,0.18287005007386659
 Honduras,original,8,0.2322329686845066
-Honduras,original,9,0.08081868498023376
-Honduras,original,10,-0.07692512137685445
-Honduras,original,11,-0.002412893730068654
+Honduras,original,9,0.08081868498023373
+Honduras,original,10,-0.07692512137685444
+Honduras,original,11,-0.0024128937300686853
 Honduras,original,12,0.0855253995468307
-Honduras,original,13,-0.024338925626214827
-Honduras,original,14,-0.20271870885116444
-Honduras,original,15,-0.12783552311931407
-Honduras,original,16,0.0013033581785085345
-Honduras,original,17,-0.02070261235497792
-Honduras,original,18,-0.11140553959170454
-Honduras,original,19,-0.07464572787238581
-Honduras,original,20,-0.02928086571324744
-Honduras,original,21,-0.1434661244591023
-Honduras,original,22,-0.1818007705266659
-Honduras,original,23,0.008420950121251705
-Honduras,original,24,0.15562476336851608
-Honduras,sem_calendario_tendencia,1,0.41727330922590455
-Honduras,sem_calendario_tendencia,2,0.15945469135479834
-Honduras,sem_calendario_tendencia,3,0.1789044574744248
-Honduras,sem_calendario_tendencia,4,0.20385234814193842
-Honduras,sem_calendario_tendencia,5,0.10068089836611667
+Honduras,original,13,-0.02433892562621481
+Honduras,original,14,-0.2027187088511644
+Honduras,original,15,-0.12783552311931404
+Honduras,original,16,0.0013033581785085373
+Honduras,original,17,-0.020702612354977952
+Honduras,original,18,-0.1114055395917045
+Honduras,original,19,-0.07464572787238577
+Honduras,original,20,-0.029280865713247478
+Honduras,original,21,-0.14346612445910248
+Honduras,original,22,-0.18180077052666582
+Honduras,original,23,0.00842095012125168
+Honduras,original,24,0.1556247633685162
+Honduras,sem_calendario_tendencia,1,0.4172733092259049
+Honduras,sem_calendario_tendencia,2,0.1594546913547983
+Honduras,sem_calendario_tendencia,3,0.1789044574744247
+Honduras,sem_calendario_tendencia,4,0.2038523481419387
+Honduras,sem_calendario_tendencia,5,0.10068089836611664
 Honduras,sem_calendario_tendencia,6,0.15143364545028684
-Honduras,sem_calendario_tendencia,7,0.1937240479985827
-Honduras,sem_calendario_tendencia,8,0.19801508702019527
-Honduras,sem_calendario_tendencia,9,0.14620882228705478
-Honduras,sem_calendario_tendencia,10,0.06328623699760308
-Honduras,sem_calendario_tendencia,11,-0.03513529312121553
-Honduras,sem_calendario_tendencia,12,-0.12498392699736477
+Honduras,sem_calendario_tendencia,7,0.1937240479985828
+Honduras,sem_calendario_tendencia,8,0.19801508702019552
+Honduras,sem_calendario_tendencia,9,0.14620882228705473
+Honduras,sem_calendario_tendencia,10,0.06328623699760307
+Honduras,sem_calendario_tendencia,11,-0.03513529312121552
+Honduras,sem_calendario_tendencia,12,-0.12498392699736464
 Honduras,sem_calendario_tendencia,13,-0.0627083101477871
-Honduras,sem_calendario_tendencia,14,-0.08768054891114004
-Honduras,sem_calendario_tendencia,15,-0.11658812784685064
-Honduras,sem_calendario_tendencia,16,-0.08545963033424973
-Honduras,sem_calendario_tendencia,17,-0.04324752228170804
-Honduras,sem_calendario_tendencia,18,-0.07163326064929157
+Honduras,sem_calendario_tendencia,14,-0.08768054891114012
+Honduras,sem_calendario_tendencia,15,-0.1165881278468507
+Honduras,sem_calendario_tendencia,16,-0.08545963033424979
+Honduras,sem_calendario_tendencia,17,-0.043247522281708
+Honduras,sem_calendario_tendencia,18,-0.0716332606492915
 Honduras,sem_calendario_tendencia,19,-0.12388769297267194
-Honduras,sem_calendario_tendencia,20,-0.13326502953585284
-Honduras,sem_calendario_tendencia,21,-0.13101996605197513
-Honduras,sem_calendario_tendencia,22,-0.05213104341292088
-Honduras,sem_calendario_tendencia,23,-0.00570275768036337
-Honduras,sem_calendario_tendencia,24,-0.034042062584530144
-Japão,original,1,0.02101241759966776
-Japão,original,2,-0.2750596440692744
-Japão,original,3,-0.033177664823026635
-Japão,original,4,0.18379798585727364
-Japão,original,5,0.1043991729885223
-Japão,original,6,-0.29913376295209254
-Japão,original,7,0.05220187229931587
-Japão,original,8,0.2604670460432523
-Japão,original,9,0.06808293895852521
-Japão,original,10,-0.18789120516169897
-Japão,original,11,-0.08169396559498467
-Japão,original,12,0.36435432541081136
-Japão,original,13,0.0017898631867195656
-Japão,original,14,-0.15890639269670875
+Honduras,sem_calendario_tendencia,20,-0.1332650295358527
+Honduras,sem_calendario_tendencia,21,-0.13101996605197527
+Honduras,sem_calendario_tendencia,22,-0.05213104341292093
+Honduras,sem_calendario_tendencia,23,-0.005702757680363396
+Honduras,sem_calendario_tendencia,24,-0.034042062584530165
+Japão,original,1,0.021012417599667748
+Japão,original,2,-0.27505964406927463
+Japão,original,3,-0.03317766482302661
+Japão,original,4,0.1837979858572737
+Japão,original,5,0.10439917298852242
+Japão,original,6,-0.2991337629520925
+Japão,original,7,0.052201872299315874
+Japão,original,8,0.2604670460432522
+Japão,original,9,0.06808293895852523
+Japão,original,10,-0.18789120516169905
+Japão,original,11,-0.08169396559498464
+Japão,original,12,0.3643543254108115
+Japão,original,13,0.0017898631867195606
+Japão,original,14,-0.15890639269670886
 Japão,original,15,0.03325756446261305
-Japão,original,16,0.11612570831948535
-Japão,original,17,0.04802760709530219
-Japão,original,18,-0.1659117249534705
+Japão,original,16,0.11612570831948531
+Japão,original,17,0.0480276070953022
+Japão,original,18,-0.16591172495347042
 Japão,original,19,0.052541409147016015
-Japão,original,20,0.12536079560731958
-Japão,original,21,0.06353449498621247
-Japão,original,22,-0.08066789614576254
-Japão,original,23,-0.0016676858052090196
-Japão,original,24,0.2996482851503619
-Japão,sem_calendario_tendencia,1,0.06479680245876028
+Japão,original,20,0.1253607956073195
+Japão,original,21,0.06353449498621241
+Japão,original,22,-0.08066789614576252
+Japão,original,23,-0.0016676858052090053
+Japão,original,24,0.29964828515036185
+Japão,sem_calendario_tendencia,1,0.06479680245876025
 Japão,sem_calendario_tendencia,2,-0.12471570437151723
-Japão,sem_calendario_tendencia,3,-0.08592334616985992
-Japão,sem_calendario_tendencia,4,0.008886019583924163
-Japão,sem_calendario_tendencia,5,0.0791619425853803
-Japão,sem_calendario_tendencia,6,-0.20015684945976475
-Japão,sem_calendario_tendencia,7,-0.001671014565409343
+Japão,sem_calendario_tendencia,3,-0.08592334616985993
+Japão,sem_calendario_tendencia,4,0.008886019583924144
+Japão,sem_calendario_tendencia,5,0.07916194258538024
+Japão,sem_calendario_tendencia,6,-0.2001568494597648
+Japão,sem_calendario_tendencia,7,-0.0016710145654093421
 Japão,sem_calendario_tendencia,8,0.13569345029914895
 Japão,sem_calendario_tendencia,9,0.07280168268083426
-Japão,sem_calendario_tendencia,10,0.012413507754152939
-Japão,sem_calendario_tendencia,11,-0.09573490683650776
-Japão,sem_calendario_tendencia,12,-0.014162721726414732
-Japão,sem_calendario_tendencia,13,0.036825017121703066
-Japão,sem_calendario_tendencia,14,0.06415769998356104
-Japão,sem_calendario_tendencia,15,0.024561186726827503
-Japão,sem_calendario_tendencia,16,-0.08663419758442771
-Japão,sem_calendario_tendencia,17,-0.004314668829222056
-Japão,sem_calendario_tendencia,18,0.006201931482272074
-Japão,sem_calendario_tendencia,19,-0.0014039925790640976
-Japão,sem_calendario_tendencia,20,-0.0881562776250244
-Japão,sem_calendario_tendencia,21,0.07839760465357452
+Japão,sem_calendario_tendencia,10,0.012413507754152944
+Japão,sem_calendario_tendencia,11,-0.09573490683650761
+Japão,sem_calendario_tendencia,12,-0.01416272172641476
+Japão,sem_calendario_tendencia,13,0.03682501712170308
+Japão,sem_calendario_tendencia,14,0.06415769998356106
+Japão,sem_calendario_tendencia,15,0.024561186726827527
+Japão,sem_calendario_tendencia,16,-0.08663419758442768
+Japão,sem_calendario_tendencia,17,-0.00431466882922207
+Japão,sem_calendario_tendencia,18,0.006201931482272089
+Japão,sem_calendario_tendencia,19,-0.0014039925790640209
+Japão,sem_calendario_tendencia,20,-0.08815627762502452
+Japão,sem_calendario_tendencia,21,0.07839760465357455
 Japão,sem_calendario_tendencia,22,0.19211026368660217
-Japão,sem_calendario_tendencia,23,0.03692498794574213
-Japão,sem_calendario_tendencia,24,-0.10647425079646668
-México,original,1,0.19854520476655538
-México,original,2,-0.17102938237423276
-México,original,3,-0.11222326860406127
-México,original,4,-0.024734032888841885
-México,original,5,-0.05815594950891804
-México,original,6,-0.08211708600882915
-México,original,7,-0.014466178011855013
-México,original,8,0.09871078596740859
+Japão,sem_calendario_tendencia,23,0.03692498794574214
+Japão,sem_calendario_tendencia,24,-0.10647425079646661
+México,original,1,0.19854520476655552
+México,original,2,-0.17102938237423274
+México,original,3,-0.11222326860406134
+México,original,4,-0.024734032888841892
+México,original,5,-0.058155949508918024
+México,original,6,-0.08211708600882917
+México,original,7,-0.014466178011854984
+México,original,8,0.09871078596740866
 México,original,9,0.06796195766923466
-México,original,10,-0.02791611670901105
-México,original,11,0.016525945794626715
-México,original,12,0.0967604035099465
+México,original,10,-0.027916116709011042
+México,original,11,0.016525945794626722
+México,original,12,0.09676040350994645
 México,original,13,-0.08242671930710804
-México,original,14,-0.01389516102213626
-México,original,15,0.1011299021774656
-México,original,16,0.09007219379399278
-México,original,17,-0.03565756425386247
-México,original,18,-0.10274327405852106
-México,original,19,-0.08665912281305391
-México,original,20,-0.04252657777159518
-México,original,21,-0.060005816376017033
-México,original,22,-0.0013382901988011763
-México,original,23,0.09829188857904032
-México,original,24,0.13898692882893648
-México,sem_calendario_tendencia,1,0.2330921016338317
-México,sem_calendario_tendencia,2,-0.12452416030477605
+México,original,14,-0.013895161022136287
+México,original,15,0.10112990217746548
+México,original,16,0.09007219379399277
+México,original,17,-0.03565756425386244
+México,original,18,-0.10274327405852107
+México,original,19,-0.0866591228130539
+México,original,20,-0.042526577771595145
+México,original,21,-0.060005816376017075
+México,original,22,-0.001338290198801181
+México,original,23,0.0982918885790404
+México,original,24,0.13898692882893643
+México,sem_calendario_tendencia,1,0.2330921016338315
+México,sem_calendario_tendencia,2,-0.12452416030477596
 México,sem_calendario_tendencia,3,-0.1434224564758609
-México,sem_calendario_tendencia,4,-0.11847016168073658
-México,sem_calendario_tendencia,5,0.00017559965124723875
-México,sem_calendario_tendencia,6,0.0059579453320704944
-México,sem_calendario_tendencia,7,0.04700574671025749
-México,sem_calendario_tendencia,8,0.028442202918893253
-México,sem_calendario_tendencia,9,0.0718726311793523
-México,sem_calendario_tendencia,10,0.04601132470972829
-México,sem_calendario_tendencia,11,0.014396000970972307
-México,sem_calendario_tendencia,12,-0.08565838057877209
-México,sem_calendario_tendencia,13,-0.10308341488232556
-México,sem_calendario_tendencia,14,0.05693075054647678
+México,sem_calendario_tendencia,4,-0.11847016168073655
+México,sem_calendario_tendencia,5,0.00017559965124726293
+México,sem_calendario_tendencia,6,0.005957945332070495
+México,sem_calendario_tendencia,7,0.047005746710257514
+México,sem_calendario_tendencia,8,0.028442202918893305
+México,sem_calendario_tendencia,9,0.07187263117935243
+México,sem_calendario_tendencia,10,0.04601132470972825
+México,sem_calendario_tendencia,11,0.014396000970972312
+México,sem_calendario_tendencia,12,-0.08565838057877206
+México,sem_calendario_tendencia,13,-0.10308341488232552
+México,sem_calendario_tendencia,14,0.05693075054647673
 México,sem_calendario_tendencia,15,0.11396540617976196
 México,sem_calendario_tendencia,16,0.017415637922127993
-México,sem_calendario_tendencia,17,0.03751910119973874
-México,sem_calendario_tendencia,18,-0.012206251877098007
-México,sem_calendario_tendencia,19,-0.04227025766063919
-México,sem_calendario_tendencia,20,-0.13855434386703075
-México,sem_calendario_tendencia,21,-0.07009639049554672
-México,sem_calendario_tendencia,22,0.06487615083060992
-México,sem_calendario_tendencia,23,0.09788293419980733
-México,sem_calendario_tendencia,24,-0.03654265991135566
-Mali,original,1,0.3719588507123829
-Mali,original,2,0.10128354367887761
-Mali,original,3,-0.03433212409307393
-Mali,original,4,-0.15804878627005048
+México,sem_calendario_tendencia,17,0.03751910119973872
+México,sem_calendario_tendencia,18,-0.01220625187709804
+México,sem_calendario_tendencia,19,-0.04227025766063918
+México,sem_calendario_tendencia,20,-0.13855434386703083
+México,sem_calendario_tendencia,21,-0.07009639049554678
+México,sem_calendario_tendencia,22,0.06487615083060995
+México,sem_calendario_tendencia,23,0.09788293419980759
+México,sem_calendario_tendencia,24,-0.036542659911355656
+Mali,original,1,0.37195885071238255
+Mali,original,2,0.10128354367887749
+Mali,original,3,-0.0343321240930739
+Mali,original,4,-0.15804878627005062
 Mali,original,5,-0.25347080925724647
-Mali,original,6,-0.3509893544892594
-Mali,original,7,-0.26473545082295324
+Mali,original,6,-0.3509893544892593
+Mali,original,7,-0.2647354508229536
 Mali,original,8,-0.13262608437771756
-Mali,original,9,-0.042263594501113305
-Mali,original,10,0.15016035736143218
-Mali,original,11,0.3184834543662937
+Mali,original,9,-0.04226359450111328
+Mali,original,10,0.15016035736143224
+Mali,original,11,0.31848345436629394
 Mali,original,12,0.3807220174173143
-Mali,original,13,0.30073226764731364
-Mali,original,14,0.048772409871842934
-Mali,original,15,-0.005391751632994585
-Mali,original,16,-0.14503666042866162
+Mali,original,13,0.3007322676473138
+Mali,original,14,0.04877240987184294
+Mali,original,15,-0.00539175163299459
+Mali,original,16,-0.1450366604286615
 Mali,original,17,-0.3454184433673356
-Mali,original,18,-0.38342279522935324
-Mali,original,19,-0.3031946041115036
-Mali,original,20,-0.16692126444734842
-Mali,original,21,-0.08969193495749045
-Mali,original,22,0.13467168484150763
-Mali,original,23,0.3909417741107267
-Mali,original,24,0.38941296169541895
-Mali,sem_calendario_tendencia,1,0.10021216706770877
-Mali,sem_calendario_tendencia,2,-0.07464315476357111
-Mali,sem_calendario_tendencia,3,-0.007283956063434627
-Mali,sem_calendario_tendencia,4,0.026505101982919787
+Mali,original,18,-0.3834227952293533
+Mali,original,19,-0.3031946041115037
+Mali,original,20,-0.16692126444734817
+Mali,original,21,-0.08969193495749042
+Mali,original,22,0.13467168484150757
+Mali,original,23,0.3909417741107268
+Mali,original,24,0.389412961695419
+Mali,sem_calendario_tendencia,1,0.10021216706770893
+Mali,sem_calendario_tendencia,2,-0.07464315476357107
+Mali,sem_calendario_tendencia,3,-0.007283956063434621
+Mali,sem_calendario_tendencia,4,0.02650510198291982
 Mali,sem_calendario_tendencia,5,0.06845962425511261
-Mali,sem_calendario_tendencia,6,-0.009068242297393194
-Mali,sem_calendario_tendencia,7,0.043502339139841306
-Mali,sem_calendario_tendencia,8,0.05055211928772212
-Mali,sem_calendario_tendencia,9,-0.053164619470565284
-Mali,sem_calendario_tendencia,10,-0.010276343163475313
-Mali,sem_calendario_tendencia,11,0.004204817157101777
-Mali,sem_calendario_tendencia,12,-0.0242378502332884
-Mali,sem_calendario_tendencia,13,-0.011971339670536794
-Mali,sem_calendario_tendencia,14,-0.1503426361752935
-Mali,sem_calendario_tendencia,15,0.03988332796634481
-Mali,sem_calendario_tendencia,16,0.048444099148253185
-Mali,sem_calendario_tendencia,17,-0.08479556485063795
+Mali,sem_calendario_tendencia,6,-0.009068242297393222
+Mali,sem_calendario_tendencia,7,0.0435023391398413
+Mali,sem_calendario_tendencia,8,0.050552119287722116
+Mali,sem_calendario_tendencia,9,-0.05316461947056522
+Mali,sem_calendario_tendencia,10,-0.010276343163475287
+Mali,sem_calendario_tendencia,11,0.00420481715710176
+Mali,sem_calendario_tendencia,12,-0.02423785023328842
+Mali,sem_calendario_tendencia,13,-0.011971339670536821
+Mali,sem_calendario_tendencia,14,-0.15034263617529334
+Mali,sem_calendario_tendencia,15,0.0398833279663448
+Mali,sem_calendario_tendencia,16,0.04844409914825317
+Mali,sem_calendario_tendencia,17,-0.08479556485063805
 Mali,sem_calendario_tendencia,18,-0.06756264320247654
 Mali,sem_calendario_tendencia,19,-0.0343242475609477
-Mali,sem_calendario_tendencia,20,-0.008608718865211843
-Mali,sem_calendario_tendencia,21,-0.11737397403887438
-Mali,sem_calendario_tendencia,22,-0.020942432983842487
-Mali,sem_calendario_tendencia,23,0.13568910976862192
-Mali,sem_calendario_tendencia,24,0.0039923632100804015
-Níger,original,1,0.2649941360101322
-Níger,original,2,0.06837119693226947
-Níger,original,3,-0.11787224279973743
-Níger,original,4,-0.1872547595287616
-Níger,original,5,-0.12755862205299662
-Níger,original,6,-0.1705021510142839
-Níger,original,7,-0.03296234291290239
-Níger,original,8,-0.17429682733958143
-Níger,original,9,-0.06811999062425167
-Níger,original,10,0.11452686968037237
+Mali,sem_calendario_tendencia,20,-0.008608718865211808
+Mali,sem_calendario_tendencia,21,-0.11737397403887428
+Mali,sem_calendario_tendencia,22,-0.020942432983842525
+Mali,sem_calendario_tendencia,23,0.13568910976862197
+Mali,sem_calendario_tendencia,24,0.0039923632100804145
+Níger,original,1,0.26499413601013216
+Níger,original,2,0.06837119693226948
+Níger,original,3,-0.11787224279973735
+Níger,original,4,-0.1872547595287614
+Níger,original,5,-0.12755862205299667
+Níger,original,6,-0.17050215101428362
+Níger,original,7,-0.03296234291290241
+Níger,original,8,-0.1742968273395817
+Níger,original,9,-0.0681199906242516
+Níger,original,10,0.11452686968037235
 Níger,original,11,0.24991234623149855
-Níger,original,12,0.41589743601668266
-Níger,original,13,0.15960367314090887
-Níger,original,14,-0.01701616344001464
-Níger,original,15,-0.17212174379999556
-Níger,original,16,-0.17396641273234031
-Níger,original,17,-0.11044939157400654
-Níger,original,18,-0.21757920713840914
+Níger,original,12,0.4158974360166824
+Níger,original,13,0.15960367314090876
+Níger,original,14,-0.017016163440014633
+Níger,original,15,-0.17212174379999548
+Níger,original,16,-0.17396641273234023
+Níger,original,17,-0.11044939157400642
+Níger,original,18,-0.217579207138409
 Níger,original,19,-0.06610564075580842
-Níger,original,20,-0.22029397981252022
-Níger,original,21,-0.1711225001256071
-Níger,original,22,0.009761282429427715
-Níger,original,23,0.2032819892396383
-Níger,original,24,0.4030804041702499
-Níger,sem_calendario_tendencia,1,0.10793806110479238
-Níger,sem_calendario_tendencia,2,-0.01480326483649587
+Níger,original,20,-0.22029397981252044
+Níger,original,21,-0.17112250012560704
+Níger,original,22,0.009761282429427713
+Níger,original,23,0.20328198923963822
+Níger,original,24,0.40308040417024993
+Níger,sem_calendario_tendencia,1,0.10793806110479233
+Níger,sem_calendario_tendencia,2,-0.014803264836495874
 Níger,sem_calendario_tendencia,3,-0.061554649768278805
-Níger,sem_calendario_tendencia,4,-0.038266574521721566
-Níger,sem_calendario_tendencia,5,-0.009355994274232796
-Níger,sem_calendario_tendencia,6,-0.025843281243356123
-Níger,sem_calendario_tendencia,7,0.12522816043301066
-Níger,sem_calendario_tendencia,8,-0.023078687258332963
-Níger,sem_calendario_tendencia,9,0.012160902641998312
-Níger,sem_calendario_tendencia,10,0.050302561550743606
-Níger,sem_calendario_tendencia,11,0.08031983825522512
-Níger,sem_calendario_tendencia,12,0.11168291073717775
-Níger,sem_calendario_tendencia,13,-0.07667183660183627
-Níger,sem_calendario_tendencia,14,-0.14846642363951246
-Níger,sem_calendario_tendencia,15,-0.12514838375951268
-Níger,sem_calendario_tendencia,16,0.02341070002554913
-Níger,sem_calendario_tendencia,17,0.05242847295390661
-Níger,sem_calendario_tendencia,18,-0.08715822458610659
-Níger,sem_calendario_tendencia,19,0.06424157239638063
-Níger,sem_calendario_tendencia,20,-0.12043669602373235
-Níger,sem_calendario_tendencia,21,-0.15046805278073574
+Níger,sem_calendario_tendencia,4,-0.03826657452172155
+Níger,sem_calendario_tendencia,5,-0.009355994274232723
+Níger,sem_calendario_tendencia,6,-0.02584328124335616
+Níger,sem_calendario_tendencia,7,0.1252281604330106
+Níger,sem_calendario_tendencia,8,-0.023078687258332998
+Níger,sem_calendario_tendencia,9,0.012160902641998367
+Níger,sem_calendario_tendencia,10,0.050302561550743585
+Níger,sem_calendario_tendencia,11,0.08031983825522518
+Níger,sem_calendario_tendencia,12,0.1116829107371776
+Níger,sem_calendario_tendencia,13,-0.07667183660183625
+Níger,sem_calendario_tendencia,14,-0.1484664236395125
+Níger,sem_calendario_tendencia,15,-0.1251483837595126
+Níger,sem_calendario_tendencia,16,0.023410700025549167
+Níger,sem_calendario_tendencia,17,0.05242847295390654
+Níger,sem_calendario_tendencia,18,-0.08715822458610649
+Níger,sem_calendario_tendencia,19,0.06424157239638062
+Níger,sem_calendario_tendencia,20,-0.12043669602373239
+Níger,sem_calendario_tendencia,21,-0.1504680527807358
 Níger,sem_calendario_tendencia,22,-0.10748009164539848
-Níger,sem_calendario_tendencia,23,0.0168442566392664
-Níger,sem_calendario_tendencia,24,0.10497032495784947
-Nigéria,original,1,0.32740041992352764
+Níger,sem_calendario_tendencia,23,0.01684425663926642
+Níger,sem_calendario_tendencia,24,0.10497032495784955
+Nigéria,original,1,0.32740041992352753
 Nigéria,original,2,0.04546545612338216
-Nigéria,original,3,-0.07308208937697402
-Nigéria,original,4,-0.024108828249381088
-Nigéria,original,5,0.07366317921224891
+Nigéria,original,3,-0.07308208937697393
+Nigéria,original,4,-0.024108828249381046
+Nigéria,original,5,0.07366317921224888
 Nigéria,original,6,-0.04589211664528487
-Nigéria,original,7,-0.09787405968355015
-Nigéria,original,8,-0.12148472635114943
-Nigéria,original,9,-0.029494535188249477
-Nigéria,original,10,0.10240627490733197
-Nigéria,original,11,0.16076708531368553
-Nigéria,original,12,0.20571617946329018
-Nigéria,original,13,0.18250485699205493
-Nigéria,original,14,0.1596585970372062
-Nigéria,original,15,0.1329595969317374
-Nigéria,original,16,-0.05036884907707624
-Nigéria,original,17,-0.14343743838709166
-Nigéria,original,18,-0.25080212380530514
-Nigéria,original,19,-0.04687360629944367
-Nigéria,original,20,-0.051393340738781296
+Nigéria,original,7,-0.09787405968355026
+Nigéria,original,8,-0.1214847263511494
+Nigéria,original,9,-0.029494535188249436
+Nigéria,original,10,0.1024062749073321
+Nigéria,original,11,0.16076708531368547
+Nigéria,original,12,0.20571617946329007
+Nigéria,original,13,0.18250485699205507
+Nigéria,original,14,0.15965859703720622
+Nigéria,original,15,0.13295959693173745
+Nigéria,original,16,-0.05036884907707636
+Nigéria,original,17,-0.14343743838709164
+Nigéria,original,18,-0.2508021238053052
+Nigéria,original,19,-0.04687360629944381
+Nigéria,original,20,-0.051393340738781323
 Nigéria,original,21,0.02317545461599091
-Nigéria,original,22,0.01889964810878059
-Nigéria,original,23,0.02083461676068716
-Nigéria,original,24,0.027565113129785195
-Nigéria,sem_calendario_tendencia,1,0.270807151447588
-Nigéria,sem_calendario_tendencia,2,0.0019567221208819383
-Nigéria,sem_calendario_tendencia,3,-0.09030360161458552
-Nigéria,sem_calendario_tendencia,4,-0.006080612513043279
-Nigéria,sem_calendario_tendencia,5,0.12825462155429757
-Nigéria,sem_calendario_tendencia,6,0.010180486550776635
-Nigéria,sem_calendario_tendencia,7,-0.0668917459807411
-Nigéria,sem_calendario_tendencia,8,-0.11217845014471076
-Nigéria,sem_calendario_tendencia,9,-0.035759950302794025
-Nigéria,sem_calendario_tendencia,10,0.07280548630222643
-Nigéria,sem_calendario_tendencia,11,0.08845778143385279
-Nigéria,sem_calendario_tendencia,12,0.10224293038658312
-Nigéria,sem_calendario_tendencia,13,0.10619176654204447
-Nigéria,sem_calendario_tendencia,14,0.12182669648896138
-Nigéria,sem_calendario_tendencia,15,0.11916457029680565
-Nigéria,sem_calendario_tendencia,16,-0.05591370961712099
-Nigéria,sem_calendario_tendencia,17,-0.1372509084686152
-Nigéria,sem_calendario_tendencia,18,-0.24376773469299567
-Nigéria,sem_calendario_tendencia,19,-0.01783174285572121
-Nigéria,sem_calendario_tendencia,20,-0.028079480669368564
-Nigéria,sem_calendario_tendencia,21,0.04254300923864275
-Nigéria,sem_calendario_tendencia,22,-0.011223843042249984
-Nigéria,sem_calendario_tendencia,23,-0.07242374675132121
-Nigéria,sem_calendario_tendencia,24,-0.0990063856087099
-Portugal,original,1,0.22883450611988038
-Portugal,original,2,0.19859833638787305
-Portugal,original,3,0.17157914650411543
-Portugal,original,4,0.06377804683762812
-Portugal,original,5,0.09978160614270339
-Portugal,original,6,0.08037649130818711
-Portugal,original,7,0.10870275339050667
-Portugal,original,8,0.005272721685720202
+Nigéria,original,22,0.01889964810878058
+Nigéria,original,23,0.02083461676068715
+Nigéria,original,24,0.027565113129785192
+Nigéria,sem_calendario_tendencia,1,0.27080715144758793
+Nigéria,sem_calendario_tendencia,2,0.0019567221208819405
+Nigéria,sem_calendario_tendencia,3,-0.09030360161458549
+Nigéria,sem_calendario_tendencia,4,-0.006080612513043261
+Nigéria,sem_calendario_tendencia,5,0.12825462155429765
+Nigéria,sem_calendario_tendencia,6,0.01018048655077665
+Nigéria,sem_calendario_tendencia,7,-0.06689174598074107
+Nigéria,sem_calendario_tendencia,8,-0.11217845014471077
+Nigéria,sem_calendario_tendencia,9,-0.03575995030279408
+Nigéria,sem_calendario_tendencia,10,0.0728054863022265
+Nigéria,sem_calendario_tendencia,11,0.0884577814338528
+Nigéria,sem_calendario_tendencia,12,0.102242930386583
+Nigéria,sem_calendario_tendencia,13,0.10619176654204458
+Nigéria,sem_calendario_tendencia,14,0.12182669648896133
+Nigéria,sem_calendario_tendencia,15,0.11916457029680577
+Nigéria,sem_calendario_tendencia,16,-0.055913709617121124
+Nigéria,sem_calendario_tendencia,17,-0.13725090846861518
+Nigéria,sem_calendario_tendencia,18,-0.24376773469299562
+Nigéria,sem_calendario_tendencia,19,-0.01783174285572123
+Nigéria,sem_calendario_tendencia,20,-0.028079480669368547
+Nigéria,sem_calendario_tendencia,21,0.042543009238642814
+Nigéria,sem_calendario_tendencia,22,-0.01122384304225003
+Nigéria,sem_calendario_tendencia,23,-0.0724237467513212
+Nigéria,sem_calendario_tendencia,24,-0.09900638560870978
+Portugal,original,1,0.22883450611988035
+Portugal,original,2,0.1985983363878731
+Portugal,original,3,0.17157914650411554
+Portugal,original,4,0.06377804683762818
+Portugal,original,5,0.09978160614270344
+Portugal,original,6,0.08037649130818714
+Portugal,original,7,0.10870275339050663
+Portugal,original,8,0.0052727216857201935
 Portugal,original,9,0.10972019696147549
-Portugal,original,10,0.07942832515777824
-Portugal,original,11,0.036262009177865456
+Portugal,original,10,0.07942832515777822
+Portugal,original,11,0.03626200917786544
 Portugal,original,12,0.12259722738150042
-Portugal,original,13,-0.11456475592643683
-Portugal,original,14,-0.10351251718686896
-Portugal,original,15,-0.03355904042544649
-Portugal,original,16,-0.11665823414314727
-Portugal,original,17,-0.00553755656701938
-Portugal,original,18,-0.050664721552552444
+Portugal,original,13,-0.11456475592643678
+Portugal,original,14,-0.10351251718686903
+Portugal,original,15,-0.03355904042544648
+Portugal,original,16,-0.11665823414314737
+Portugal,original,17,-0.005537556567019372
+Portugal,original,18,-0.05066472155255242
 Portugal,original,19,-0.029947388995327003
 Portugal,original,20,-0.040535493503877
 Portugal,original,21,0.06484014661704199
-Portugal,original,22,0.0007496527041893588
-Portugal,original,23,0.0027676652011798773
-Portugal,original,24,0.14543350466547728
-Portugal,sem_calendario_tendencia,1,0.30203185364339313
-Portugal,sem_calendario_tendencia,2,0.2377945231221735
-Portugal,sem_calendario_tendencia,3,0.15347959391152588
-Portugal,sem_calendario_tendencia,4,0.14429917564171282
-Portugal,sem_calendario_tendencia,5,0.12212683714823147
-Portugal,sem_calendario_tendencia,6,0.10186780264897995
-Portugal,sem_calendario_tendencia,7,0.13372495380189636
+Portugal,original,22,0.0007496527041893704
+Portugal,original,23,0.0027676652011798717
+Portugal,original,24,0.1454335046654771
+Portugal,sem_calendario_tendencia,1,0.30203185364339336
+Portugal,sem_calendario_tendencia,2,0.23779452312217364
+Portugal,sem_calendario_tendencia,3,0.1534795939115258
+Portugal,sem_calendario_tendencia,4,0.14429917564171277
+Portugal,sem_calendario_tendencia,5,0.12212683714823144
+Portugal,sem_calendario_tendencia,6,0.10186780264897997
+Portugal,sem_calendario_tendencia,7,0.1337249538018964
 Portugal,sem_calendario_tendencia,8,0.0720659935826863
-Portugal,sem_calendario_tendencia,9,0.06994637011644805
-Portugal,sem_calendario_tendencia,10,0.09924643354687665
+Portugal,sem_calendario_tendencia,9,0.06994637011644801
+Portugal,sem_calendario_tendencia,10,0.09924643354687672
 Portugal,sem_calendario_tendencia,11,0.07097851003354469
-Portugal,sem_calendario_tendencia,12,-0.04611402436855858
-Portugal,sem_calendario_tendencia,13,-0.10351691577327542
-Portugal,sem_calendario_tendencia,14,-0.12713287444247706
-Portugal,sem_calendario_tendencia,15,-0.10114602608206252
+Portugal,sem_calendario_tendencia,12,-0.04611402436855856
+Portugal,sem_calendario_tendencia,13,-0.10351691577327546
+Portugal,sem_calendario_tendencia,14,-0.12713287444247695
+Portugal,sem_calendario_tendencia,15,-0.10114602608206248
 Portugal,sem_calendario_tendencia,16,-0.07379398486759747
-Portugal,sem_calendario_tendencia,17,-0.01916911703498434
+Portugal,sem_calendario_tendencia,17,-0.01916911703498432
 Portugal,sem_calendario_tendencia,18,-0.06365417984315025
-Portugal,sem_calendario_tendencia,19,-0.03603382451680732
-Portugal,sem_calendario_tendencia,20,0.005476958804524556
-Portugal,sem_calendario_tendencia,21,0.00582934861644612
-Portugal,sem_calendario_tendencia,22,0.0008253142834410715
-Portugal,sem_calendario_tendencia,23,0.02966619004107951
-Portugal,sem_calendario_tendencia,24,-0.012249705672042067
-Senegal,original,1,0.32050172015874145
-Senegal,original,2,0.08380788395735579
-Senegal,original,3,-0.2240021762977673
-Senegal,original,4,-0.21126300413648025
-Senegal,original,5,-0.2229386681413671
+Portugal,sem_calendario_tendencia,19,-0.036033824516807304
+Portugal,sem_calendario_tendencia,20,0.005476958804524535
+Portugal,sem_calendario_tendencia,21,0.005829348616446129
+Portugal,sem_calendario_tendencia,22,0.0008253142834410721
+Portugal,sem_calendario_tendencia,23,0.029666190041079454
+Portugal,sem_calendario_tendencia,24,-0.012249705672042087
+Senegal,original,1,0.3205017201587414
+Senegal,original,2,0.08380788395735585
+Senegal,original,3,-0.22400217629776714
+Senegal,original,4,-0.21126300413648
+Senegal,original,5,-0.22293866814136692
 Senegal,original,6,-0.12816604104057205
 Senegal,original,7,-0.23804884747458388
 Senegal,original,8,-0.2139249863670414
-Senegal,original,9,-0.1883119203147521
-Senegal,original,10,0.11592971123498118
+Senegal,original,9,-0.18831192031475202
+Senegal,original,10,0.11592971123498116
 Senegal,original,11,0.3781577058514484
-Senegal,original,12,0.516269275245788
-Senegal,original,13,0.3296269799382775
+Senegal,original,12,0.5162692752457879
+Senegal,original,13,0.3296269799382773
 Senegal,original,14,0.09141190903412465
-Senegal,original,15,-0.2068609074879354
-Senegal,original,16,-0.2299741640875855
-Senegal,original,17,-0.22707926624772584
-Senegal,original,18,-0.1683939302475744
-Senegal,original,19,-0.2433276183051051
-Senegal,original,20,-0.23396109592282366
+Senegal,original,15,-0.20686090748793534
+Senegal,original,16,-0.22997416408758523
+Senegal,original,17,-0.2270792662477258
+Senegal,original,18,-0.16839393024757435
+Senegal,original,19,-0.24332761830510521
+Senegal,original,20,-0.23396109592282344
 Senegal,original,21,-0.19222041787627422
-Senegal,original,22,0.04492779828184702
-Senegal,original,23,0.34464494612481955
-Senegal,original,24,0.5755122863228296
-Senegal,sem_calendario_tendencia,1,-0.009582150581412733
-Senegal,sem_calendario_tendencia,2,-0.02163791297487381
+Senegal,original,22,0.04492779828184696
+Senegal,original,23,0.34464494612481933
+Senegal,original,24,0.5755122863228294
+Senegal,sem_calendario_tendencia,1,-0.009582150581412706
+Senegal,sem_calendario_tendencia,2,-0.021637912974873857
 Senegal,sem_calendario_tendencia,3,-0.060676803795579104
-Senegal,sem_calendario_tendencia,4,0.033952850565739406
-Senegal,sem_calendario_tendencia,5,-0.031266363132391964
-Senegal,sem_calendario_tendencia,6,0.00868218134932208
-Senegal,sem_calendario_tendencia,7,-0.07564310874947973
+Senegal,sem_calendario_tendencia,4,0.03395285056573939
+Senegal,sem_calendario_tendencia,5,-0.03126636313239194
+Senegal,sem_calendario_tendencia,6,0.008682181349322091
+Senegal,sem_calendario_tendencia,7,-0.07564310874947966
 Senegal,sem_calendario_tendencia,8,0.008350939182277613
-Senegal,sem_calendario_tendencia,9,0.0022026673110414913
-Senegal,sem_calendario_tendencia,10,0.02536617012150195
-Senegal,sem_calendario_tendencia,11,0.10714992574738481
-Senegal,sem_calendario_tendencia,12,-0.038638287888400645
-Senegal,sem_calendario_tendencia,13,0.023305395183513357
-Senegal,sem_calendario_tendencia,14,0.0036772327454068685
-Senegal,sem_calendario_tendencia,15,-0.014583989143110957
-Senegal,sem_calendario_tendencia,16,-0.010345072636240361
-Senegal,sem_calendario_tendencia,17,-0.0392437010469662
-Senegal,sem_calendario_tendencia,18,-0.08872638759902013
-Senegal,sem_calendario_tendencia,19,-0.10245054356730393
-Senegal,sem_calendario_tendencia,20,-0.03712649651555428
-Senegal,sem_calendario_tendencia,21,0.0011107623675425398
-Senegal,sem_calendario_tendencia,22,-0.10813033067470251
-Senegal,sem_calendario_tendencia,23,0.04320082202152375
-Senegal,sem_calendario_tendencia,24,0.08863259366862312
+Senegal,sem_calendario_tendencia,9,0.0022026673110415087
+Senegal,sem_calendario_tendencia,10,0.025366170121501958
+Senegal,sem_calendario_tendencia,11,0.10714992574738492
+Senegal,sem_calendario_tendencia,12,-0.0386382878884006
+Senegal,sem_calendario_tendencia,13,0.023305395183513353
+Senegal,sem_calendario_tendencia,14,0.003677232745406893
+Senegal,sem_calendario_tendencia,15,-0.014583989143110978
+Senegal,sem_calendario_tendencia,16,-0.01034507263624037
+Senegal,sem_calendario_tendencia,17,-0.03924370104696622
+Senegal,sem_calendario_tendencia,18,-0.0887263875990201
+Senegal,sem_calendario_tendencia,19,-0.10245054356730394
+Senegal,sem_calendario_tendencia,20,-0.0371264965155543
+Senegal,sem_calendario_tendencia,21,0.0011107623675425035
+Senegal,sem_calendario_tendencia,22,-0.10813033067470242
+Senegal,sem_calendario_tendencia,23,0.043200822021523755
+Senegal,sem_calendario_tendencia,24,0.08863259366862308
 Tailândia,original,1,0.2850757603861172
-Tailândia,original,2,-0.03046116812897281
-Tailândia,original,3,0.00011853105865379389
-Tailândia,original,4,-0.004470656163589736
-Tailândia,original,5,-0.008903580985150369
-Tailândia,original,6,0.1102266665837293
-Tailândia,original,7,0.14424272371751756
-Tailândia,original,8,-0.038858553397311715
-Tailândia,original,9,-0.11067780406574862
-Tailândia,original,10,-0.09177255743645925
-Tailândia,original,11,0.08590516876613984
-Tailândia,original,12,0.18610025506569491
-Tailândia,original,13,0.11887068777890925
+Tailândia,original,2,-0.030461168128972833
+Tailândia,original,3,0.00011853105865380463
+Tailândia,original,4,-0.004470656163589731
+Tailândia,original,5,-0.008903580985150372
+Tailândia,original,6,0.11022666658372926
+Tailândia,original,7,0.1442427237175177
+Tailândia,original,8,-0.03885855339731171
+Tailândia,original,9,-0.1106778040657487
+Tailândia,original,10,-0.0917725574364592
+Tailândia,original,11,0.0859051687661399
+Tailândia,original,12,0.18610025506569494
+Tailândia,original,13,0.11887068777890934
 Tailândia,original,14,-0.011573977412197721
-Tailândia,original,15,-0.035515891224105096
-Tailândia,original,16,-0.03139965054059259
-Tailândia,original,17,-0.051125344386717356
-Tailândia,original,18,0.047361076454870366
-Tailândia,original,19,0.05582118356801278
-Tailândia,original,20,-0.012484278373839086
-Tailândia,original,21,0.02414466406424867
-Tailândia,original,22,-0.023075984579865642
-Tailândia,original,23,0.10722260513382016
-Tailândia,original,24,0.2793087837197489
-Tailândia,sem_calendario_tendencia,1,0.2673490549430458
-Tailândia,sem_calendario_tendencia,2,0.03135763432930912
-Tailândia,sem_calendario_tendencia,3,0.030646360773743022
+Tailândia,original,15,-0.03551589122410512
+Tailândia,original,16,-0.03139965054059255
+Tailândia,original,17,-0.05112534438671735
+Tailândia,original,18,0.04736107645487032
+Tailândia,original,19,0.05582118356801282
+Tailândia,original,20,-0.012484278373839091
+Tailândia,original,21,0.024144664064248676
+Tailândia,original,22,-0.023075984579865635
+Tailândia,original,23,0.10722260513382026
+Tailândia,original,24,0.27930878371974893
+Tailândia,sem_calendario_tendencia,1,0.2673490549430459
+Tailândia,sem_calendario_tendencia,2,0.03135763432930908
+Tailândia,sem_calendario_tendencia,3,0.030646360773743067
 Tailândia,sem_calendario_tendencia,4,0.03447489540756125
-Tailândia,sem_calendario_tendencia,5,0.044536891949604314
-Tailândia,sem_calendario_tendencia,6,0.17865769575210322
+Tailândia,sem_calendario_tendencia,5,0.0445368919496043
+Tailândia,sem_calendario_tendencia,6,0.17865769575210305
 Tailândia,sem_calendario_tendencia,7,0.23481991900399962
-Tailândia,sem_calendario_tendencia,8,-0.02672724775654577
-Tailândia,sem_calendario_tendencia,9,-0.12259225842135815
-Tailândia,sem_calendario_tendencia,10,-0.0406389785665128
-Tailândia,sem_calendario_tendencia,11,0.004131382349095631
-Tailândia,sem_calendario_tendencia,12,-0.07950313065628893
-Tailândia,sem_calendario_tendencia,13,0.03392488645793138
-Tailândia,sem_calendario_tendencia,14,0.050444239555512256
-Tailândia,sem_calendario_tendencia,15,-0.005644780389618899
-Tailândia,sem_calendario_tendencia,16,0.013746165085805605
-Tailândia,sem_calendario_tendencia,17,-0.014134526578346015
-Tailândia,sem_calendario_tendencia,18,0.07957026813752685
-Tailândia,sem_calendario_tendencia,19,0.10744714306172108
-Tailândia,sem_calendario_tendencia,20,0.011147791443177034
-Tailândia,sem_calendario_tendencia,21,0.0705004231054694
-Tailândia,sem_calendario_tendencia,22,0.05239633052354244
-Tailândia,sem_calendario_tendencia,23,0.030619021243591487
-Tailândia,sem_calendario_tendencia,24,0.04872910265702449
-África do Sul,original,1,0.4018757197795414
-África do Sul,original,2,0.38104821199844013
+Tailândia,sem_calendario_tendencia,8,-0.026727247756545714
+Tailândia,sem_calendario_tendencia,9,-0.12259225842135811
+Tailândia,sem_calendario_tendencia,10,-0.04063897856651284
+Tailândia,sem_calendario_tendencia,11,0.004131382349095598
+Tailândia,sem_calendario_tendencia,12,-0.079503130656289
+Tailândia,sem_calendario_tendencia,13,0.03392488645793137
+Tailândia,sem_calendario_tendencia,14,0.05044423955551217
+Tailândia,sem_calendario_tendencia,15,-0.005644780389618893
+Tailândia,sem_calendario_tendencia,16,0.013746165085805654
+Tailândia,sem_calendario_tendencia,17,-0.014134526578346036
+Tailândia,sem_calendario_tendencia,18,0.07957026813752671
+Tailândia,sem_calendario_tendencia,19,0.10744714306172105
+Tailândia,sem_calendario_tendencia,20,0.011147791443177025
+Tailândia,sem_calendario_tendencia,21,0.07050042310546942
+Tailândia,sem_calendario_tendencia,22,0.05239633052354254
+Tailândia,sem_calendario_tendencia,23,0.03061902124359154
+Tailândia,sem_calendario_tendencia,24,0.048729102657024466
+África do Sul,original,1,0.4018757197795413
+África do Sul,original,2,0.3810482119984403
 África do Sul,original,3,0.272738199804082
-África do Sul,original,4,0.16655816142226104
-África do Sul,original,5,0.10624975697069516
-África do Sul,original,6,0.11831230305812346
-África do Sul,original,7,0.08513195482474653
-África do Sul,original,8,0.10351906630118644
-África do Sul,original,9,0.1891212036274275
-África do Sul,original,10,0.15239252169954004
-África do Sul,original,11,0.03295721430112748
-África do Sul,original,12,0.19990117959155224
-África do Sul,original,13,-0.10171652951806918
-África do Sul,original,14,-0.07720551963647673
-África do Sul,original,15,-0.08759952509186712
-África do Sul,original,16,-0.10488284263386956
-África do Sul,original,17,-0.11833112819721468
-África do Sul,original,18,-0.11066982115380868
-África do Sul,original,19,-0.1331290771742013
-África do Sul,original,20,-0.10843709022076288
-África do Sul,original,21,-0.09170811748513287
-África do Sul,original,22,-0.12775928659704033
-África do Sul,original,23,-0.2004592448405603
-África do Sul,original,24,-0.004088608422248238
-África do Sul,sem_calendario_tendencia,1,0.5278280025716575
-África do Sul,sem_calendario_tendencia,2,0.4483671550831735
-África do Sul,sem_calendario_tendencia,3,0.2843805587417931
-África do Sul,sem_calendario_tendencia,4,0.20582606839009798
-África do Sul,sem_calendario_tendencia,5,0.14967286873703634
+África do Sul,original,4,0.16655816142226093
+África do Sul,original,5,0.10624975697069519
+África do Sul,original,6,0.11831230305812357
+África do Sul,original,7,0.08513195482474657
+África do Sul,original,8,0.10351906630118639
+África do Sul,original,9,0.18912120362742751
+África do Sul,original,10,0.15239252169953998
+África do Sul,original,11,0.032957214301127455
+África do Sul,original,12,0.19990117959155235
+África do Sul,original,13,-0.1017165295180691
+África do Sul,original,14,-0.07720551963647676
+África do Sul,original,15,-0.08759952509186722
+África do Sul,original,16,-0.10488284263386953
+África do Sul,original,17,-0.11833112819721456
+África do Sul,original,18,-0.1106698211538087
+África do Sul,original,19,-0.13312907717420136
+África do Sul,original,20,-0.10843709022076287
+África do Sul,original,21,-0.09170811748513272
+África do Sul,original,22,-0.12775928659704025
+África do Sul,original,23,-0.20045924484056024
+África do Sul,original,24,-0.004088608422248228
+África do Sul,sem_calendario_tendencia,1,0.5278280025716574
+África do Sul,sem_calendario_tendencia,2,0.4483671550831732
+África do Sul,sem_calendario_tendencia,3,0.2843805587417929
+África do Sul,sem_calendario_tendencia,4,0.20582606839009826
+África do Sul,sem_calendario_tendencia,5,0.14967286873703628
 África do Sul,sem_calendario_tendencia,6,0.14649498192526567
-África do Sul,sem_calendario_tendencia,7,0.12489315195870239
-África do Sul,sem_calendario_tendencia,8,0.13452576689878293
-África do Sul,sem_calendario_tendencia,9,0.18616461761460676
-África do Sul,sem_calendario_tendencia,10,0.17032204226163802
+África do Sul,sem_calendario_tendencia,7,0.1248931519587025
+África do Sul,sem_calendario_tendencia,8,0.13452576689878284
+África do Sul,sem_calendario_tendencia,9,0.1861646176146069
+África do Sul,sem_calendario_tendencia,10,0.17032204226163797
 África do Sul,sem_calendario_tendencia,11,0.08913703922254142
-África do Sul,sem_calendario_tendencia,12,0.03287059591689245
+África do Sul,sem_calendario_tendencia,12,0.03287059591689249
 África do Sul,sem_calendario_tendencia,13,-0.06804553206059337
-África do Sul,sem_calendario_tendencia,14,-0.10952141285341457
-África do Sul,sem_calendario_tendencia,15,-0.14611120292898389
-África do Sul,sem_calendario_tendencia,16,-0.11329054423453895
-África do Sul,sem_calendario_tendencia,17,-0.11819158669279943
-África do Sul,sem_calendario_tendencia,18,-0.12549893274109986
-África do Sul,sem_calendario_tendencia,19,-0.1374849825931493
-África do Sul,sem_calendario_tendencia,20,-0.11788188559084259
-África do Sul,sem_calendario_tendencia,21,-0.146163997229142
-África do Sul,sem_calendario_tendencia,22,-0.1544457026662451
-África do Sul,sem_calendario_tendencia,23,-0.16964183521111556
-África do Sul,sem_calendario_tendencia,24,-0.21285621604738997
+África do Sul,sem_calendario_tendencia,14,-0.10952141285341475
+África do Sul,sem_calendario_tendencia,15,-0.14611120292898377
+África do Sul,sem_calendario_tendencia,16,-0.11329054423453909
+África do Sul,sem_calendario_tendencia,17,-0.11819158669279965
+África do Sul,sem_calendario_tendencia,18,-0.12549893274109997
+África do Sul,sem_calendario_tendencia,19,-0.13748498259314948
+África do Sul,sem_calendario_tendencia,20,-0.11788188559084256
+África do Sul,sem_calendario_tendencia,21,-0.14616399722914208
+África do Sul,sem_calendario_tendencia,22,-0.1544457026662455
+África do Sul,sem_calendario_tendencia,23,-0.16964183521111548
+África do Sul,sem_calendario_tendencia,24,-0.21285621604739022
