@@ -1,4 +1,15 @@
 {
-  "estado": "por_validar",
-  "observacao": "Os resultados iniciais provêm do main anterior à reorganização. O workflow executa o notebook sem resultados prévios e substitui este registo depois de validar."
+  "estado": "concluido",
+  "inicio_utc": "2026-12-06T22:32:27.683321+00:00",
+  "fim_utc": "2026-12-06T22:32:59.519757+00:00",
+  "python": "3.12.16",
+  "fontes_verificadas": 51,
+  "originais_inalterados": true,
+  "executado_sem_resultados_previos": true,
+  "comparacao_csv": "conforme",
+  "comparacao_resultados_principais": "conforme",
+  "notebook": "código/trabalho_ML.ipynb",
+  "sha256_notebook": "c3adce7320b288218f61ea8467917c12091b5182f567f3ae68ccb11a976f667e",
+  "celulas_codigo": 84,
+  "erros": 0
 }
